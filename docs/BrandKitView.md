@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **FigmaSource** | Pointer to [**BrandKitFigmaSource**](BrandKitFigmaSource.md) |  | [optional] 
 **UpdatedAt** | Pointer to **NullableTime** |  | [optional] 
 **UpdatedBy** | Pointer to **NullableString** |  | [optional] 
-**Warnings** | Pointer to **[]string** | Things worth fixing in the saved colors, such as a text color that is hard to read on the background. The kit is saved either way. | [optional] 
+**Warnings** | Pointer to **[]string** | Things worth fixing in the saved kit, such as a text color that is hard to read on the background, or fonts by role that are not used because the kit has text styles. The kit is saved either way. | [optional] 
 
 ## Methods
 

@@ -23,18 +23,18 @@ import (
 // OperationsAPIService OperationsAPI service
 type OperationsAPIService service
 
-type ApiOperationsIdGet_0Request struct {
+type ApiGetOperationRequest struct {
 	ctx context.Context
 	ApiService *OperationsAPIService
 	id string
 }
 
-func (r ApiOperationsIdGet_0Request) Execute() (*OperationsIdGetResponse, *http.Response, error) {
-	return r.ApiService.OperationsIdGetExecute(r)
+func (r ApiGetOperationRequest) Execute() (*GetOperationResponse, *http.Response, error) {
+	return r.ApiService.GetOperationExecute(r)
 }
 
 /*
-OperationsIdGet_0 Get operation status
+GetOperation Get operation status
 
 Follows work that carries on after the response that started it. Duplicating a composition,
 for one, answers 202 with an `operationId`: ask for that operation until its `status` is
@@ -47,10 +47,10 @@ An operation belongs to the user who started it. Asking for somebody else's oper
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Operation identifier returned when the job was created.
- @return ApiOperationsIdGet_0Request
+ @return ApiGetOperationRequest
 */
-func (a *OperationsAPIService) OperationsIdGet(ctx context.Context, id string) ApiOperationsIdGet_0Request {
-	return ApiOperationsIdGet_0Request{
+func (a *OperationsAPIService) GetOperation(ctx context.Context, id string) ApiGetOperationRequest {
+	return ApiGetOperationRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -58,16 +58,16 @@ func (a *OperationsAPIService) OperationsIdGet(ctx context.Context, id string) A
 }
 
 // Execute executes the request
-//  @return OperationsIdGetResponse
-func (a *OperationsAPIService) OperationsIdGetExecute(r ApiOperationsIdGet_0Request) (*OperationsIdGetResponse, *http.Response, error) {
+//  @return GetOperationResponse
+func (a *OperationsAPIService) GetOperationExecute(r ApiGetOperationRequest) (*GetOperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationsIdGetResponse
+		localVarReturnValue  *GetOperationResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OperationsAPIService.OperationsIdGet")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OperationsAPIService.GetOperation")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

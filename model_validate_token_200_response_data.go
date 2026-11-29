@@ -25,6 +25,7 @@ type ValidateToken200ResponseData struct {
 	Scopes []string `json:"scopes,omitempty"`
 	UserId *string `json:"userId,omitempty"`
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+	Workspace NullableValidateToken200ResponseDataWorkspace `json:"workspace,omitempty"`
 }
 
 // NewValidateToken200ResponseData instantiates a new ValidateToken200ResponseData object
@@ -204,6 +205,48 @@ func (o *ValidateToken200ResponseData) SetExpiresAt(v time.Time) {
 	o.ExpiresAt = &v
 }
 
+// GetWorkspace returns the Workspace field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ValidateToken200ResponseData) GetWorkspace() ValidateToken200ResponseDataWorkspace {
+	if o == nil || IsNil(o.Workspace.Get()) {
+		var ret ValidateToken200ResponseDataWorkspace
+		return ret
+	}
+	return *o.Workspace.Get()
+}
+
+// GetWorkspaceOk returns a tuple with the Workspace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ValidateToken200ResponseData) GetWorkspaceOk() (*ValidateToken200ResponseDataWorkspace, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workspace.Get(), o.Workspace.IsSet()
+}
+
+// HasWorkspace returns a boolean if a field has been set.
+func (o *ValidateToken200ResponseData) HasWorkspace() bool {
+	if o != nil && o.Workspace.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkspace gets a reference to the given NullableValidateToken200ResponseDataWorkspace and assigns it to the Workspace field.
+func (o *ValidateToken200ResponseData) SetWorkspace(v ValidateToken200ResponseDataWorkspace) {
+	o.Workspace.Set(&v)
+}
+// SetWorkspaceNil sets the value for Workspace to be an explicit nil
+func (o *ValidateToken200ResponseData) SetWorkspaceNil() {
+	o.Workspace.Set(nil)
+}
+
+// UnsetWorkspace ensures that no value is present for Workspace, not even an explicit nil
+func (o *ValidateToken200ResponseData) UnsetWorkspace() {
+	o.Workspace.Unset()
+}
+
 func (o ValidateToken200ResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -228,6 +271,9 @@ func (o ValidateToken200ResponseData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExpiresAt) {
 		toSerialize["expiresAt"] = o.ExpiresAt
+	}
+	if o.Workspace.IsSet() {
+		toSerialize["workspace"] = o.Workspace.Get()
 	}
 	return toSerialize, nil
 }

@@ -35,6 +35,8 @@ type UserApiKey struct {
 	LastUsedAt NullableTime `json:"lastUsedAt,omitempty"`
 	// Whether the key works. A key that is switched off is refused until it is switched on again
 	IsActive bool `json:"isActive"`
+	// Only on a key a customer made before workspace keys replaced them: the workspace it was made for. The key works in that workspace and nowhere else, whichever workspace its owner is signed in to on widgetic.com. Absent for a key of a partner or staff account, which are the only personal keys made now
+	OrganizationId *string `json:"organizationId,omitempty"`
 	// What the key may do. A key with full access holds every scope. The scopes of a key are fixed when it is made
 	Scopes []ApiKeyScope `json:"scopes"`
 	// The name the scopes amount to. `full_access` is a key that is not limited, `read_only` and `content` are the ready-made lists, and `custom` is any other list
@@ -271,6 +273,38 @@ func (o *UserApiKey) SetIsActive(v bool) {
 	o.IsActive = v
 }
 
+// GetOrganizationId returns the OrganizationId field value if set, zero value otherwise.
+func (o *UserApiKey) GetOrganizationId() string {
+	if o == nil || IsNil(o.OrganizationId) {
+		var ret string
+		return ret
+	}
+	return *o.OrganizationId
+}
+
+// GetOrganizationIdOk returns a tuple with the OrganizationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UserApiKey) GetOrganizationIdOk() (*string, bool) {
+	if o == nil || IsNil(o.OrganizationId) {
+		return nil, false
+	}
+	return o.OrganizationId, true
+}
+
+// HasOrganizationId returns a boolean if a field has been set.
+func (o *UserApiKey) HasOrganizationId() bool {
+	if o != nil && !IsNil(o.OrganizationId) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrganizationId gets a reference to the given string and assigns it to the OrganizationId field.
+func (o *UserApiKey) SetOrganizationId(v string) {
+	o.OrganizationId = &v
+}
+
 // GetScopes returns the Scopes field value
 func (o *UserApiKey) GetScopes() []ApiKeyScope {
 	if o == nil {
@@ -340,6 +374,9 @@ func (o UserApiKey) ToMap() (map[string]interface{}, error) {
 		toSerialize["lastUsedAt"] = o.LastUsedAt.Get()
 	}
 	toSerialize["isActive"] = o.IsActive
+	if !IsNil(o.OrganizationId) {
+		toSerialize["organizationId"] = o.OrganizationId
+	}
 	toSerialize["scopes"] = o.Scopes
 	toSerialize["preset"] = o.Preset
 	return toSerialize, nil

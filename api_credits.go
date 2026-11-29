@@ -23,33 +23,37 @@ import (
 // CreditsAPIService CreditsAPI service
 type CreditsAPIService service
 
-type ApiGetUserCreditBalance_0Request struct {
+type ApiGetUserCreditBalanceRequest struct {
 	ctx context.Context
 	ApiService *CreditsAPIService
 	userId string
 }
 
-func (r ApiGetUserCreditBalance_0Request) Execute() (*AccountCreditBalanceResponse, *http.Response, error) {
+func (r ApiGetUserCreditBalanceRequest) Execute() (*AccountCreditBalanceResponse, *http.Response, error) {
 	return r.ApiService.GetUserCreditBalanceExecute(r)
 }
 
 /*
-GetUserCreditBalance_0 Get an account's credit balance
+GetUserCreditBalance Get an account's credit balance
 
-Returns the credits an account holds: the balance, and how much of it is reserved by operations that
-are still running.
+Returns the credits an account holds in the workspace the request acts in: the balance, and how much of
+it is reserved by operations that are still running. A credential that belongs to a team acts in that
+team, a person signed in on widgetic.com acts in the workspace they last switched to, and any other
+credential acts in the person's default workspace (the oldest workspace they own, and for the person who
+administers a partner, the partner's own workspace).
 
 An account reads its own balance; with a partner's API key, that is the account of the person who
-administers the partner. Widgetic administrators can read any account's. An account that has never held
-credits reads a balance of 0. `getPartnerCreditBalance` reads this same balance by partner id.
+administers the partner. Widgetic administrators can read any account's, and read all of it (the credits
+of every workspace of that account together). An account that has never held credits reads a balance of
+0. `getPartnerCreditBalance` reads the balance of the partner's workspace by partner id.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId The account whose balance to read
- @return ApiGetUserCreditBalance_0Request
+ @return ApiGetUserCreditBalanceRequest
 */
-func (a *CreditsAPIService) GetUserCreditBalance(ctx context.Context, userId string) ApiGetUserCreditBalance_0Request {
-	return ApiGetUserCreditBalance_0Request{
+func (a *CreditsAPIService) GetUserCreditBalance(ctx context.Context, userId string) ApiGetUserCreditBalanceRequest {
+	return ApiGetUserCreditBalanceRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -58,7 +62,7 @@ func (a *CreditsAPIService) GetUserCreditBalance(ctx context.Context, userId str
 
 // Execute executes the request
 //  @return AccountCreditBalanceResponse
-func (a *CreditsAPIService) GetUserCreditBalanceExecute(r ApiGetUserCreditBalance_0Request) (*AccountCreditBalanceResponse, *http.Response, error) {
+func (a *CreditsAPIService) GetUserCreditBalanceExecute(r ApiGetUserCreditBalanceRequest) (*AccountCreditBalanceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -148,6 +152,17 @@ func (a *CreditsAPIService) GetUserCreditBalanceExecute(r ApiGetUserCreditBalanc
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -164,7 +179,7 @@ func (a *CreditsAPIService) GetUserCreditBalanceExecute(r ApiGetUserCreditBalanc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetUserCreditTransactions_0Request struct {
+type ApiGetUserCreditTransactionsRequest struct {
 	ctx context.Context
 	ApiService *CreditsAPIService
 	userId string
@@ -174,47 +189,52 @@ type ApiGetUserCreditTransactions_0Request struct {
 }
 
 // Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. 
-func (r ApiGetUserCreditTransactions_0Request) TransactionType(transactionType string) ApiGetUserCreditTransactions_0Request {
+func (r ApiGetUserCreditTransactionsRequest) TransactionType(transactionType string) ApiGetUserCreditTransactionsRequest {
 	r.transactionType = &transactionType
 	return r
 }
 
 // Maximum number of entries to return
-func (r ApiGetUserCreditTransactions_0Request) Limit(limit int32) ApiGetUserCreditTransactions_0Request {
+func (r ApiGetUserCreditTransactionsRequest) Limit(limit int32) ApiGetUserCreditTransactionsRequest {
 	r.limit = &limit
 	return r
 }
 
 // Number of entries to skip
-func (r ApiGetUserCreditTransactions_0Request) Offset(offset int32) ApiGetUserCreditTransactions_0Request {
+func (r ApiGetUserCreditTransactionsRequest) Offset(offset int32) ApiGetUserCreditTransactionsRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiGetUserCreditTransactions_0Request) Execute() (*GetPartnerCreditTransactions200Response, *http.Response, error) {
+func (r ApiGetUserCreditTransactionsRequest) Execute() (*AccountCreditTransactionListResponse, *http.Response, error) {
 	return r.ApiService.GetUserCreditTransactionsExecute(r)
 }
 
 /*
-GetUserCreditTransactions_0 List an account's credit ledger
+GetUserCreditTransactions List an account's credit ledger
 
-Lists the entries of an account's credit ledger, newest first. This is also how an account's usage is
-read: every operation that spends credits is a `debit` entry, so summing the `debit` entries over a
-period gives the credits consumed in it, and the other types give what was added.
+Lists the entries of an account's credit ledger in the workspace the request acts in, newest first: the
+entries a team's allowance and spending wrote when it is a team's workspace, the rest when it is the
+person's own. A credential that belongs to a team acts in that team, a person signed in on widgetic.com
+acts in the workspace they last switched to, and any other credential acts in the person's own workspace.
+This is also how an account's usage is read: every operation that spends credits is a `debit` entry, so
+summing the `debit` entries over a period gives the credits consumed in it in that workspace, and the
+other types give what was added to it.
 
 An account reads its own ledger; with a partner's API key, that is the account of the person who
-administers the partner. Widgetic administrators can read any account's. `getPartnerCreditTransactions`
-reads this same ledger by partner id.
+administers the partner. Widgetic administrators can read any account's, and read all of it (the entries
+of every workspace of that account together). `getPartnerCreditTransactions` reads the whole ledger of
+that account by partner id.
 
 The page is always bounded: `limit` defaults to 100 and is capped at 500, `offset` defaults to 0.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId The account whose ledger to read
- @return ApiGetUserCreditTransactions_0Request
+ @return ApiGetUserCreditTransactionsRequest
 */
-func (a *CreditsAPIService) GetUserCreditTransactions(ctx context.Context, userId string) ApiGetUserCreditTransactions_0Request {
-	return ApiGetUserCreditTransactions_0Request{
+func (a *CreditsAPIService) GetUserCreditTransactions(ctx context.Context, userId string) ApiGetUserCreditTransactionsRequest {
+	return ApiGetUserCreditTransactionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -222,13 +242,13 @@ func (a *CreditsAPIService) GetUserCreditTransactions(ctx context.Context, userI
 }
 
 // Execute executes the request
-//  @return GetPartnerCreditTransactions200Response
-func (a *CreditsAPIService) GetUserCreditTransactionsExecute(r ApiGetUserCreditTransactions_0Request) (*GetPartnerCreditTransactions200Response, *http.Response, error) {
+//  @return AccountCreditTransactionListResponse
+func (a *CreditsAPIService) GetUserCreditTransactionsExecute(r ApiGetUserCreditTransactionsRequest) (*AccountCreditTransactionListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerCreditTransactions200Response
+		localVarReturnValue  *AccountCreditTransactionListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreditsAPIService.GetUserCreditTransactions")
@@ -309,6 +329,17 @@ func (a *CreditsAPIService) GetUserCreditTransactionsExecute(r ApiGetUserCreditT
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

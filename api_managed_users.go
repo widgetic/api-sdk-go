@@ -17,13 +17,14 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 
 // ManagedUsersAPIService ManagedUsersAPI service
 type ManagedUsersAPIService service
 
-type ApiCopyPresetForManagedUser_0Request struct {
+type ApiCopyPresetForManagedUserRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
@@ -33,22 +34,22 @@ type ApiCopyPresetForManagedUser_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCopyPresetForManagedUser_0Request) IdempotencyKey(idempotencyKey string) ApiCopyPresetForManagedUser_0Request {
+func (r ApiCopyPresetForManagedUserRequest) IdempotencyKey(idempotencyKey string) ApiCopyPresetForManagedUserRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCopyPresetForManagedUser_0Request) CopyPartnerPresetRequest(copyPartnerPresetRequest CopyPartnerPresetRequest) ApiCopyPresetForManagedUser_0Request {
+func (r ApiCopyPresetForManagedUserRequest) CopyPartnerPresetRequest(copyPartnerPresetRequest CopyPartnerPresetRequest) ApiCopyPresetForManagedUserRequest {
 	r.copyPartnerPresetRequest = &copyPartnerPresetRequest
 	return r
 }
 
-func (r ApiCopyPresetForManagedUser_0Request) Execute() (*PartnerPresetCopyResponse, *http.Response, error) {
+func (r ApiCopyPresetForManagedUserRequest) Execute() (*PartnerPresetCopyResponse, *http.Response, error) {
 	return r.ApiService.CopyPresetForManagedUserExecute(r)
 }
 
 /*
-CopyPresetForManagedUser_0 Give a managed user a copy of one of your presets
+CopyPresetForManagedUser Give a managed user a copy of one of your presets
 
 Copies the preset `key` (see `setPartnerPreset`) onto a new canvas for one of your managed users, so their
 widget creator opens on a widget of their own that starts from yours. The copy is a draft widget in your
@@ -72,10 +73,10 @@ The managed user must be yours and active.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The managed user to give the copy to (Widgetic's id for the user)
  @param key The key of the preset to copy
- @return ApiCopyPresetForManagedUser_0Request
+ @return ApiCopyPresetForManagedUserRequest
 */
-func (a *ManagedUsersAPIService) CopyPresetForManagedUser(ctx context.Context, id string, key string) ApiCopyPresetForManagedUser_0Request {
-	return ApiCopyPresetForManagedUser_0Request{
+func (a *ManagedUsersAPIService) CopyPresetForManagedUser(ctx context.Context, id string, key string) ApiCopyPresetForManagedUserRequest {
+	return ApiCopyPresetForManagedUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -85,7 +86,7 @@ func (a *ManagedUsersAPIService) CopyPresetForManagedUser(ctx context.Context, i
 
 // Execute executes the request
 //  @return PartnerPresetCopyResponse
-func (a *ManagedUsersAPIService) CopyPresetForManagedUserExecute(r ApiCopyPresetForManagedUser_0Request) (*PartnerPresetCopyResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) CopyPresetForManagedUserExecute(r ApiCopyPresetForManagedUserRequest) (*PartnerPresetCopyResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -237,7 +238,7 @@ func (a *ManagedUsersAPIService) CopyPresetForManagedUserExecute(r ApiCopyPreset
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateCompositionFromPreset_0Request struct {
+type ApiCreateCompositionFromPresetRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
@@ -247,22 +248,22 @@ type ApiCreateCompositionFromPreset_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateCompositionFromPreset_0Request) IdempotencyKey(idempotencyKey string) ApiCreateCompositionFromPreset_0Request {
+func (r ApiCreateCompositionFromPresetRequest) IdempotencyKey(idempotencyKey string) ApiCreateCompositionFromPresetRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCreateCompositionFromPreset_0Request) CreateCompositionFromPresetRequest(createCompositionFromPresetRequest CreateCompositionFromPresetRequest) ApiCreateCompositionFromPreset_0Request {
+func (r ApiCreateCompositionFromPresetRequest) CreateCompositionFromPresetRequest(createCompositionFromPresetRequest CreateCompositionFromPresetRequest) ApiCreateCompositionFromPresetRequest {
 	r.createCompositionFromPresetRequest = &createCompositionFromPresetRequest
 	return r
 }
 
-func (r ApiCreateCompositionFromPreset_0Request) Execute() (*CreateCompositionFromWidget201Response, *http.Response, error) {
+func (r ApiCreateCompositionFromPresetRequest) Execute() (*CompositionResponse, *http.Response, error) {
 	return r.ApiService.CreateCompositionFromPresetExecute(r)
 }
 
 /*
-CreateCompositionFromPreset_0 Create a composition from one of your presets in one call
+CreateCompositionFromPreset Create a composition from one of your presets in one call
 
 Validates the name, optional content, design, embed settings and locale, then creates a draft composition
 filed under the managed user, built on the preset's widget, in a single insert. A failure never leaves a
@@ -283,10 +284,10 @@ composition is created, not two.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
  @param key
- @return ApiCreateCompositionFromPreset_0Request
+ @return ApiCreateCompositionFromPresetRequest
 */
-func (a *ManagedUsersAPIService) CreateCompositionFromPreset(ctx context.Context, id string, key string) ApiCreateCompositionFromPreset_0Request {
-	return ApiCreateCompositionFromPreset_0Request{
+func (a *ManagedUsersAPIService) CreateCompositionFromPreset(ctx context.Context, id string, key string) ApiCreateCompositionFromPresetRequest {
+	return ApiCreateCompositionFromPresetRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -295,13 +296,13 @@ func (a *ManagedUsersAPIService) CreateCompositionFromPreset(ctx context.Context
 }
 
 // Execute executes the request
-//  @return CreateCompositionFromWidget201Response
-func (a *ManagedUsersAPIService) CreateCompositionFromPresetExecute(r ApiCreateCompositionFromPreset_0Request) (*CreateCompositionFromWidget201Response, *http.Response, error) {
+//  @return CompositionResponse
+func (a *ManagedUsersAPIService) CreateCompositionFromPresetExecute(r ApiCreateCompositionFromPresetRequest) (*CompositionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionFromWidget201Response
+		localVarReturnValue  *CompositionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.CreateCompositionFromPreset")
@@ -451,24 +452,198 @@ func (a *ManagedUsersAPIService) CreateCompositionFromPresetExecute(r ApiCreateC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateManagedUserEditorSession_0Request struct {
+type ApiCreateManagedUserRequest struct {
+	ctx context.Context
+	ApiService *ManagedUsersAPIService
+	idempotencyKey *string
+	createManagedUserRequest *CreateManagedUserRequest
+}
+
+// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
+func (r ApiCreateManagedUserRequest) IdempotencyKey(idempotencyKey string) ApiCreateManagedUserRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiCreateManagedUserRequest) CreateManagedUserRequest(createManagedUserRequest CreateManagedUserRequest) ApiCreateManagedUserRequest {
+	r.createManagedUserRequest = &createManagedUserRequest
+	return r
+}
+
+func (r ApiCreateManagedUserRequest) Execute() (*ManagedUserResponse, *http.Response, error) {
+	return r.ApiService.CreateManagedUserExecute(r)
+}
+
+/*
+CreateManagedUser Create Managed User
+
+Creates a new managed user for a partner account.
+
+The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one
+managed user is created, not two.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateManagedUserRequest
+*/
+func (a *ManagedUsersAPIService) CreateManagedUser(ctx context.Context) ApiCreateManagedUserRequest {
+	return ApiCreateManagedUserRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserResponse
+func (a *ManagedUsersAPIService) CreateManagedUserExecute(r ApiCreateManagedUserRequest) (*ManagedUserResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.CreateManagedUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/managed-users"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.idempotencyKey == nil {
+		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
+	}
+	if strlen(*r.idempotencyKey) < 8 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
+	}
+	if strlen(*r.idempotencyKey) > 50 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
+	}
+	if r.createManagedUserRequest == nil {
+		return localVarReturnValue, nil, reportError("createManagedUserRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	// body params
+	localVarPostBody = r.createManagedUserRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateManagedUserEditorSessionRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 	createEditorSessionRequest *CreateEditorSessionRequest
 }
 
-func (r ApiCreateManagedUserEditorSession_0Request) CreateEditorSessionRequest(createEditorSessionRequest CreateEditorSessionRequest) ApiCreateManagedUserEditorSession_0Request {
+func (r ApiCreateManagedUserEditorSessionRequest) CreateEditorSessionRequest(createEditorSessionRequest CreateEditorSessionRequest) ApiCreateManagedUserEditorSessionRequest {
 	r.createEditorSessionRequest = &createEditorSessionRequest
 	return r
 }
 
-func (r ApiCreateManagedUserEditorSession_0Request) Execute() (*EditorSessionResponse, *http.Response, error) {
+func (r ApiCreateManagedUserEditorSessionRequest) Execute() (*EditorSessionResponse, *http.Response, error) {
 	return r.ApiService.CreateManagedUserEditorSessionExecute(r)
 }
 
 /*
-CreateManagedUserEditorSession_0 Create an editor session for a managed user
+CreateManagedUserEditorSession Create an editor session for a managed user
 
 Makes a short-lived credential that lets the browser of ONE of your managed users use Widgetic's editor
 pieces, such as the File Browser and the composition editor, without your API key ever reaching that
@@ -479,7 +654,7 @@ The token is shown once. It starts with `wgt_ses_` and the browser sends it as
 `Authorization: Bearer <token>`. It can do only what the `surfaces` you name allow, and only for this
 managed user:
 
-- `files`: upload a file (`uploadsPost`) and list the files uploaded for this user (`uploadsGet`). Every
+- `files`: upload a file (`uploadFile`) and list the files uploaded for this user (`listUploads`). Every
   file is filed for this user and stored in your own storage destination, never in Widgetic's: a file a
   customer uploads is yours to keep, and takes none of your storage allowance. Partner storage is not
   optional, so no session, whatever its surfaces, can be made until you have set a destination
@@ -508,13 +683,13 @@ managed user:
   `updateConversation`, `getMessages`, `createMessage`, `updateMessage`, `restoreCheckpoint`); and read a
   widget's schemas and give it its repository (`getWidgetContentSchema`, `getWidgetDesignSchema`,
   `updateWidgetRepository`). The AI that builds a widget is part of it: list the models
-  (`agentModelsGet`), open the widget's repository (`agentRepositoriesPost`,
-  `agentRepositoriesRepoIdGet`), start a generation and follow or cancel it (`agentCodeGeneratePost`,
-  `operationsStreamGet`, `operationsIdGet`, `operationsIdCancelPost`), build and preview the result
-  (`agentWidgetBuilderRepoHeadWidgetIdGet`, `buildWidgetFromRepo`, `previewWidgetVersion`), publish a
-  version of the widget and move between its versions (`agentWidgetBuilderPublishWidgetIdPost`,
+  (`listLlmModels`), open the widget's repository (`createRepository`,
+  `getRepository`), start a generation and follow or cancel it (`generateCode`,
+  `streamOperationUpdates`, `getOperation`, `cancelOperation`), build and preview the result
+  (`getWidgetRepositoryHead`, `buildWidgetFromRepo`, `previewWidgetVersion`), publish a
+  version of the widget and move between its versions (`publishBuiltWidget`,
   `getWidgetPublishHistory`, `setWidgetPublishHistoryLive`, `renameWidgetPublishHistoryTitle`), and
-  turn a stroke or a sentence into a decision (`agentShapeRecognizePost`, `agentDesignResolvePost`). It can
+  turn a stroke or a sentence into a decision (`recognizeShape`, `resolveDesignProperty`). It can
   also offer the customer your presets as starting points: read them and ask for a copy for this customer
   (`listMyPresets`, `copyMyPreset`; you choose the presets with `setPartnerPreset`).
   What the session makes is filed for this managed user, and the lists it reads hold only this user's
@@ -523,7 +698,7 @@ managed user:
   with `managedUserId`); any other canvas, widget, composition, conversation, message, repository, file
   or operation, including another of your users', answers 404. The creator also saves the composition
   it is editing (`updateComposition`, from the `editor` surface) and attaches pictures to its chat
-  (`uploadsPost`, from the `files` surface), and the surfaces do not imply one another: to open the
+  (`uploadFile`, from the `files` surface), and the surfaces do not imply one another: to open the
   whole creator for a user, ask for `creator`, `editor` and `files` together. A generation or a build
   one user starts can be followed and cancelled by that user and by you, never by another of your
   users. The AI is paid for by your account, as your own calls are: its credits and allowances are
@@ -543,7 +718,8 @@ managed user:
   `getWorkspaceWorkflowVersion`, `restoreWorkspaceWorkflowVersion`); pause, resume, archive and unarchive it
   (`pauseWorkspaceWorkflow`, `resumeWorkspaceWorkflow`, `archiveWorkspaceWorkflow`,
   `unarchiveWorkspaceWorkflow`); and read its counts (`getWorkspaceWorkflowStats`). The workspace in each
-  path is `personal`: a session has no other, and a path that names an organization is refused. What the
+  path is your partner workspace, the `workspaceId` the session answers with: a session has no other, and a
+  path that names any other workspace (a team you belong to included) answers 404. What the
   session makes is filed for this managed user (`managedUserId`), the lists hold only this user's workflows,
   and it can reach only workflows made for this managed user; any other workflow, including one of yours
   or of another of your users, answers 404. A workflow can chain only the compositions you made for this
@@ -577,10 +753,10 @@ the token is never stored where a retry could read it back. The answer is sent w
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The managed user the session is for (Widgetic's id for the user)
- @return ApiCreateManagedUserEditorSession_0Request
+ @return ApiCreateManagedUserEditorSessionRequest
 */
-func (a *ManagedUsersAPIService) CreateManagedUserEditorSession(ctx context.Context, id string) ApiCreateManagedUserEditorSession_0Request {
-	return ApiCreateManagedUserEditorSession_0Request{
+func (a *ManagedUsersAPIService) CreateManagedUserEditorSession(ctx context.Context, id string) ApiCreateManagedUserEditorSessionRequest {
+	return ApiCreateManagedUserEditorSessionRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -589,7 +765,7 @@ func (a *ManagedUsersAPIService) CreateManagedUserEditorSession(ctx context.Cont
 
 // Execute executes the request
 //  @return EditorSessionResponse
-func (a *ManagedUsersAPIService) CreateManagedUserEditorSessionExecute(r ApiCreateManagedUserEditorSession_0Request) (*EditorSessionResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) CreateManagedUserEditorSessionExecute(r ApiCreateManagedUserEditorSessionRequest) (*EditorSessionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -744,201 +920,27 @@ func (a *ManagedUsersAPIService) CreateManagedUserEditorSessionExecute(r ApiCrea
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateManagedUser_0Request struct {
-	ctx context.Context
-	ApiService *ManagedUsersAPIService
-	idempotencyKey *string
-	createManagedUserRequest *CreateManagedUserRequest
-}
-
-// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateManagedUser_0Request) IdempotencyKey(idempotencyKey string) ApiCreateManagedUser_0Request {
-	r.idempotencyKey = &idempotencyKey
-	return r
-}
-
-func (r ApiCreateManagedUser_0Request) CreateManagedUserRequest(createManagedUserRequest CreateManagedUserRequest) ApiCreateManagedUser_0Request {
-	r.createManagedUserRequest = &createManagedUserRequest
-	return r
-}
-
-func (r ApiCreateManagedUser_0Request) Execute() (*ManagedUserResponse, *http.Response, error) {
-	return r.ApiService.CreateManagedUserExecute(r)
-}
-
-/*
-CreateManagedUser_0 Create Managed User
-
-Creates a new managed user for a partner account.
-
-The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one
-managed user is created, not two.
-
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateManagedUser_0Request
-*/
-func (a *ManagedUsersAPIService) CreateManagedUser(ctx context.Context) ApiCreateManagedUser_0Request {
-	return ApiCreateManagedUser_0Request{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-//  @return ManagedUserResponse
-func (a *ManagedUsersAPIService) CreateManagedUserExecute(r ApiCreateManagedUser_0Request) (*ManagedUserResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ManagedUserResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.CreateManagedUser")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/managed-users"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.idempotencyKey == nil {
-		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
-	}
-	if strlen(*r.idempotencyKey) < 8 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
-	}
-	if strlen(*r.idempotencyKey) > 50 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
-	}
-	if r.createManagedUserRequest == nil {
-		return localVarReturnValue, nil, reportError("createManagedUserRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
-	// body params
-	localVarPostBody = r.createManagedUserRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiDeleteManagedUser_0Request struct {
+type ApiDeleteManagedUserRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiDeleteManagedUser_0Request) Execute() (*DeleteManagedUser200Response, *http.Response, error) {
+func (r ApiDeleteManagedUserRequest) Execute() (*ManagedUserRemovalResponse, *http.Response, error) {
 	return r.ApiService.DeleteManagedUserExecute(r)
 }
 
 /*
-DeleteManagedUser_0 Delete Managed User
+DeleteManagedUser Delete Managed User
 
 Deletes a managed user by ID. Its editor sessions end with it. What was filed under it (compositions, widgets, uploads) stays in your account, untagged.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the managed user to delete
- @return ApiDeleteManagedUser_0Request
+ @return ApiDeleteManagedUserRequest
 */
-func (a *ManagedUsersAPIService) DeleteManagedUser(ctx context.Context, id string) ApiDeleteManagedUser_0Request {
-	return ApiDeleteManagedUser_0Request{
+func (a *ManagedUsersAPIService) DeleteManagedUser(ctx context.Context, id string) ApiDeleteManagedUserRequest {
+	return ApiDeleteManagedUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -946,13 +948,13 @@ func (a *ManagedUsersAPIService) DeleteManagedUser(ctx context.Context, id strin
 }
 
 // Execute executes the request
-//  @return DeleteManagedUser200Response
-func (a *ManagedUsersAPIService) DeleteManagedUserExecute(r ApiDeleteManagedUser_0Request) (*DeleteManagedUser200Response, *http.Response, error) {
+//  @return ManagedUserRemovalResponse
+func (a *ManagedUsersAPIService) DeleteManagedUserExecute(r ApiDeleteManagedUserRequest) (*ManagedUserRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteManagedUser200Response
+		localVarReturnValue  *ManagedUserRemovalResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.DeleteManagedUser")
@@ -1053,7 +1055,7 @@ func (a *ManagedUsersAPIService) DeleteManagedUserExecute(r ApiDeleteManagedUser
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetAllManagedUsers_0Request struct {
+type ApiGetAllManagedUsersRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	page *int32
@@ -1062,37 +1064,37 @@ type ApiGetAllManagedUsers_0Request struct {
 }
 
 // Page number for pagination
-func (r ApiGetAllManagedUsers_0Request) Page(page int32) ApiGetAllManagedUsers_0Request {
+func (r ApiGetAllManagedUsersRequest) Page(page int32) ApiGetAllManagedUsersRequest {
 	r.page = &page
 	return r
 }
 
 // Number of items per page
-func (r ApiGetAllManagedUsers_0Request) Size(size int32) ApiGetAllManagedUsers_0Request {
+func (r ApiGetAllManagedUsersRequest) Size(size int32) ApiGetAllManagedUsersRequest {
 	r.size = &size
 	return r
 }
 
 // Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400.
-func (r ApiGetAllManagedUsers_0Request) Sort(sort string) ApiGetAllManagedUsers_0Request {
+func (r ApiGetAllManagedUsersRequest) Sort(sort string) ApiGetAllManagedUsersRequest {
 	r.sort = &sort
 	return r
 }
 
-func (r ApiGetAllManagedUsers_0Request) Execute() (*GetAllManagedUsers200Response, *http.Response, error) {
+func (r ApiGetAllManagedUsersRequest) Execute() (*GetAllManagedUsers200Response, *http.Response, error) {
 	return r.ApiService.GetAllManagedUsersExecute(r)
 }
 
 /*
-GetAllManagedUsers_0 Get Managed Users
+GetAllManagedUsers Get Managed Users
 
 Retrieve the managed users you manage, with pagination support. (Admins see every partner's managed users.)
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetAllManagedUsers_0Request
+ @return ApiGetAllManagedUsersRequest
 */
-func (a *ManagedUsersAPIService) GetAllManagedUsers(ctx context.Context) ApiGetAllManagedUsers_0Request {
-	return ApiGetAllManagedUsers_0Request{
+func (a *ManagedUsersAPIService) GetAllManagedUsers(ctx context.Context) ApiGetAllManagedUsersRequest {
+	return ApiGetAllManagedUsersRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -1100,7 +1102,7 @@ func (a *ManagedUsersAPIService) GetAllManagedUsers(ctx context.Context) ApiGetA
 
 // Execute executes the request
 //  @return GetAllManagedUsers200Response
-func (a *ManagedUsersAPIService) GetAllManagedUsersExecute(r ApiGetAllManagedUsers_0Request) (*GetAllManagedUsers200Response, *http.Response, error) {
+func (a *ManagedUsersAPIService) GetAllManagedUsersExecute(r ApiGetAllManagedUsersRequest) (*GetAllManagedUsers200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1212,27 +1214,27 @@ func (a *ManagedUsersAPIService) GetAllManagedUsersExecute(r ApiGetAllManagedUse
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUserById_0Request struct {
+type ApiGetManagedUserByIdRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiGetManagedUserById_0Request) Execute() (*ManagedUserResponse, *http.Response, error) {
+func (r ApiGetManagedUserByIdRequest) Execute() (*ManagedUserResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUserByIdExecute(r)
 }
 
 /*
-GetManagedUserById_0 Get Managed User By ID
+GetManagedUserById Get Managed User By ID
 
 Retrieves a specific managed user by ID.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the managed user to retrieve
- @return ApiGetManagedUserById_0Request
+ @return ApiGetManagedUserByIdRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUserById(ctx context.Context, id string) ApiGetManagedUserById_0Request {
-	return ApiGetManagedUserById_0Request{
+func (a *ManagedUsersAPIService) GetManagedUserById(ctx context.Context, id string) ApiGetManagedUserByIdRequest {
+	return ApiGetManagedUserByIdRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1241,7 +1243,7 @@ func (a *ManagedUsersAPIService) GetManagedUserById(ctx context.Context, id stri
 
 // Execute executes the request
 //  @return ManagedUserResponse
-func (a *ManagedUsersAPIService) GetManagedUserByIdExecute(r ApiGetManagedUserById_0Request) (*ManagedUserResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) GetManagedUserByIdExecute(r ApiGetManagedUserByIdRequest) (*ManagedUserResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1347,25 +1349,25 @@ func (a *ManagedUsersAPIService) GetManagedUserByIdExecute(r ApiGetManagedUserBy
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUserDesignDefaults_0Request struct {
+type ApiGetManagedUserDesignDefaultsRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiGetManagedUserDesignDefaults_0Request) Execute() (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+func (r ApiGetManagedUserDesignDefaultsRequest) Execute() (*DesignDefaultsResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUserDesignDefaultsExecute(r)
 }
 
 /*
-GetManagedUserDesignDefaults_0 Read design defaults for one managed user
+GetManagedUserDesignDefaults Read design defaults for one managed user
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiGetManagedUserDesignDefaults_0Request
+ @return ApiGetManagedUserDesignDefaultsRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUserDesignDefaults(ctx context.Context, id string) ApiGetManagedUserDesignDefaults_0Request {
-	return ApiGetManagedUserDesignDefaults_0Request{
+func (a *ManagedUsersAPIService) GetManagedUserDesignDefaults(ctx context.Context, id string) ApiGetManagedUserDesignDefaultsRequest {
+	return ApiGetManagedUserDesignDefaultsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1373,13 +1375,13 @@ func (a *ManagedUsersAPIService) GetManagedUserDesignDefaults(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return GetPartnerDesignDefaults200Response
-func (a *ManagedUsersAPIService) GetManagedUserDesignDefaultsExecute(r ApiGetManagedUserDesignDefaults_0Request) (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+//  @return DesignDefaultsResponse
+func (a *ManagedUsersAPIService) GetManagedUserDesignDefaultsExecute(r ApiGetManagedUserDesignDefaultsRequest) (*DesignDefaultsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerDesignDefaults200Response
+		localVarReturnValue  *DesignDefaultsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.GetManagedUserDesignDefaults")
@@ -1480,25 +1482,25 @@ func (a *ManagedUsersAPIService) GetManagedUserDesignDefaultsExecute(r ApiGetMan
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUserLimits_0Request struct {
+type ApiGetManagedUserLimitsRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiGetManagedUserLimits_0Request) Execute() (*GetManagedUserLimits200Response, *http.Response, error) {
+func (r ApiGetManagedUserLimitsRequest) Execute() (*ManagedUserLimitsResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUserLimitsExecute(r)
 }
 
 /*
-GetManagedUserLimits_0 Read monthly credit cap and usage for one managed user
+GetManagedUserLimits Read monthly credit cap and usage for one managed user
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiGetManagedUserLimits_0Request
+ @return ApiGetManagedUserLimitsRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUserLimits(ctx context.Context, id string) ApiGetManagedUserLimits_0Request {
-	return ApiGetManagedUserLimits_0Request{
+func (a *ManagedUsersAPIService) GetManagedUserLimits(ctx context.Context, id string) ApiGetManagedUserLimitsRequest {
+	return ApiGetManagedUserLimitsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1506,13 +1508,13 @@ func (a *ManagedUsersAPIService) GetManagedUserLimits(ctx context.Context, id st
 }
 
 // Execute executes the request
-//  @return GetManagedUserLimits200Response
-func (a *ManagedUsersAPIService) GetManagedUserLimitsExecute(r ApiGetManagedUserLimits_0Request) (*GetManagedUserLimits200Response, *http.Response, error) {
+//  @return ManagedUserLimitsResponse
+func (a *ManagedUsersAPIService) GetManagedUserLimitsExecute(r ApiGetManagedUserLimitsRequest) (*ManagedUserLimitsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetManagedUserLimits200Response
+		localVarReturnValue  *ManagedUserLimitsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.GetManagedUserLimits")
@@ -1613,25 +1615,25 @@ func (a *ManagedUsersAPIService) GetManagedUserLimitsExecute(r ApiGetManagedUser
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUserStorageUsage_0Request struct {
+type ApiGetManagedUserStorageUsageRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiGetManagedUserStorageUsage_0Request) Execute() (*GetManagedUserStorageUsage200Response, *http.Response, error) {
+func (r ApiGetManagedUserStorageUsageRequest) Execute() (*GetManagedUserStorageUsage200Response, *http.Response, error) {
 	return r.ApiService.GetManagedUserStorageUsageExecute(r)
 }
 
 /*
-GetManagedUserStorageUsage_0 Storage used by one managed user's uploads
+GetManagedUserStorageUsage Storage used by one managed user's uploads
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiGetManagedUserStorageUsage_0Request
+ @return ApiGetManagedUserStorageUsageRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUserStorageUsage(ctx context.Context, id string) ApiGetManagedUserStorageUsage_0Request {
-	return ApiGetManagedUserStorageUsage_0Request{
+func (a *ManagedUsersAPIService) GetManagedUserStorageUsage(ctx context.Context, id string) ApiGetManagedUserStorageUsageRequest {
+	return ApiGetManagedUserStorageUsageRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1640,7 +1642,7 @@ func (a *ManagedUsersAPIService) GetManagedUserStorageUsage(ctx context.Context,
 
 // Execute executes the request
 //  @return GetManagedUserStorageUsage200Response
-func (a *ManagedUsersAPIService) GetManagedUserStorageUsageExecute(r ApiGetManagedUserStorageUsage_0Request) (*GetManagedUserStorageUsage200Response, *http.Response, error) {
+func (a *ManagedUsersAPIService) GetManagedUserStorageUsageExecute(r ApiGetManagedUserStorageUsageRequest) (*GetManagedUserStorageUsage200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1746,7 +1748,7 @@ func (a *ManagedUsersAPIService) GetManagedUserStorageUsageExecute(r ApiGetManag
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUserUsage_0Request struct {
+type ApiGetManagedUserUsageRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
@@ -1755,23 +1757,23 @@ type ApiGetManagedUserUsage_0Request struct {
 }
 
 // Start of the period, included: an ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default: 30 days before &#x60;endDate&#x60;. 
-func (r ApiGetManagedUserUsage_0Request) StartDate(startDate string) ApiGetManagedUserUsage_0Request {
+func (r ApiGetManagedUserUsageRequest) StartDate(startDate string) ApiGetManagedUserUsageRequest {
 	r.startDate = &startDate
 	return r
 }
 
 // End of the period, not included, in the same forms. Default: now. It must be after &#x60;startDate&#x60;, by at most 366 days. 
-func (r ApiGetManagedUserUsage_0Request) EndDate(endDate string) ApiGetManagedUserUsage_0Request {
+func (r ApiGetManagedUserUsageRequest) EndDate(endDate string) ApiGetManagedUserUsageRequest {
 	r.endDate = &endDate
 	return r
 }
 
-func (r ApiGetManagedUserUsage_0Request) Execute() (*ManagedUserUsageResponse, *http.Response, error) {
+func (r ApiGetManagedUserUsageRequest) Execute() (*ManagedUserUsageResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUserUsageExecute(r)
 }
 
 /*
-GetManagedUserUsage_0 What a managed user's editor sessions spent
+GetManagedUserUsage What a managed user's editor sessions spent
 
 Says how many credits the editor sessions of one of your managed users took from your account over a
 period, in total and for each operation. A generation costs one credit, taken from your account when it
@@ -1789,10 +1791,10 @@ all of October give `startDate=2026-10-01` and `endDate=2026-11-01`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The managed user whose usage you want (Widgetic's id for the user)
- @return ApiGetManagedUserUsage_0Request
+ @return ApiGetManagedUserUsageRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUserUsage(ctx context.Context, id string) ApiGetManagedUserUsage_0Request {
-	return ApiGetManagedUserUsage_0Request{
+func (a *ManagedUsersAPIService) GetManagedUserUsage(ctx context.Context, id string) ApiGetManagedUserUsageRequest {
+	return ApiGetManagedUserUsageRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1801,7 +1803,7 @@ func (a *ManagedUsersAPIService) GetManagedUserUsage(ctx context.Context, id str
 
 // Execute executes the request
 //  @return ManagedUserUsageResponse
-func (a *ManagedUsersAPIService) GetManagedUserUsageExecute(r ApiGetManagedUserUsage_0Request) (*ManagedUserUsageResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) GetManagedUserUsageExecute(r ApiGetManagedUserUsageRequest) (*ManagedUserUsageResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1924,7 +1926,7 @@ func (a *ManagedUsersAPIService) GetManagedUserUsageExecute(r ApiGetManagedUserU
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetManagedUsersByManagerId_0Request struct {
+type ApiGetManagedUsersByManagerIdRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	managerId string
@@ -1934,38 +1936,38 @@ type ApiGetManagedUsersByManagerId_0Request struct {
 }
 
 // Page number for pagination
-func (r ApiGetManagedUsersByManagerId_0Request) Page(page int32) ApiGetManagedUsersByManagerId_0Request {
+func (r ApiGetManagedUsersByManagerIdRequest) Page(page int32) ApiGetManagedUsersByManagerIdRequest {
 	r.page = &page
 	return r
 }
 
 // Number of items per page
-func (r ApiGetManagedUsersByManagerId_0Request) Size(size int32) ApiGetManagedUsersByManagerId_0Request {
+func (r ApiGetManagedUsersByManagerIdRequest) Size(size int32) ApiGetManagedUsersByManagerIdRequest {
 	r.size = &size
 	return r
 }
 
 // Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400.
-func (r ApiGetManagedUsersByManagerId_0Request) Sort(sort string) ApiGetManagedUsersByManagerId_0Request {
+func (r ApiGetManagedUsersByManagerIdRequest) Sort(sort string) ApiGetManagedUsersByManagerIdRequest {
 	r.sort = &sort
 	return r
 }
 
-func (r ApiGetManagedUsersByManagerId_0Request) Execute() (*GetManagedUsersByManagerIdResponse, *http.Response, error) {
+func (r ApiGetManagedUsersByManagerIdRequest) Execute() (*GetManagedUsersByManagerIdResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUsersByManagerIdExecute(r)
 }
 
 /*
-GetManagedUsersByManagerId_0 Get Managed Users By Manager
+GetManagedUsersByManagerId Get Managed Users By Manager
 
 Retrieve managed users for a specific manager with pagination support.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param managerId ID of the manager
- @return ApiGetManagedUsersByManagerId_0Request
+ @return ApiGetManagedUsersByManagerIdRequest
 */
-func (a *ManagedUsersAPIService) GetManagedUsersByManagerId(ctx context.Context, managerId string) ApiGetManagedUsersByManagerId_0Request {
-	return ApiGetManagedUsersByManagerId_0Request{
+func (a *ManagedUsersAPIService) GetManagedUsersByManagerId(ctx context.Context, managerId string) ApiGetManagedUsersByManagerIdRequest {
+	return ApiGetManagedUsersByManagerIdRequest{
 		ApiService: a,
 		ctx: ctx,
 		managerId: managerId,
@@ -1974,7 +1976,7 @@ func (a *ManagedUsersAPIService) GetManagedUsersByManagerId(ctx context.Context,
 
 // Execute executes the request
 //  @return GetManagedUsersByManagerIdResponse
-func (a *ManagedUsersAPIService) GetManagedUsersByManagerIdExecute(r ApiGetManagedUsersByManagerId_0Request) (*GetManagedUsersByManagerIdResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) GetManagedUsersByManagerIdExecute(r ApiGetManagedUsersByManagerIdRequest) (*GetManagedUsersByManagerIdResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2087,19 +2089,268 @@ func (a *ManagedUsersAPIService) GetManagedUsersByManagerIdExecute(r ApiGetManag
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRevokeManagedUserEditorSession_0Request struct {
+type ApiListManagedUserEntriesRequest struct {
+	ctx context.Context
+	ApiService *ManagedUsersAPIService
+	id string
+	compositionId *string
+	table *string
+	limit *int32
+	order *string
+	since *time.Time
+	until *time.Time
+	cursor *string
+	context *map[string]string
+	filter *map[string]string
+}
+
+func (r ApiListManagedUserEntriesRequest) CompositionId(compositionId string) ApiListManagedUserEntriesRequest {
+	r.compositionId = &compositionId
+	return r
+}
+
+func (r ApiListManagedUserEntriesRequest) Table(table string) ApiListManagedUserEntriesRequest {
+	r.table = &table
+	return r
+}
+
+func (r ApiListManagedUserEntriesRequest) Limit(limit int32) ApiListManagedUserEntriesRequest {
+	r.limit = &limit
+	return r
+}
+
+// &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. 
+func (r ApiListManagedUserEntriesRequest) Order(order string) ApiListManagedUserEntriesRequest {
+	r.order = &order
+	return r
+}
+
+// Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. 
+func (r ApiListManagedUserEntriesRequest) Since(since time.Time) ApiListManagedUserEntriesRequest {
+	r.since = &since
+	return r
+}
+
+// Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). 
+func (r ApiListManagedUserEntriesRequest) Until(until time.Time) ApiListManagedUserEntriesRequest {
+	r.until = &until
+	return r
+}
+
+func (r ApiListManagedUserEntriesRequest) Cursor(cursor string) ApiListManagedUserEntriesRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters.
+func (r ApiListManagedUserEntriesRequest) Context(context map[string]string) ApiListManagedUserEntriesRequest {
+	r.context = &context
+	return r
+}
+
+// Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;.
+func (r ApiListManagedUserEntriesRequest) Filter(filter map[string]string) ApiListManagedUserEntriesRequest {
+	r.filter = &filter
+	return r
+}
+
+func (r ApiListManagedUserEntriesRequest) Execute() (*ManagedUserEntriesPageSuccess, *http.Response, error) {
+	return r.ApiService.ListManagedUserEntriesExecute(r)
+}
+
+/*
+ListManagedUserEntries List entries across a managed user's compositions
+
+Merges eligible tables (time and id columns) across the managed user's compositions in global time order, then compositionId, table, and id (byte order). Only tables with both a time and an id column take part. Rate limit 30 requests per minute.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiListManagedUserEntriesRequest
+*/
+func (a *ManagedUsersAPIService) ListManagedUserEntries(ctx context.Context, id string) ApiListManagedUserEntriesRequest {
+	return ApiListManagedUserEntriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserEntriesPageSuccess
+func (a *ManagedUsersAPIService) ListManagedUserEntriesExecute(r ApiListManagedUserEntriesRequest) (*ManagedUserEntriesPageSuccess, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserEntriesPageSuccess
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.ListManagedUserEntries")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/managed-users/{id}/entries"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.compositionId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compositionId", r.compositionId, "form", "")
+	}
+	if r.table != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "table", r.table, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
+	} else {
+		var defaultValue string = "desc"
+		r.order = &defaultValue
+	}
+	if r.since != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "since", r.since, "form", "")
+	}
+	if r.until != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "until", r.until, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.context != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "context", r.context, "deepObject", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "deepObject", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRevokeManagedUserEditorSessionRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 	sessionId string
 }
 
-func (r ApiRevokeManagedUserEditorSession_0Request) Execute() (*DeleteManagedUser200Response, *http.Response, error) {
+func (r ApiRevokeManagedUserEditorSessionRequest) Execute() (*ManagedUserRemovalResponse, *http.Response, error) {
 	return r.ApiService.RevokeManagedUserEditorSessionExecute(r)
 }
 
 /*
-RevokeManagedUserEditorSession_0 End one editor session of a managed user
+RevokeManagedUserEditorSession End one editor session of a managed user
 
 Ends the session at once: its token stops working on the next request (on another server of ours, within
 a few seconds). Ending a session that has already ended is fine.
@@ -2108,10 +2359,10 @@ a few seconds). Ending a session that has already ended is fine.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The managed user the session is for
  @param sessionId The `sessionId` of the session, from `createManagedUserEditorSession`
- @return ApiRevokeManagedUserEditorSession_0Request
+ @return ApiRevokeManagedUserEditorSessionRequest
 */
-func (a *ManagedUsersAPIService) RevokeManagedUserEditorSession(ctx context.Context, id string, sessionId string) ApiRevokeManagedUserEditorSession_0Request {
-	return ApiRevokeManagedUserEditorSession_0Request{
+func (a *ManagedUsersAPIService) RevokeManagedUserEditorSession(ctx context.Context, id string, sessionId string) ApiRevokeManagedUserEditorSessionRequest {
+	return ApiRevokeManagedUserEditorSessionRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2120,13 +2371,13 @@ func (a *ManagedUsersAPIService) RevokeManagedUserEditorSession(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return DeleteManagedUser200Response
-func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionExecute(r ApiRevokeManagedUserEditorSession_0Request) (*DeleteManagedUser200Response, *http.Response, error) {
+//  @return ManagedUserRemovalResponse
+func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionExecute(r ApiRevokeManagedUserEditorSessionRequest) (*ManagedUserRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteManagedUser200Response
+		localVarReturnValue  *ManagedUserRemovalResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.RevokeManagedUserEditorSession")
@@ -2228,18 +2479,18 @@ func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionExecute(r ApiRevo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRevokeManagedUserEditorSessions_0Request struct {
+type ApiRevokeManagedUserEditorSessionsRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 }
 
-func (r ApiRevokeManagedUserEditorSessions_0Request) Execute() (*RevokeManagedUserEditorSessionsResponse, *http.Response, error) {
+func (r ApiRevokeManagedUserEditorSessionsRequest) Execute() (*RevokeManagedUserEditorSessionsResponse, *http.Response, error) {
 	return r.ApiService.RevokeManagedUserEditorSessionsExecute(r)
 }
 
 /*
-RevokeManagedUserEditorSessions_0 End every editor session of a managed user
+RevokeManagedUserEditorSessions End every editor session of a managed user
 
 Ends all of the managed user's live editor sessions at once, for example when the user signs out of your
 platform. Their tokens stop working on the next request (on another server of ours, within a few seconds).
@@ -2248,10 +2499,10 @@ It is fine to call it for a user who has none.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The managed user whose sessions end
- @return ApiRevokeManagedUserEditorSessions_0Request
+ @return ApiRevokeManagedUserEditorSessionsRequest
 */
-func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessions(ctx context.Context, id string) ApiRevokeManagedUserEditorSessions_0Request {
-	return ApiRevokeManagedUserEditorSessions_0Request{
+func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessions(ctx context.Context, id string) ApiRevokeManagedUserEditorSessionsRequest {
+	return ApiRevokeManagedUserEditorSessionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2260,7 +2511,7 @@ func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessions(ctx context.Con
 
 // Execute executes the request
 //  @return RevokeManagedUserEditorSessionsResponse
-func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionsExecute(r ApiRevokeManagedUserEditorSessions_0Request) (*RevokeManagedUserEditorSessionsResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionsExecute(r ApiRevokeManagedUserEditorSessionsRequest) (*RevokeManagedUserEditorSessionsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -2366,24 +2617,24 @@ func (a *ManagedUsersAPIService) RevokeManagedUserEditorSessionsExecute(r ApiRev
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetManagedUserDesignDefaults_0Request struct {
+type ApiSetManagedUserDesignDefaultsRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 	setPartnerDesignDefaultsRequest *SetPartnerDesignDefaultsRequest
 }
 
-func (r ApiSetManagedUserDesignDefaults_0Request) SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest SetPartnerDesignDefaultsRequest) ApiSetManagedUserDesignDefaults_0Request {
+func (r ApiSetManagedUserDesignDefaultsRequest) SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest SetPartnerDesignDefaultsRequest) ApiSetManagedUserDesignDefaultsRequest {
 	r.setPartnerDesignDefaultsRequest = &setPartnerDesignDefaultsRequest
 	return r
 }
 
-func (r ApiSetManagedUserDesignDefaults_0Request) Execute() (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+func (r ApiSetManagedUserDesignDefaultsRequest) Execute() (*DesignDefaultsResponse, *http.Response, error) {
 	return r.ApiService.SetManagedUserDesignDefaultsExecute(r)
 }
 
 /*
-SetManagedUserDesignDefaults_0 Set or clear design defaults for one managed user
+SetManagedUserDesignDefaults Set or clear design defaults for one managed user
 
 Send `{ "design": { ... } }` to store a JSON object (at most 64 KB, nesting depth 32), or `{ "design": null }`
 to remove the override. New compositions for this customer merge this layer over the partner default and
@@ -2392,10 +2643,10 @@ under the request body.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiSetManagedUserDesignDefaults_0Request
+ @return ApiSetManagedUserDesignDefaultsRequest
 */
-func (a *ManagedUsersAPIService) SetManagedUserDesignDefaults(ctx context.Context, id string) ApiSetManagedUserDesignDefaults_0Request {
-	return ApiSetManagedUserDesignDefaults_0Request{
+func (a *ManagedUsersAPIService) SetManagedUserDesignDefaults(ctx context.Context, id string) ApiSetManagedUserDesignDefaultsRequest {
+	return ApiSetManagedUserDesignDefaultsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2403,13 +2654,13 @@ func (a *ManagedUsersAPIService) SetManagedUserDesignDefaults(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return GetPartnerDesignDefaults200Response
-func (a *ManagedUsersAPIService) SetManagedUserDesignDefaultsExecute(r ApiSetManagedUserDesignDefaults_0Request) (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+//  @return DesignDefaultsResponse
+func (a *ManagedUsersAPIService) SetManagedUserDesignDefaultsExecute(r ApiSetManagedUserDesignDefaultsRequest) (*DesignDefaultsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerDesignDefaults200Response
+		localVarReturnValue  *DesignDefaultsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.SetManagedUserDesignDefaults")
@@ -2526,34 +2777,34 @@ func (a *ManagedUsersAPIService) SetManagedUserDesignDefaultsExecute(r ApiSetMan
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetManagedUserLimits_0Request struct {
+type ApiSetManagedUserLimitsRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
 	setManagedUserLimitsRequest *SetManagedUserLimitsRequest
 }
 
-func (r ApiSetManagedUserLimits_0Request) SetManagedUserLimitsRequest(setManagedUserLimitsRequest SetManagedUserLimitsRequest) ApiSetManagedUserLimits_0Request {
+func (r ApiSetManagedUserLimitsRequest) SetManagedUserLimitsRequest(setManagedUserLimitsRequest SetManagedUserLimitsRequest) ApiSetManagedUserLimitsRequest {
 	r.setManagedUserLimitsRequest = &setManagedUserLimitsRequest
 	return r
 }
 
-func (r ApiSetManagedUserLimits_0Request) Execute() (*GetManagedUserLimits200Response, *http.Response, error) {
+func (r ApiSetManagedUserLimitsRequest) Execute() (*ManagedUserLimitsResponse, *http.Response, error) {
 	return r.ApiService.SetManagedUserLimitsExecute(r)
 }
 
 /*
-SetManagedUserLimits_0 Set or clear the monthly credit cap for one managed user
+SetManagedUserLimits Set or clear the monthly credit cap for one managed user
 
 Send monthlyCredits as a whole number from 0 up to 2147483647 to cap what this customer's editor sessions may spend in a UTC calendar month, or null to remove the cap. The cap counts the credits the customer's sessions spent that month (refunded credits do not count) and applies to all of the customer's sessions together, beside any `max_credits` a single session was given. A cap of 0 stops all paid work by this customer until you raise it. The cap starts counting from the first of the month (UTC); a cap set below what was already spent this month stops further work at once.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiSetManagedUserLimits_0Request
+ @return ApiSetManagedUserLimitsRequest
 */
-func (a *ManagedUsersAPIService) SetManagedUserLimits(ctx context.Context, id string) ApiSetManagedUserLimits_0Request {
-	return ApiSetManagedUserLimits_0Request{
+func (a *ManagedUsersAPIService) SetManagedUserLimits(ctx context.Context, id string) ApiSetManagedUserLimitsRequest {
+	return ApiSetManagedUserLimitsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2561,13 +2812,13 @@ func (a *ManagedUsersAPIService) SetManagedUserLimits(ctx context.Context, id st
 }
 
 // Execute executes the request
-//  @return GetManagedUserLimits200Response
-func (a *ManagedUsersAPIService) SetManagedUserLimitsExecute(r ApiSetManagedUserLimits_0Request) (*GetManagedUserLimits200Response, *http.Response, error) {
+//  @return ManagedUserLimitsResponse
+func (a *ManagedUsersAPIService) SetManagedUserLimitsExecute(r ApiSetManagedUserLimitsRequest) (*ManagedUserLimitsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetManagedUserLimits200Response
+		localVarReturnValue  *ManagedUserLimitsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedUsersAPIService.SetManagedUserLimits")
@@ -2684,7 +2935,7 @@ func (a *ManagedUsersAPIService) SetManagedUserLimitsExecute(r ApiSetManagedUser
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdateManagedUser_0Request struct {
+type ApiUpdateManagedUserRequest struct {
 	ctx context.Context
 	ApiService *ManagedUsersAPIService
 	id string
@@ -2693,22 +2944,22 @@ type ApiUpdateManagedUser_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdateManagedUser_0Request) IdempotencyKey(idempotencyKey string) ApiUpdateManagedUser_0Request {
+func (r ApiUpdateManagedUserRequest) IdempotencyKey(idempotencyKey string) ApiUpdateManagedUserRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiUpdateManagedUser_0Request) UpdateManagedUser(updateManagedUser UpdateManagedUser) ApiUpdateManagedUser_0Request {
+func (r ApiUpdateManagedUserRequest) UpdateManagedUser(updateManagedUser UpdateManagedUser) ApiUpdateManagedUserRequest {
 	r.updateManagedUser = &updateManagedUser
 	return r
 }
 
-func (r ApiUpdateManagedUser_0Request) Execute() (*ManagedUserResponse, *http.Response, error) {
+func (r ApiUpdateManagedUserRequest) Execute() (*ManagedUserResponse, *http.Response, error) {
 	return r.ApiService.UpdateManagedUserExecute(r)
 }
 
 /*
-UpdateManagedUser_0 Update Managed User
+UpdateManagedUser Update Managed User
 
 Updates an existing managed user. Only `externalId`, `metadata` and `isActive` can change, and `metadata`
 is replaced as a whole, so send all of it. `isActive: false` switches the managed user off: what it
@@ -2720,10 +2971,10 @@ The `Idempotency-Key` header is required (`400` without it).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the managed user to update
- @return ApiUpdateManagedUser_0Request
+ @return ApiUpdateManagedUserRequest
 */
-func (a *ManagedUsersAPIService) UpdateManagedUser(ctx context.Context, id string) ApiUpdateManagedUser_0Request {
-	return ApiUpdateManagedUser_0Request{
+func (a *ManagedUsersAPIService) UpdateManagedUser(ctx context.Context, id string) ApiUpdateManagedUserRequest {
+	return ApiUpdateManagedUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2732,7 +2983,7 @@ func (a *ManagedUsersAPIService) UpdateManagedUser(ctx context.Context, id strin
 
 // Execute executes the request
 //  @return ManagedUserResponse
-func (a *ManagedUsersAPIService) UpdateManagedUserExecute(r ApiUpdateManagedUser_0Request) (*ManagedUserResponse, *http.Response, error) {
+func (a *ManagedUsersAPIService) UpdateManagedUserExecute(r ApiUpdateManagedUserRequest) (*ManagedUserResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}

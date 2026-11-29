@@ -4,53 +4,53 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**ConfirmPartnerAdapterConnection_0**](PartnersAPI.md#ConfirmPartnerAdapterConnection_0) | **Post** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it
-[**CreatePartnerExtraCreditsInvoice_0**](PartnersAPI.md#CreatePartnerExtraCreditsInvoice_0) | **Post** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner
-[**GetMyPartners_0**](PartnersAPI.md#GetMyPartners_0) | **Get** /partners/mine | Find the partner you administer
-[**GetPartnerAdapterConnections_0**](PartnersAPI.md#GetPartnerAdapterConnections_0) | **Get** /partners/{partnerId}/adapter-connections | See which adapter keys a partner has connected
-[**GetPartnerAnalyticsByManagedUser_0**](PartnersAPI.md#GetPartnerAnalyticsByManagedUser_0) | **Get** /partners/{partnerId}/analytics/managed-users | What each managed user&#39;s widgets did
-[**GetPartnerAnalyticsSummary_0**](PartnersAPI.md#GetPartnerAnalyticsSummary_0) | **Get** /partners/{partnerId}/analytics/summary | What was done with a partner&#39;s published widgets
-[**GetPartnerAnalyticsTimeline_0**](PartnersAPI.md#GetPartnerAnalyticsTimeline_0) | **Get** /partners/{partnerId}/analytics/timeline | What was done with a partner&#39;s widgets, day by day
-[**GetPartnerAnalyticsTopWidgets_0**](PartnersAPI.md#GetPartnerAnalyticsTopWidgets_0) | **Get** /partners/{partnerId}/analytics/top-widgets | Which widgets were viewed the most
-[**GetPartnerBillingOverview_0**](PartnersAPI.md#GetPartnerBillingOverview_0) | **Get** /partners/{partnerId}/billing-overview | Get comprehensive partner billing overview
-[**GetPartnerContract_0**](PartnersAPI.md#GetPartnerContract_0) | **Get** /partners/{partnerId}/contract | Get a partner&#39;s contract
-[**GetPartnerCreditBalance_0**](PartnersAPI.md#GetPartnerCreditBalance_0) | **Get** /partners/{partnerId}/credits/balance | Get partner credit balance
-[**GetPartnerCreditTransactions_0**](PartnersAPI.md#GetPartnerCreditTransactions_0) | **Get** /partners/{partnerId}/credits/transactions | Get partner credit transaction history
-[**GetPartnerDataDatabase_0**](PartnersAPI.md#GetPartnerDataDatabase_0) | **Get** /partners/{partnerId}/data-database | See the Neon database a partner keeps the data of its compositions in
-[**GetPartnerDesignDefaults_0**](PartnersAPI.md#GetPartnerDesignDefaults_0) | **Get** /partners/{partnerId}/design-defaults | Read partner-wide design defaults
-[**GetPartnerEntryContextSigning_0**](PartnersAPI.md#GetPartnerEntryContextSigning_0) | **Get** /partners/{partnerId}/entry-context-signing | See how the context of your embeds is signed
-[**GetPartnerNotificationSettings_0**](PartnersAPI.md#GetPartnerNotificationSettings_0) | **Get** /partners/{partnerId}/notifications/settings | Where your notifications go
-[**GetPartnerStorageDestination_0**](PartnersAPI.md#GetPartnerStorageDestination_0) | **Get** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored
-[**GetPartnerStorageUsage_0**](PartnersAPI.md#GetPartnerStorageUsage_0) | **Get** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store
-[**ListPartnerNotificationDeliveries_0**](PartnersAPI.md#ListPartnerNotificationDeliveries_0) | **Get** /partners/{partnerId}/notifications/deliveries | How your notifications reached you
-[**ListPartnerNotifications_0**](PartnersAPI.md#ListPartnerNotifications_0) | **Get** /partners/{partnerId}/notifications | What your partner account was told
-[**ListPartnerPresets_0**](PartnersAPI.md#ListPartnerPresets_0) | **Get** /partners/{partnerId}/presets | List the widgets a partner offers as presets
-[**ListPartnerWorkflowPresets_0**](PartnersAPI.md#ListPartnerWorkflowPresets_0) | **Get** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start
-[**RemovePartnerAdapterConnection_0**](PartnersAPI.md#RemovePartnerAdapterConnection_0) | **Delete** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner
-[**RemovePartnerDataDatabase_0**](PartnersAPI.md#RemovePartnerDataDatabase_0) | **Delete** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database
-[**RemovePartnerPreset_0**](PartnersAPI.md#RemovePartnerPreset_0) | **Delete** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets
-[**RemovePartnerStorageDestination_0**](PartnersAPI.md#RemovePartnerStorageDestination_0) | **Delete** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket
-[**RemovePartnerWorkflowPreset_0**](PartnersAPI.md#RemovePartnerWorkflowPreset_0) | **Delete** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start
-[**ReplayPartnerNotificationDelivery_0**](PartnersAPI.md#ReplayPartnerNotificationDelivery_0) | **Post** /partners/{partnerId}/notifications/deliveries/{deliveryId}/replay | Send a webhook delivery again
-[**RotatePartnerEntryContextSecret_0**](PartnersAPI.md#RotatePartnerEntryContextSecret_0) | **Post** /partners/{partnerId}/entry-context-signing/secret | Make a secret to sign the context of your embeds
-[**RotatePartnerWebhookSecret_0**](PartnersAPI.md#RotatePartnerWebhookSecret_0) | **Post** /partners/{partnerId}/notifications/webhook-secret | Make a new secret for your webhook
-[**SendPartnerNotificationTestEvent_0**](PartnersAPI.md#SendPartnerNotificationTestEvent_0) | **Post** /partners/{partnerId}/notifications/test-event | Send a test event to your webhook
-[**SetPartnerAdapterConnection_0**](PartnersAPI.md#SetPartnerAdapterConnection_0) | **Put** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to a partner
-[**SetPartnerDataDatabase_0**](PartnersAPI.md#SetPartnerDataDatabase_0) | **Put** /partners/{partnerId}/data-database | Keep the data of a partner&#39;s compositions in a Neon database of its own
-[**SetPartnerDesignDefaults_0**](PartnersAPI.md#SetPartnerDesignDefaults_0) | **Put** /partners/{partnerId}/design-defaults | Set or clear partner-wide design defaults
-[**SetPartnerPreset_0**](PartnersAPI.md#SetPartnerPreset_0) | **Put** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset
-[**SetPartnerStorageDestination_0**](PartnersAPI.md#SetPartnerStorageDestination_0) | **Put** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored
-[**SetPartnerWorkflowPreset_0**](PartnersAPI.md#SetPartnerWorkflowPreset_0) | **Put** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers
-[**UpdatePartnerEntryContextSigning_0**](PartnersAPI.md#UpdatePartnerEntryContextSigning_0) | **Put** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it
-[**UpdatePartnerNotificationSettings_0**](PartnersAPI.md#UpdatePartnerNotificationSettings_0) | **Put** /partners/{partnerId}/notifications/settings | Choose where your notifications go
-[**VerifyPartnerDataDatabase_0**](PartnersAPI.md#VerifyPartnerDataDatabase_0) | **Post** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works
-[**VerifyPartnerStorageDestination_0**](PartnersAPI.md#VerifyPartnerStorageDestination_0) | **Post** /partners/{partnerId}/storage/verify | Check that a partner&#39;s storage destination still works
+[**ConfirmPartnerAdapterConnection**](PartnersAPI.md#ConfirmPartnerAdapterConnection) | **Post** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it
+[**CreatePartnerExtraCreditsInvoice**](PartnersAPI.md#CreatePartnerExtraCreditsInvoice) | **Post** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner
+[**GetMyPartners**](PartnersAPI.md#GetMyPartners) | **Get** /partners/mine | Find the partner you administer
+[**GetPartnerAdapterConnections**](PartnersAPI.md#GetPartnerAdapterConnections) | **Get** /partners/{partnerId}/adapter-connections | See which adapter keys a partner has connected
+[**GetPartnerAnalyticsByManagedUser**](PartnersAPI.md#GetPartnerAnalyticsByManagedUser) | **Get** /partners/{partnerId}/analytics/managed-users | What each managed user&#39;s widgets did
+[**GetPartnerAnalyticsSummary**](PartnersAPI.md#GetPartnerAnalyticsSummary) | **Get** /partners/{partnerId}/analytics/summary | What was done with a partner&#39;s published widgets
+[**GetPartnerAnalyticsTimeline**](PartnersAPI.md#GetPartnerAnalyticsTimeline) | **Get** /partners/{partnerId}/analytics/timeline | What was done with a partner&#39;s widgets, day by day
+[**GetPartnerAnalyticsTopWidgets**](PartnersAPI.md#GetPartnerAnalyticsTopWidgets) | **Get** /partners/{partnerId}/analytics/top-widgets | Which widgets were viewed the most
+[**GetPartnerBillingOverview**](PartnersAPI.md#GetPartnerBillingOverview) | **Get** /partners/{partnerId}/billing-overview | Get comprehensive partner billing overview
+[**GetPartnerContract**](PartnersAPI.md#GetPartnerContract) | **Get** /partners/{partnerId}/contract | Get a partner&#39;s contract
+[**GetPartnerCreditBalance**](PartnersAPI.md#GetPartnerCreditBalance) | **Get** /partners/{partnerId}/credits/balance | Get partner credit balance
+[**GetPartnerCreditTransactions**](PartnersAPI.md#GetPartnerCreditTransactions) | **Get** /partners/{partnerId}/credits/transactions | Get partner credit transaction history
+[**GetPartnerDataDatabase**](PartnersAPI.md#GetPartnerDataDatabase) | **Get** /partners/{partnerId}/data-database | See the Neon database a partner keeps the data of its compositions in
+[**GetPartnerDesignDefaults**](PartnersAPI.md#GetPartnerDesignDefaults) | **Get** /partners/{partnerId}/design-defaults | Read partner-wide design defaults
+[**GetPartnerEntryContextSigning**](PartnersAPI.md#GetPartnerEntryContextSigning) | **Get** /partners/{partnerId}/entry-context-signing | See how the context of your embeds is signed
+[**GetPartnerNotificationSettings**](PartnersAPI.md#GetPartnerNotificationSettings) | **Get** /partners/{partnerId}/notifications/settings | Where your notifications go
+[**GetPartnerStorageDestination**](PartnersAPI.md#GetPartnerStorageDestination) | **Get** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored
+[**GetPartnerStorageUsage**](PartnersAPI.md#GetPartnerStorageUsage) | **Get** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store
+[**ListPartnerNotificationDeliveries**](PartnersAPI.md#ListPartnerNotificationDeliveries) | **Get** /partners/{partnerId}/notifications/deliveries | How your notifications reached you
+[**ListPartnerNotifications**](PartnersAPI.md#ListPartnerNotifications) | **Get** /partners/{partnerId}/notifications | What your partner account was told
+[**ListPartnerPresets**](PartnersAPI.md#ListPartnerPresets) | **Get** /partners/{partnerId}/presets | List the widgets a partner offers as presets
+[**ListPartnerWorkflowPresets**](PartnersAPI.md#ListPartnerWorkflowPresets) | **Get** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start
+[**RemovePartnerAdapterConnection**](PartnersAPI.md#RemovePartnerAdapterConnection) | **Delete** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner
+[**RemovePartnerDataDatabase**](PartnersAPI.md#RemovePartnerDataDatabase) | **Delete** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database
+[**RemovePartnerPreset**](PartnersAPI.md#RemovePartnerPreset) | **Delete** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets
+[**RemovePartnerStorageDestination**](PartnersAPI.md#RemovePartnerStorageDestination) | **Delete** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket
+[**RemovePartnerWorkflowPreset**](PartnersAPI.md#RemovePartnerWorkflowPreset) | **Delete** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start
+[**ReplayPartnerNotificationDelivery**](PartnersAPI.md#ReplayPartnerNotificationDelivery) | **Post** /partners/{partnerId}/notifications/deliveries/{deliveryId}/replay | Send a webhook delivery again
+[**RotatePartnerEntryContextSecret**](PartnersAPI.md#RotatePartnerEntryContextSecret) | **Post** /partners/{partnerId}/entry-context-signing/secret | Make a secret to sign the context of your embeds
+[**RotatePartnerWebhookSecret**](PartnersAPI.md#RotatePartnerWebhookSecret) | **Post** /partners/{partnerId}/notifications/webhook-secret | Make a new secret for your webhook
+[**SendPartnerNotificationTestEvent**](PartnersAPI.md#SendPartnerNotificationTestEvent) | **Post** /partners/{partnerId}/notifications/test-event | Send a test event to your webhook
+[**SetPartnerAdapterConnection**](PartnersAPI.md#SetPartnerAdapterConnection) | **Put** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to a partner
+[**SetPartnerDataDatabase**](PartnersAPI.md#SetPartnerDataDatabase) | **Put** /partners/{partnerId}/data-database | Keep the data of a partner&#39;s compositions in a Neon database of its own
+[**SetPartnerDesignDefaults**](PartnersAPI.md#SetPartnerDesignDefaults) | **Put** /partners/{partnerId}/design-defaults | Set or clear partner-wide design defaults
+[**SetPartnerPreset**](PartnersAPI.md#SetPartnerPreset) | **Put** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset
+[**SetPartnerStorageDestination**](PartnersAPI.md#SetPartnerStorageDestination) | **Put** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored
+[**SetPartnerWorkflowPreset**](PartnersAPI.md#SetPartnerWorkflowPreset) | **Put** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers
+[**UpdatePartnerEntryContextSigning**](PartnersAPI.md#UpdatePartnerEntryContextSigning) | **Put** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it
+[**UpdatePartnerNotificationSettings**](PartnersAPI.md#UpdatePartnerNotificationSettings) | **Put** /partners/{partnerId}/notifications/settings | Choose where your notifications go
+[**VerifyPartnerDataDatabase**](PartnersAPI.md#VerifyPartnerDataDatabase) | **Post** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works
+[**VerifyPartnerStorageDestination**](PartnersAPI.md#VerifyPartnerStorageDestination) | **Post** /partners/{partnerId}/storage/verify | Check that a partner&#39;s storage destination still works
 
 
 
-## ConfirmPartnerAdapterConnection_0
+## ConfirmPartnerAdapterConnection
 
-> SetUserAdapterConnection200Response ConfirmPartnerAdapterConnection_0(ctx, partnerId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
+> AdapterConnectionResponse ConfirmPartnerAdapterConnection(ctx, partnerId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
 
 Confirm a partner's adapter address with the code that was emailed to it
 
@@ -76,13 +76,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ConfirmPartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.ConfirmPartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ConfirmPartnerAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ConfirmPartnerAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ConfirmPartnerAdapterConnection_0`: SetUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ConfirmPartnerAdapterConnection_0`: %v\n", resp)
+	// response from `ConfirmPartnerAdapterConnection`: AdapterConnectionResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ConfirmPartnerAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -110,7 +110,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SetUserAdapterConnection200Response**](SetUserAdapterConnection200Response.md)
+[**AdapterConnectionResponse**](AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -126,9 +126,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreatePartnerExtraCreditsInvoice_0
+## CreatePartnerExtraCreditsInvoice
 
-> PartnerExtraCreditsInvoiceResponse CreatePartnerExtraCreditsInvoice_0(ctx, partnerId).IdempotencyKey(idempotencyKey).RequestExtraCredits(requestExtraCredits).Execute()
+> PartnerExtraCreditsInvoiceResponse CreatePartnerExtraCreditsInvoice(ctx, partnerId).IdempotencyKey(idempotencyKey).RequestExtraCredits(requestExtraCredits).Execute()
 
 Buy extra credits for a partner
 
@@ -153,13 +153,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.CreatePartnerExtraCreditsInvoice_0(context.Background(), partnerId).IdempotencyKey(idempotencyKey).RequestExtraCredits(requestExtraCredits).Execute()
+	resp, r, err := apiClient.PartnersAPI.CreatePartnerExtraCreditsInvoice(context.Background(), partnerId).IdempotencyKey(idempotencyKey).RequestExtraCredits(requestExtraCredits).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.CreatePartnerExtraCreditsInvoice_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.CreatePartnerExtraCreditsInvoice``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreatePartnerExtraCreditsInvoice_0`: PartnerExtraCreditsInvoiceResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.CreatePartnerExtraCreditsInvoice_0`: %v\n", resp)
+	// response from `CreatePartnerExtraCreditsInvoice`: PartnerExtraCreditsInvoiceResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.CreatePartnerExtraCreditsInvoice`: %v\n", resp)
 }
 ```
 
@@ -200,9 +200,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetMyPartners_0
+## GetMyPartners
 
-> MyPartnersResponse GetMyPartners_0(ctx).Execute()
+> MyPartnersResponse GetMyPartners(ctx).Execute()
 
 Find the partner you administer
 
@@ -224,13 +224,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetMyPartners_0(context.Background()).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetMyPartners(context.Background()).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetMyPartners_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetMyPartners``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMyPartners_0`: MyPartnersResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetMyPartners_0`: %v\n", resp)
+	// response from `GetMyPartners`: MyPartnersResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetMyPartners`: %v\n", resp)
 }
 ```
 
@@ -261,9 +261,9 @@ Other parameters are passed through a pointer to a apiGetMyPartnersRequest struc
 [[Back to README]](../README.md)
 
 
-## GetPartnerAdapterConnections_0
+## GetPartnerAdapterConnections
 
-> GetUserAdapterConnections200Response GetPartnerAdapterConnections_0(ctx, partnerId).Execute()
+> AdapterConnectionListResponse GetPartnerAdapterConnections(ctx, partnerId).Execute()
 
 See which adapter keys a partner has connected
 
@@ -286,13 +286,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerAdapterConnections_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerAdapterConnections(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAdapterConnections_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAdapterConnections``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerAdapterConnections_0`: GetUserAdapterConnections200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAdapterConnections_0`: %v\n", resp)
+	// response from `GetPartnerAdapterConnections`: AdapterConnectionListResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAdapterConnections`: %v\n", resp)
 }
 ```
 
@@ -315,7 +315,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetUserAdapterConnections200Response**](GetUserAdapterConnections200Response.md)
+[**AdapterConnectionListResponse**](AdapterConnectionListResponse.md)
 
 ### Authorization
 
@@ -331,9 +331,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerAnalyticsByManagedUser_0
+## GetPartnerAnalyticsByManagedUser
 
-> PartnerAnalyticsByManagedUserResponse GetPartnerAnalyticsByManagedUser_0(ctx, partnerId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
+> PartnerAnalyticsByManagedUserResponse GetPartnerAnalyticsByManagedUser(ctx, partnerId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
 
 What each managed user's widgets did
 
@@ -360,13 +360,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsByManagedUser_0(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsByManagedUser(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsByManagedUser_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsByManagedUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerAnalyticsByManagedUser_0`: PartnerAnalyticsByManagedUserResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsByManagedUser_0`: %v\n", resp)
+	// response from `GetPartnerAnalyticsByManagedUser`: PartnerAnalyticsByManagedUserResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsByManagedUser`: %v\n", resp)
 }
 ```
 
@@ -409,9 +409,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerAnalyticsSummary_0
+## GetPartnerAnalyticsSummary
 
-> PartnerAnalyticsSummaryResponse GetPartnerAnalyticsSummary_0(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+> PartnerAnalyticsSummaryResponse GetPartnerAnalyticsSummary(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 
 What was done with a partner's published widgets
 
@@ -438,13 +438,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsSummary_0(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsSummary(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsSummary_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsSummary``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerAnalyticsSummary_0`: PartnerAnalyticsSummaryResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsSummary_0`: %v\n", resp)
+	// response from `GetPartnerAnalyticsSummary`: PartnerAnalyticsSummaryResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsSummary`: %v\n", resp)
 }
 ```
 
@@ -487,9 +487,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerAnalyticsTimeline_0
+## GetPartnerAnalyticsTimeline
 
-> PartnerAnalyticsTimelineResponse GetPartnerAnalyticsTimeline_0(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+> PartnerAnalyticsTimelineResponse GetPartnerAnalyticsTimeline(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 
 What was done with a partner's widgets, day by day
 
@@ -516,13 +516,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsTimeline_0(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsTimeline(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsTimeline_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsTimeline``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerAnalyticsTimeline_0`: PartnerAnalyticsTimelineResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsTimeline_0`: %v\n", resp)
+	// response from `GetPartnerAnalyticsTimeline`: PartnerAnalyticsTimelineResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsTimeline`: %v\n", resp)
 }
 ```
 
@@ -565,9 +565,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerAnalyticsTopWidgets_0
+## GetPartnerAnalyticsTopWidgets
 
-> PartnerAnalyticsTopWidgetsResponse GetPartnerAnalyticsTopWidgets_0(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Limit(limit).Execute()
+> PartnerAnalyticsTopWidgetsResponse GetPartnerAnalyticsTopWidgets(ctx, partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Limit(limit).Execute()
 
 Which widgets were viewed the most
 
@@ -595,13 +595,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsTopWidgets_0(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Limit(limit).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerAnalyticsTopWidgets(context.Background(), partnerId).StartDate(startDate).EndDate(endDate).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Limit(limit).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsTopWidgets_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerAnalyticsTopWidgets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerAnalyticsTopWidgets_0`: PartnerAnalyticsTopWidgetsResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsTopWidgets_0`: %v\n", resp)
+	// response from `GetPartnerAnalyticsTopWidgets`: PartnerAnalyticsTopWidgetsResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerAnalyticsTopWidgets`: %v\n", resp)
 }
 ```
 
@@ -645,9 +645,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerBillingOverview_0
+## GetPartnerBillingOverview
 
-> GetPartnerBillingOverview200Response GetPartnerBillingOverview_0(ctx, partnerId).Execute()
+> GetPartnerBillingOverview200Response GetPartnerBillingOverview(ctx, partnerId).Execute()
 
 Get comprehensive partner billing overview
 
@@ -670,13 +670,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerBillingOverview_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerBillingOverview(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerBillingOverview_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerBillingOverview``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerBillingOverview_0`: GetPartnerBillingOverview200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerBillingOverview_0`: %v\n", resp)
+	// response from `GetPartnerBillingOverview`: GetPartnerBillingOverview200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerBillingOverview`: %v\n", resp)
 }
 ```
 
@@ -715,9 +715,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerContract_0
+## GetPartnerContract
 
-> PartnerContractResponse GetPartnerContract_0(ctx, partnerId).Execute()
+> PartnerContractResponse GetPartnerContract(ctx, partnerId).Execute()
 
 Get a partner's contract
 
@@ -740,13 +740,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerContract_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerContract(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerContract_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerContract``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerContract_0`: PartnerContractResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerContract_0`: %v\n", resp)
+	// response from `GetPartnerContract`: PartnerContractResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerContract`: %v\n", resp)
 }
 ```
 
@@ -785,9 +785,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerCreditBalance_0
+## GetPartnerCreditBalance
 
-> AccountCreditBalanceResponse GetPartnerCreditBalance_0(ctx, partnerId).Execute()
+> AccountCreditBalanceResponse GetPartnerCreditBalance(ctx, partnerId).Execute()
 
 Get partner credit balance
 
@@ -810,13 +810,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerCreditBalance_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerCreditBalance(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerCreditBalance_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerCreditBalance``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerCreditBalance_0`: AccountCreditBalanceResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerCreditBalance_0`: %v\n", resp)
+	// response from `GetPartnerCreditBalance`: AccountCreditBalanceResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerCreditBalance`: %v\n", resp)
 }
 ```
 
@@ -855,9 +855,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerCreditTransactions_0
+## GetPartnerCreditTransactions
 
-> GetPartnerCreditTransactions200Response GetPartnerCreditTransactions_0(ctx, partnerId).Limit(limit).Offset(offset).Type_(type_).Execute()
+> AccountCreditTransactionListResponse GetPartnerCreditTransactions(ctx, partnerId).Limit(limit).Offset(offset).Type_(type_).Execute()
 
 Get partner credit transaction history
 
@@ -883,13 +883,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerCreditTransactions_0(context.Background(), partnerId).Limit(limit).Offset(offset).Type_(type_).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerCreditTransactions(context.Background(), partnerId).Limit(limit).Offset(offset).Type_(type_).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerCreditTransactions_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerCreditTransactions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerCreditTransactions_0`: GetPartnerCreditTransactions200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerCreditTransactions_0`: %v\n", resp)
+	// response from `GetPartnerCreditTransactions`: AccountCreditTransactionListResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerCreditTransactions`: %v\n", resp)
 }
 ```
 
@@ -915,7 +915,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerCreditTransactions200Response**](GetPartnerCreditTransactions200Response.md)
+[**AccountCreditTransactionListResponse**](AccountCreditTransactionListResponse.md)
 
 ### Authorization
 
@@ -931,9 +931,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerDataDatabase_0
+## GetPartnerDataDatabase
 
-> PartnerDataDatabaseResponse GetPartnerDataDatabase_0(ctx, partnerId).Execute()
+> PartnerDataDatabaseResponse GetPartnerDataDatabase(ctx, partnerId).Execute()
 
 See the Neon database a partner keeps the data of its compositions in
 
@@ -956,13 +956,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerDataDatabase_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerDataDatabase(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerDataDatabase_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerDataDatabase``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerDataDatabase_0`: PartnerDataDatabaseResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerDataDatabase_0`: %v\n", resp)
+	// response from `GetPartnerDataDatabase`: PartnerDataDatabaseResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerDataDatabase`: %v\n", resp)
 }
 ```
 
@@ -1001,9 +1001,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerDesignDefaults_0
+## GetPartnerDesignDefaults
 
-> GetPartnerDesignDefaults200Response GetPartnerDesignDefaults_0(ctx, partnerId).Execute()
+> DesignDefaultsResponse GetPartnerDesignDefaults(ctx, partnerId).Execute()
 
 Read partner-wide design defaults
 
@@ -1024,13 +1024,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerDesignDefaults_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerDesignDefaults(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerDesignDefaults_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerDesignDefaults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerDesignDefaults_0`: GetPartnerDesignDefaults200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerDesignDefaults_0`: %v\n", resp)
+	// response from `GetPartnerDesignDefaults`: DesignDefaultsResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerDesignDefaults`: %v\n", resp)
 }
 ```
 
@@ -1053,7 +1053,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerDesignDefaults200Response**](GetPartnerDesignDefaults200Response.md)
+[**DesignDefaultsResponse**](DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -1069,9 +1069,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerEntryContextSigning_0
+## GetPartnerEntryContextSigning
 
-> PartnerEntryContextSigningResponse GetPartnerEntryContextSigning_0(ctx, partnerId).Execute()
+> PartnerEntryContextSigningResponse GetPartnerEntryContextSigning(ctx, partnerId).Execute()
 
 See how the context of your embeds is signed
 
@@ -1094,13 +1094,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerEntryContextSigning_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerEntryContextSigning(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerEntryContextSigning_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerEntryContextSigning``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerEntryContextSigning_0`: PartnerEntryContextSigningResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerEntryContextSigning_0`: %v\n", resp)
+	// response from `GetPartnerEntryContextSigning`: PartnerEntryContextSigningResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerEntryContextSigning`: %v\n", resp)
 }
 ```
 
@@ -1139,9 +1139,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerNotificationSettings_0
+## GetPartnerNotificationSettings
 
-> PartnerNotificationSettingsResponse GetPartnerNotificationSettings_0(ctx, partnerId).Execute()
+> PartnerNotificationSettingsResponse GetPartnerNotificationSettings(ctx, partnerId).Execute()
 
 Where your notifications go
 
@@ -1164,13 +1164,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerNotificationSettings_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerNotificationSettings(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerNotificationSettings_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerNotificationSettings``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerNotificationSettings_0`: PartnerNotificationSettingsResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerNotificationSettings_0`: %v\n", resp)
+	// response from `GetPartnerNotificationSettings`: PartnerNotificationSettingsResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerNotificationSettings`: %v\n", resp)
 }
 ```
 
@@ -1209,9 +1209,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerStorageDestination_0
+## GetPartnerStorageDestination
 
-> PartnerStorageDestinationResponse GetPartnerStorageDestination_0(ctx, partnerId).Execute()
+> PartnerStorageDestinationResponse GetPartnerStorageDestination(ctx, partnerId).Execute()
 
 Get where a partner's uploaded files are stored
 
@@ -1234,13 +1234,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerStorageDestination_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerStorageDestination(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerStorageDestination_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerStorageDestination``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerStorageDestination_0`: PartnerStorageDestinationResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerStorageDestination_0`: %v\n", resp)
+	// response from `GetPartnerStorageDestination`: PartnerStorageDestinationResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerStorageDestination`: %v\n", resp)
 }
 ```
 
@@ -1279,9 +1279,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerStorageUsage_0
+## GetPartnerStorageUsage
 
-> PartnerStorageUsageResponse GetPartnerStorageUsage_0(ctx, partnerId).Limit(limit).Offset(offset).Execute()
+> PartnerStorageUsageResponse GetPartnerStorageUsage(ctx, partnerId).Limit(limit).Offset(offset).Execute()
 
 What a partner's customers store
 
@@ -1306,13 +1306,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.GetPartnerStorageUsage_0(context.Background(), partnerId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.PartnersAPI.GetPartnerStorageUsage(context.Background(), partnerId).Limit(limit).Offset(offset).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerStorageUsage_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.GetPartnerStorageUsage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerStorageUsage_0`: PartnerStorageUsageResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerStorageUsage_0`: %v\n", resp)
+	// response from `GetPartnerStorageUsage`: PartnerStorageUsageResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.GetPartnerStorageUsage`: %v\n", resp)
 }
 ```
 
@@ -1353,9 +1353,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListPartnerNotificationDeliveries_0
+## ListPartnerNotificationDeliveries
 
-> PartnerNotificationDeliveryLogResponse ListPartnerNotificationDeliveries_0(ctx, partnerId).Limit(limit).Execute()
+> PartnerNotificationDeliveryLogResponse ListPartnerNotificationDeliveries(ctx, partnerId).Limit(limit).Execute()
 
 How your notifications reached you
 
@@ -1379,13 +1379,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ListPartnerNotificationDeliveries_0(context.Background(), partnerId).Limit(limit).Execute()
+	resp, r, err := apiClient.PartnersAPI.ListPartnerNotificationDeliveries(context.Background(), partnerId).Limit(limit).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerNotificationDeliveries_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerNotificationDeliveries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListPartnerNotificationDeliveries_0`: PartnerNotificationDeliveryLogResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerNotificationDeliveries_0`: %v\n", resp)
+	// response from `ListPartnerNotificationDeliveries`: PartnerNotificationDeliveryLogResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerNotificationDeliveries`: %v\n", resp)
 }
 ```
 
@@ -1425,9 +1425,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListPartnerNotifications_0
+## ListPartnerNotifications
 
-> PartnerNotificationPageResponse ListPartnerNotifications_0(ctx, partnerId).Limit(limit).Before(before).Execute()
+> PartnerNotificationPageResponse ListPartnerNotifications(ctx, partnerId).Limit(limit).Before(before).Execute()
 
 What your partner account was told
 
@@ -1453,13 +1453,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ListPartnerNotifications_0(context.Background(), partnerId).Limit(limit).Before(before).Execute()
+	resp, r, err := apiClient.PartnersAPI.ListPartnerNotifications(context.Background(), partnerId).Limit(limit).Before(before).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerNotifications_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerNotifications``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListPartnerNotifications_0`: PartnerNotificationPageResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerNotifications_0`: %v\n", resp)
+	// response from `ListPartnerNotifications`: PartnerNotificationPageResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerNotifications`: %v\n", resp)
 }
 ```
 
@@ -1500,9 +1500,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListPartnerPresets_0
+## ListPartnerPresets
 
-> ListPartnerPresets200Response ListPartnerPresets_0(ctx, partnerId).Execute()
+> ListPartnerPresets200Response ListPartnerPresets(ctx, partnerId).Execute()
 
 List the widgets a partner offers as presets
 
@@ -1525,13 +1525,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ListPartnerPresets_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.ListPartnerPresets(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerPresets_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerPresets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListPartnerPresets_0`: ListPartnerPresets200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerPresets_0`: %v\n", resp)
+	// response from `ListPartnerPresets`: ListPartnerPresets200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerPresets`: %v\n", resp)
 }
 ```
 
@@ -1570,9 +1570,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListPartnerWorkflowPresets_0
+## ListPartnerWorkflowPresets
 
-> ListPartnerWorkflowPresets200Response ListPartnerWorkflowPresets_0(ctx, partnerId).Execute()
+> ListPartnerWorkflowPresets200Response ListPartnerWorkflowPresets(ctx, partnerId).Execute()
 
 List the workflows a partner offers as places to start
 
@@ -1595,13 +1595,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ListPartnerWorkflowPresets_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.ListPartnerWorkflowPresets(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerWorkflowPresets_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerWorkflowPresets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListPartnerWorkflowPresets_0`: ListPartnerWorkflowPresets200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerWorkflowPresets_0`: %v\n", resp)
+	// response from `ListPartnerWorkflowPresets`: ListPartnerWorkflowPresets200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerWorkflowPresets`: %v\n", resp)
 }
 ```
 
@@ -1640,9 +1640,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemovePartnerAdapterConnection_0
+## RemovePartnerAdapterConnection
 
-> RemoveUserAdapterConnection200Response RemovePartnerAdapterConnection_0(ctx, partnerId, adapterId, credentialKey).Execute()
+> AdapterConnectionRemovalResponse RemovePartnerAdapterConnection(ctx, partnerId, adapterId, credentialKey).Execute()
 
 Remove an adapter key from a partner
 
@@ -1667,13 +1667,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RemovePartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemovePartnerAdapterConnection_0`: RemoveUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerAdapterConnection_0`: %v\n", resp)
+	// response from `RemovePartnerAdapterConnection`: AdapterConnectionRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -1700,7 +1700,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**RemoveUserAdapterConnection200Response**](RemoveUserAdapterConnection200Response.md)
+[**AdapterConnectionRemovalResponse**](AdapterConnectionRemovalResponse.md)
 
 ### Authorization
 
@@ -1716,9 +1716,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemovePartnerDataDatabase_0
+## RemovePartnerDataDatabase
 
-> PartnerDataDatabaseRemovalResponse RemovePartnerDataDatabase_0(ctx, partnerId).Execute()
+> PartnerDataDatabaseRemovalResponse RemovePartnerDataDatabase(ctx, partnerId).Execute()
 
 Stop keeping the data of a partner's compositions in its own database
 
@@ -1741,13 +1741,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RemovePartnerDataDatabase_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerDataDatabase(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerDataDatabase_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerDataDatabase``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemovePartnerDataDatabase_0`: PartnerDataDatabaseRemovalResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerDataDatabase_0`: %v\n", resp)
+	// response from `RemovePartnerDataDatabase`: PartnerDataDatabaseRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerDataDatabase`: %v\n", resp)
 }
 ```
 
@@ -1786,9 +1786,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemovePartnerPreset_0
+## RemovePartnerPreset
 
-> PartnerPresetRemovalResponse RemovePartnerPreset_0(ctx, partnerId, key).Execute()
+> PartnerPresetRemovalResponse RemovePartnerPreset(ctx, partnerId, key).Execute()
 
 Take a widget off the partner's presets
 
@@ -1812,13 +1812,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RemovePartnerPreset_0(context.Background(), partnerId, key).Execute()
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerPreset(context.Background(), partnerId, key).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerPreset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerPreset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemovePartnerPreset_0`: PartnerPresetRemovalResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerPreset_0`: %v\n", resp)
+	// response from `RemovePartnerPreset`: PartnerPresetRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerPreset`: %v\n", resp)
 }
 ```
 
@@ -1859,9 +1859,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemovePartnerStorageDestination_0
+## RemovePartnerStorageDestination
 
-> PartnerStorageRemovalResponse RemovePartnerStorageDestination_0(ctx, partnerId).Execute()
+> PartnerStorageRemovalResponse RemovePartnerStorageDestination(ctx, partnerId).Execute()
 
 Stop storing a partner's uploaded files in its own bucket
 
@@ -1884,13 +1884,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RemovePartnerStorageDestination_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerStorageDestination(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerStorageDestination_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerStorageDestination``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemovePartnerStorageDestination_0`: PartnerStorageRemovalResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerStorageDestination_0`: %v\n", resp)
+	// response from `RemovePartnerStorageDestination`: PartnerStorageRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerStorageDestination`: %v\n", resp)
 }
 ```
 
@@ -1929,9 +1929,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemovePartnerWorkflowPreset_0
+## RemovePartnerWorkflowPreset
 
-> RemovePartnerWorkflowPreset200Response RemovePartnerWorkflowPreset_0(ctx, partnerId, key).Execute()
+> RemovePartnerWorkflowPreset200Response RemovePartnerWorkflowPreset(ctx, partnerId, key).Execute()
 
 Stop offering a workflow as a place to start
 
@@ -1955,13 +1955,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RemovePartnerWorkflowPreset_0(context.Background(), partnerId, key).Execute()
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerWorkflowPreset(context.Background(), partnerId, key).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerWorkflowPreset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerWorkflowPreset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemovePartnerWorkflowPreset_0`: RemovePartnerWorkflowPreset200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerWorkflowPreset_0`: %v\n", resp)
+	// response from `RemovePartnerWorkflowPreset`: RemovePartnerWorkflowPreset200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerWorkflowPreset`: %v\n", resp)
 }
 ```
 
@@ -2002,9 +2002,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ReplayPartnerNotificationDelivery_0
+## ReplayPartnerNotificationDelivery
 
-> PartnerNotificationDeliveryResponse ReplayPartnerNotificationDelivery_0(ctx, partnerId, deliveryId).IdempotencyKey(idempotencyKey).Execute()
+> PartnerNotificationDeliveryResponse ReplayPartnerNotificationDelivery(ctx, partnerId, deliveryId).IdempotencyKey(idempotencyKey).Execute()
 
 Send a webhook delivery again
 
@@ -2029,13 +2029,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.ReplayPartnerNotificationDelivery_0(context.Background(), partnerId, deliveryId).IdempotencyKey(idempotencyKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.ReplayPartnerNotificationDelivery(context.Background(), partnerId, deliveryId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ReplayPartnerNotificationDelivery_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ReplayPartnerNotificationDelivery``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ReplayPartnerNotificationDelivery_0`: PartnerNotificationDeliveryResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ReplayPartnerNotificationDelivery_0`: %v\n", resp)
+	// response from `ReplayPartnerNotificationDelivery`: PartnerNotificationDeliveryResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ReplayPartnerNotificationDelivery`: %v\n", resp)
 }
 ```
 
@@ -2077,9 +2077,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RotatePartnerEntryContextSecret_0
+## RotatePartnerEntryContextSecret
 
-> PartnerEntryContextSecretResponse RotatePartnerEntryContextSecret_0(ctx, partnerId).IdempotencyKey(idempotencyKey).Execute()
+> PartnerEntryContextSecretResponse RotatePartnerEntryContextSecret(ctx, partnerId).IdempotencyKey(idempotencyKey).Execute()
 
 Make a secret to sign the context of your embeds
 
@@ -2103,13 +2103,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RotatePartnerEntryContextSecret_0(context.Background(), partnerId).IdempotencyKey(idempotencyKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.RotatePartnerEntryContextSecret(context.Background(), partnerId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RotatePartnerEntryContextSecret_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RotatePartnerEntryContextSecret``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RotatePartnerEntryContextSecret_0`: PartnerEntryContextSecretResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RotatePartnerEntryContextSecret_0`: %v\n", resp)
+	// response from `RotatePartnerEntryContextSecret`: PartnerEntryContextSecretResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RotatePartnerEntryContextSecret`: %v\n", resp)
 }
 ```
 
@@ -2149,9 +2149,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RotatePartnerWebhookSecret_0
+## RotatePartnerWebhookSecret
 
-> PartnerNotificationSettingsChangeResponse RotatePartnerWebhookSecret_0(ctx, partnerId).IdempotencyKey(idempotencyKey).Execute()
+> PartnerNotificationSettingsChangeResponse RotatePartnerWebhookSecret(ctx, partnerId).IdempotencyKey(idempotencyKey).Execute()
 
 Make a new secret for your webhook
 
@@ -2175,13 +2175,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.RotatePartnerWebhookSecret_0(context.Background(), partnerId).IdempotencyKey(idempotencyKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.RotatePartnerWebhookSecret(context.Background(), partnerId).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RotatePartnerWebhookSecret_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RotatePartnerWebhookSecret``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RotatePartnerWebhookSecret_0`: PartnerNotificationSettingsChangeResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RotatePartnerWebhookSecret_0`: %v\n", resp)
+	// response from `RotatePartnerWebhookSecret`: PartnerNotificationSettingsChangeResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RotatePartnerWebhookSecret`: %v\n", resp)
 }
 ```
 
@@ -2221,9 +2221,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SendPartnerNotificationTestEvent_0
+## SendPartnerNotificationTestEvent
 
-> PartnerNotificationTestEventResultResponse SendPartnerNotificationTestEvent_0(ctx, partnerId).IdempotencyKey(idempotencyKey).PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest).Execute()
+> PartnerNotificationTestEventResultResponse SendPartnerNotificationTestEvent(ctx, partnerId).IdempotencyKey(idempotencyKey).PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest).Execute()
 
 Send a test event to your webhook
 
@@ -2248,13 +2248,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SendPartnerNotificationTestEvent_0(context.Background(), partnerId).IdempotencyKey(idempotencyKey).PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SendPartnerNotificationTestEvent(context.Background(), partnerId).IdempotencyKey(idempotencyKey).PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SendPartnerNotificationTestEvent_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SendPartnerNotificationTestEvent``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SendPartnerNotificationTestEvent_0`: PartnerNotificationTestEventResultResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SendPartnerNotificationTestEvent_0`: %v\n", resp)
+	// response from `SendPartnerNotificationTestEvent`: PartnerNotificationTestEventResultResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SendPartnerNotificationTestEvent`: %v\n", resp)
 }
 ```
 
@@ -2295,9 +2295,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerAdapterConnection_0
+## SetPartnerAdapterConnection
 
-> SetUserAdapterConnection200Response SetPartnerAdapterConnection_0(ctx, partnerId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
+> AdapterConnectionResponse SetPartnerAdapterConnection(ctx, partnerId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
 
 Connect an adapter key to a partner
 
@@ -2323,13 +2323,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerAdapterConnection_0`: SetUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerAdapterConnection_0`: %v\n", resp)
+	// response from `SetPartnerAdapterConnection`: AdapterConnectionResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -2357,7 +2357,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SetUserAdapterConnection200Response**](SetUserAdapterConnection200Response.md)
+[**AdapterConnectionResponse**](AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -2373,9 +2373,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerDataDatabase_0
+## SetPartnerDataDatabase
 
-> PartnerDataDatabaseResponse SetPartnerDataDatabase_0(ctx, partnerId).SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest).Execute()
+> PartnerDataDatabaseResponse SetPartnerDataDatabase(ctx, partnerId).SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest).Execute()
 
 Keep the data of a partner's compositions in a Neon database of its own
 
@@ -2399,13 +2399,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerDataDatabase_0(context.Background(), partnerId).SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerDataDatabase(context.Background(), partnerId).SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerDataDatabase_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerDataDatabase``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerDataDatabase_0`: PartnerDataDatabaseResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerDataDatabase_0`: %v\n", resp)
+	// response from `SetPartnerDataDatabase`: PartnerDataDatabaseResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerDataDatabase`: %v\n", resp)
 }
 ```
 
@@ -2445,9 +2445,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerDesignDefaults_0
+## SetPartnerDesignDefaults
 
-> GetPartnerDesignDefaults200Response SetPartnerDesignDefaults_0(ctx, partnerId).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
+> DesignDefaultsResponse SetPartnerDesignDefaults(ctx, partnerId).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
 
 Set or clear partner-wide design defaults
 
@@ -2471,13 +2471,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerDesignDefaults_0(context.Background(), partnerId).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerDesignDefaults(context.Background(), partnerId).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerDesignDefaults_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerDesignDefaults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerDesignDefaults_0`: GetPartnerDesignDefaults200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerDesignDefaults_0`: %v\n", resp)
+	// response from `SetPartnerDesignDefaults`: DesignDefaultsResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerDesignDefaults`: %v\n", resp)
 }
 ```
 
@@ -2501,7 +2501,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerDesignDefaults200Response**](GetPartnerDesignDefaults200Response.md)
+[**DesignDefaultsResponse**](DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -2517,9 +2517,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerPreset_0
+## SetPartnerPreset
 
-> PartnerPresetResponse SetPartnerPreset_0(ctx, partnerId, key).SetPartnerPresetRequest(setPartnerPresetRequest).Execute()
+> PartnerPresetResponse SetPartnerPreset(ctx, partnerId, key).SetPartnerPresetRequest(setPartnerPresetRequest).Execute()
 
 Make a widget a preset, or replace a preset
 
@@ -2544,13 +2544,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerPreset_0(context.Background(), partnerId, key).SetPartnerPresetRequest(setPartnerPresetRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerPreset(context.Background(), partnerId, key).SetPartnerPresetRequest(setPartnerPresetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerPreset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerPreset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerPreset_0`: PartnerPresetResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerPreset_0`: %v\n", resp)
+	// response from `SetPartnerPreset`: PartnerPresetResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerPreset`: %v\n", resp)
 }
 ```
 
@@ -2592,9 +2592,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerStorageDestination_0
+## SetPartnerStorageDestination
 
-> PartnerStorageDestinationResponse SetPartnerStorageDestination_0(ctx, partnerId).SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest).Execute()
+> PartnerStorageDestinationResponse SetPartnerStorageDestination(ctx, partnerId).SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest).Execute()
 
 Set where a partner's uploaded files are stored
 
@@ -2618,13 +2618,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerStorageDestination_0(context.Background(), partnerId).SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerStorageDestination(context.Background(), partnerId).SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerStorageDestination_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerStorageDestination``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerStorageDestination_0`: PartnerStorageDestinationResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerStorageDestination_0`: %v\n", resp)
+	// response from `SetPartnerStorageDestination`: PartnerStorageDestinationResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerStorageDestination`: %v\n", resp)
 }
 ```
 
@@ -2664,9 +2664,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetPartnerWorkflowPreset_0
+## SetPartnerWorkflowPreset
 
-> SetPartnerWorkflowPreset200Response SetPartnerWorkflowPreset_0(ctx, partnerId, key).OfferWorkflowPresetRequest(offerWorkflowPresetRequest).Execute()
+> SetPartnerWorkflowPreset200Response SetPartnerWorkflowPreset(ctx, partnerId, key).OfferWorkflowPresetRequest(offerWorkflowPresetRequest).Execute()
 
 Offer a workflow as a place to start, or replace what a key offers
 
@@ -2691,13 +2691,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.SetPartnerWorkflowPreset_0(context.Background(), partnerId, key).OfferWorkflowPresetRequest(offerWorkflowPresetRequest).Execute()
+	resp, r, err := apiClient.PartnersAPI.SetPartnerWorkflowPreset(context.Background(), partnerId, key).OfferWorkflowPresetRequest(offerWorkflowPresetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerWorkflowPreset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.SetPartnerWorkflowPreset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetPartnerWorkflowPreset_0`: SetPartnerWorkflowPreset200Response
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerWorkflowPreset_0`: %v\n", resp)
+	// response from `SetPartnerWorkflowPreset`: SetPartnerWorkflowPreset200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.SetPartnerWorkflowPreset`: %v\n", resp)
 }
 ```
 
@@ -2739,9 +2739,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdatePartnerEntryContextSigning_0
+## UpdatePartnerEntryContextSigning
 
-> PartnerEntryContextSigningResponse UpdatePartnerEntryContextSigning_0(ctx, partnerId).UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest).IdempotencyKey(idempotencyKey).Execute()
+> PartnerEntryContextSigningResponse UpdatePartnerEntryContextSigning(ctx, partnerId).UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Require a signed context, or stop requiring it
 
@@ -2766,13 +2766,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.UpdatePartnerEntryContextSigning_0(context.Background(), partnerId).UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest).IdempotencyKey(idempotencyKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.UpdatePartnerEntryContextSigning(context.Background(), partnerId).UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.UpdatePartnerEntryContextSigning_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.UpdatePartnerEntryContextSigning``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdatePartnerEntryContextSigning_0`: PartnerEntryContextSigningResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.UpdatePartnerEntryContextSigning_0`: %v\n", resp)
+	// response from `UpdatePartnerEntryContextSigning`: PartnerEntryContextSigningResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.UpdatePartnerEntryContextSigning`: %v\n", resp)
 }
 ```
 
@@ -2813,9 +2813,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdatePartnerNotificationSettings_0
+## UpdatePartnerNotificationSettings
 
-> PartnerNotificationSettingsChangeResponse UpdatePartnerNotificationSettings_0(ctx, partnerId).UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest).IdempotencyKey(idempotencyKey).Execute()
+> PartnerNotificationSettingsChangeResponse UpdatePartnerNotificationSettings(ctx, partnerId).UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest).IdempotencyKey(idempotencyKey).Execute()
 
 Choose where your notifications go
 
@@ -2840,13 +2840,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.UpdatePartnerNotificationSettings_0(context.Background(), partnerId).UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest).IdempotencyKey(idempotencyKey).Execute()
+	resp, r, err := apiClient.PartnersAPI.UpdatePartnerNotificationSettings(context.Background(), partnerId).UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest).IdempotencyKey(idempotencyKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.UpdatePartnerNotificationSettings_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.UpdatePartnerNotificationSettings``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdatePartnerNotificationSettings_0`: PartnerNotificationSettingsChangeResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.UpdatePartnerNotificationSettings_0`: %v\n", resp)
+	// response from `UpdatePartnerNotificationSettings`: PartnerNotificationSettingsChangeResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.UpdatePartnerNotificationSettings`: %v\n", resp)
 }
 ```
 
@@ -2887,9 +2887,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## VerifyPartnerDataDatabase_0
+## VerifyPartnerDataDatabase
 
-> PartnerDataDatabaseResponse VerifyPartnerDataDatabase_0(ctx, partnerId).Execute()
+> PartnerDataDatabaseResponse VerifyPartnerDataDatabase(ctx, partnerId).Execute()
 
 Check that a partner's own database still works
 
@@ -2912,13 +2912,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.VerifyPartnerDataDatabase_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.VerifyPartnerDataDatabase(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.VerifyPartnerDataDatabase_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.VerifyPartnerDataDatabase``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `VerifyPartnerDataDatabase_0`: PartnerDataDatabaseResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.VerifyPartnerDataDatabase_0`: %v\n", resp)
+	// response from `VerifyPartnerDataDatabase`: PartnerDataDatabaseResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.VerifyPartnerDataDatabase`: %v\n", resp)
 }
 ```
 
@@ -2957,9 +2957,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## VerifyPartnerStorageDestination_0
+## VerifyPartnerStorageDestination
 
-> PartnerStorageDestinationResponse VerifyPartnerStorageDestination_0(ctx, partnerId).Execute()
+> PartnerStorageDestinationResponse VerifyPartnerStorageDestination(ctx, partnerId).Execute()
 
 Check that a partner's storage destination still works
 
@@ -2982,13 +2982,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.VerifyPartnerStorageDestination_0(context.Background(), partnerId).Execute()
+	resp, r, err := apiClient.PartnersAPI.VerifyPartnerStorageDestination(context.Background(), partnerId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.VerifyPartnerStorageDestination_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.VerifyPartnerStorageDestination``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `VerifyPartnerStorageDestination_0`: PartnerStorageDestinationResponse
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.VerifyPartnerStorageDestination_0`: %v\n", resp)
+	// response from `VerifyPartnerStorageDestination`: PartnerStorageDestinationResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.VerifyPartnerStorageDestination`: %v\n", resp)
 }
 ```
 

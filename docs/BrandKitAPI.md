@@ -4,20 +4,84 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**DeleteBrandKitAsset_0**](BrandKitAPI.md#DeleteBrandKitAsset_0) | **Delete** /brand-kit/assets/{assetId} | Remove a font or icon from the Brand Kit
-[**DeleteBrandKit_0**](BrandKitAPI.md#DeleteBrandKit_0) | **Delete** /brand-kit | Reset the Brand Kit to the default
-[**GetBrandKit_0**](BrandKitAPI.md#GetBrandKit_0) | **Get** /brand-kit | The Brand Kit of the current workspace
-[**PatchBrandKitAsset_0**](BrandKitAPI.md#PatchBrandKitAsset_0) | **Patch** /brand-kit/assets/{assetId} | Rename an icon or relabel a font variant
-[**PatchBrandKit_0**](BrandKitAPI.md#PatchBrandKit_0) | **Patch** /brand-kit | Change part of the Brand Kit
-[**PostBrandKitFont_0**](BrandKitAPI.md#PostBrandKitFont_0) | **Post** /brand-kit/fonts | Upload a font file to the Brand Kit
-[**PostBrandKitIcon_0**](BrandKitAPI.md#PostBrandKitIcon_0) | **Post** /brand-kit/icons | Add a named SVG icon to the Brand Kit
-[**PutBrandKit_0**](BrandKitAPI.md#PutBrandKit_0) | **Put** /brand-kit | Save Brand Kit tokens
+[**DeleteBrandKit**](BrandKitAPI.md#DeleteBrandKit) | **Delete** /brand-kit | Reset the Brand Kit to the default
+[**DeleteBrandKitAsset**](BrandKitAPI.md#DeleteBrandKitAsset) | **Delete** /brand-kit/assets/{assetId} | Remove a font or icon from the Brand Kit
+[**GetBrandKit**](BrandKitAPI.md#GetBrandKit) | **Get** /brand-kit | The Brand Kit of the current workspace
+[**PatchBrandKit**](BrandKitAPI.md#PatchBrandKit) | **Patch** /brand-kit | Change part of the Brand Kit
+[**PatchBrandKitAsset**](BrandKitAPI.md#PatchBrandKitAsset) | **Patch** /brand-kit/assets/{assetId} | Rename an icon or relabel a font variant
+[**PostBrandKitFont**](BrandKitAPI.md#PostBrandKitFont) | **Post** /brand-kit/fonts | Upload a font file to the Brand Kit
+[**PostBrandKitIcon**](BrandKitAPI.md#PostBrandKitIcon) | **Post** /brand-kit/icons | Add a named SVG icon to the Brand Kit
+[**PutBrandKit**](BrandKitAPI.md#PutBrandKit) | **Put** /brand-kit | Save Brand Kit tokens
 
 
 
-## DeleteBrandKitAsset_0
+## DeleteBrandKit
 
-> BrandKitViewResponse DeleteBrandKitAsset_0(ctx, assetId).OrganizationId(organizationId).Execute()
+> BrandKitViewResponse DeleteBrandKit(ctx).OrganizationId(organizationId).Execute()
+
+Reset the Brand Kit to the default
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	organizationId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BrandKitAPI.DeleteBrandKit(context.Background()).OrganizationId(organizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.DeleteBrandKit``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteBrandKit`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.DeleteBrandKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteBrandKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organizationId** | **string** |  | 
+
+### Return type
+
+[**BrandKitViewResponse**](BrandKitViewResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteBrandKitAsset
+
+> BrandKitViewResponse DeleteBrandKitAsset(ctx, assetId).OrganizationId(organizationId).Execute()
 
 Remove a font or icon from the Brand Kit
 
@@ -39,13 +103,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.DeleteBrandKitAsset_0(context.Background(), assetId).OrganizationId(organizationId).Execute()
+	resp, r, err := apiClient.BrandKitAPI.DeleteBrandKitAsset(context.Background(), assetId).OrganizationId(organizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.DeleteBrandKitAsset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.DeleteBrandKitAsset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteBrandKitAsset_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.DeleteBrandKitAsset_0`: %v\n", resp)
+	// response from `DeleteBrandKitAsset`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.DeleteBrandKitAsset`: %v\n", resp)
 }
 ```
 
@@ -85,73 +149,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteBrandKit_0
+## GetBrandKit
 
-> BrandKitViewResponse DeleteBrandKit_0(ctx).OrganizationId(organizationId).Execute()
-
-Reset the Brand Kit to the default
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	organizationId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.DeleteBrandKit_0(context.Background()).OrganizationId(organizationId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.DeleteBrandKit_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeleteBrandKit_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.DeleteBrandKit_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeleteBrandKitRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **organizationId** | **string** |  | 
-
-### Return type
-
-[**BrandKitViewResponse**](BrandKitViewResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetBrandKit_0
-
-> BrandKitViewResponse GetBrandKit_0(ctx).OrganizationId(organizationId).Execute()
+> BrandKitViewResponse GetBrandKit(ctx).OrganizationId(organizationId).Execute()
 
 The Brand Kit of the current workspace
 
@@ -174,13 +174,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.GetBrandKit_0(context.Background()).OrganizationId(organizationId).Execute()
+	resp, r, err := apiClient.BrandKitAPI.GetBrandKit(context.Background()).OrganizationId(organizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.GetBrandKit_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.GetBrandKit``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBrandKit_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.GetBrandKit_0`: %v\n", resp)
+	// response from `GetBrandKit`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.GetBrandKit`: %v\n", resp)
 }
 ```
 
@@ -215,9 +215,77 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## PatchBrandKitAsset_0
+## PatchBrandKit
 
-> BrandKitViewResponse PatchBrandKitAsset_0(ctx, assetId).PatchBrandKitAssetRequest(patchBrandKitAssetRequest).OrganizationId(organizationId).Execute()
+> BrandKitViewResponse PatchBrandKit(ctx).PatchBrandKitRequest(patchBrandKitRequest).OrganizationId(organizationId).Execute()
+
+Change part of the Brand Kit
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	patchBrandKitRequest := *openapiclient.NewPatchBrandKitRequest() // PatchBrandKitRequest | 
+	organizationId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BrandKitAPI.PatchBrandKit(context.Background()).PatchBrandKitRequest(patchBrandKitRequest).OrganizationId(organizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PatchBrandKit``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PatchBrandKit`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PatchBrandKit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPatchBrandKitRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **patchBrandKitRequest** | [**PatchBrandKitRequest**](PatchBrandKitRequest.md) |  | 
+ **organizationId** | **string** |  | 
+
+### Return type
+
+[**BrandKitViewResponse**](BrandKitViewResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PatchBrandKitAsset
+
+> BrandKitViewResponse PatchBrandKitAsset(ctx, assetId).PatchBrandKitAssetRequest(patchBrandKitAssetRequest).OrganizationId(organizationId).Execute()
 
 Rename an icon or relabel a font variant
 
@@ -240,13 +308,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.PatchBrandKitAsset_0(context.Background(), assetId).PatchBrandKitAssetRequest(patchBrandKitAssetRequest).OrganizationId(organizationId).Execute()
+	resp, r, err := apiClient.BrandKitAPI.PatchBrandKitAsset(context.Background(), assetId).PatchBrandKitAssetRequest(patchBrandKitAssetRequest).OrganizationId(organizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PatchBrandKitAsset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PatchBrandKitAsset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PatchBrandKitAsset_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PatchBrandKitAsset_0`: %v\n", resp)
+	// response from `PatchBrandKitAsset`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PatchBrandKitAsset`: %v\n", resp)
 }
 ```
 
@@ -287,77 +355,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## PatchBrandKit_0
+## PostBrandKitFont
 
-> BrandKitViewResponse PatchBrandKit_0(ctx).PatchBrandKitRequest(patchBrandKitRequest).OrganizationId(organizationId).Execute()
-
-Change part of the Brand Kit
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	patchBrandKitRequest := *openapiclient.NewPatchBrandKitRequest() // PatchBrandKitRequest | 
-	organizationId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.PatchBrandKit_0(context.Background()).PatchBrandKitRequest(patchBrandKitRequest).OrganizationId(organizationId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PatchBrandKit_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `PatchBrandKit_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PatchBrandKit_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiPatchBrandKitRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **patchBrandKitRequest** | [**PatchBrandKitRequest**](PatchBrandKitRequest.md) |  | 
- **organizationId** | **string** |  | 
-
-### Return type
-
-[**BrandKitViewResponse**](BrandKitViewResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## PostBrandKitFont_0
-
-> BrandKitViewResponse PostBrandKitFont_0(ctx).File(file).Family(family).Weight(weight).OrganizationId(organizationId).Style(style).Execute()
+> BrandKitViewResponse PostBrandKitFont(ctx).File(file).Family(family).Weight(weight).OrganizationId(organizationId).Style(style).Execute()
 
 Upload a font file to the Brand Kit
 
@@ -382,13 +382,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.PostBrandKitFont_0(context.Background()).File(file).Family(family).Weight(weight).OrganizationId(organizationId).Style(style).Execute()
+	resp, r, err := apiClient.BrandKitAPI.PostBrandKitFont(context.Background()).File(file).Family(family).Weight(weight).OrganizationId(organizationId).Style(style).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PostBrandKitFont_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PostBrandKitFont``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PostBrandKitFont_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PostBrandKitFont_0`: %v\n", resp)
+	// response from `PostBrandKitFont`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PostBrandKitFont`: %v\n", resp)
 }
 ```
 
@@ -427,9 +427,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## PostBrandKitIcon_0
+## PostBrandKitIcon
 
-> BrandKitViewResponse PostBrandKitIcon_0(ctx).PostBrandKitIconRequest(postBrandKitIconRequest).OrganizationId(organizationId).Execute()
+> BrandKitViewResponse PostBrandKitIcon(ctx).PostBrandKitIconRequest(postBrandKitIconRequest).OrganizationId(organizationId).Execute()
 
 Add a named SVG icon to the Brand Kit
 
@@ -451,13 +451,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.PostBrandKitIcon_0(context.Background()).PostBrandKitIconRequest(postBrandKitIconRequest).OrganizationId(organizationId).Execute()
+	resp, r, err := apiClient.BrandKitAPI.PostBrandKitIcon(context.Background()).PostBrandKitIconRequest(postBrandKitIconRequest).OrganizationId(organizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PostBrandKitIcon_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PostBrandKitIcon``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PostBrandKitIcon_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PostBrandKitIcon_0`: %v\n", resp)
+	// response from `PostBrandKitIcon`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PostBrandKitIcon`: %v\n", resp)
 }
 ```
 
@@ -493,9 +493,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## PutBrandKit_0
+## PutBrandKit
 
-> BrandKitViewResponse PutBrandKit_0(ctx).PutBrandKitRequest(putBrandKitRequest).OrganizationId(organizationId).Execute()
+> BrandKitViewResponse PutBrandKit(ctx).PutBrandKitRequest(putBrandKitRequest).OrganizationId(organizationId).Execute()
 
 Save Brand Kit tokens
 
@@ -519,13 +519,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BrandKitAPI.PutBrandKit_0(context.Background()).PutBrandKitRequest(putBrandKitRequest).OrganizationId(organizationId).Execute()
+	resp, r, err := apiClient.BrandKitAPI.PutBrandKit(context.Background()).PutBrandKitRequest(putBrandKitRequest).OrganizationId(organizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PutBrandKit_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BrandKitAPI.PutBrandKit``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PutBrandKit_0`: BrandKitViewResponse
-	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PutBrandKit_0`: %v\n", resp)
+	// response from `PutBrandKit`: BrandKitViewResponse
+	fmt.Fprintf(os.Stdout, "Response from `BrandKitAPI.PutBrandKit`: %v\n", resp)
 }
 ```
 

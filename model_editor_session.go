@@ -29,6 +29,8 @@ type EditorSession struct {
 	ManagedUserId string `json:"managedUserId"`
 	// Your own identifier for the managed user
 	ManagedUserExternalId string `json:"managedUserExternalId"`
+	// The workspace this user's content is filed in: your partner workspace, the one made with your partner account (your customers have no workspace of their own). The `workflows` surface names it in every path (`/workspaces/{workspaceId}/workflows`), and the Workflows editor takes it as its `workspaceId`. Any other workspace, your teams included, is refused. Null only when your account has no partner workspace. 
+	WorkspaceId NullableString `json:"workspaceId"`
 	Surfaces []string `json:"surfaces"`
 	// The web page origin the session is bound to, or null when it is not bound
 	AllowedOrigin NullableString `json:"allowedOrigin,omitempty"`
@@ -44,12 +46,13 @@ type _EditorSession EditorSession
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEditorSession(token string, sessionId string, managedUserId string, managedUserExternalId string, surfaces []string, expiresAt time.Time, createdAt time.Time) *EditorSession {
+func NewEditorSession(token string, sessionId string, managedUserId string, managedUserExternalId string, workspaceId NullableString, surfaces []string, expiresAt time.Time, createdAt time.Time) *EditorSession {
 	this := EditorSession{}
 	this.Token = token
 	this.SessionId = sessionId
 	this.ManagedUserId = managedUserId
 	this.ManagedUserExternalId = managedUserExternalId
+	this.WorkspaceId = workspaceId
 	this.Surfaces = surfaces
 	this.ExpiresAt = expiresAt
 	this.CreatedAt = createdAt
@@ -158,6 +161,32 @@ func (o *EditorSession) GetManagedUserExternalIdOk() (*string, bool) {
 // SetManagedUserExternalId sets field value
 func (o *EditorSession) SetManagedUserExternalId(v string) {
 	o.ManagedUserExternalId = v
+}
+
+// GetWorkspaceId returns the WorkspaceId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *EditorSession) GetWorkspaceId() string {
+	if o == nil || o.WorkspaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.WorkspaceId.Get()
+}
+
+// GetWorkspaceIdOk returns a tuple with the WorkspaceId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EditorSession) GetWorkspaceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkspaceId.Get(), o.WorkspaceId.IsSet()
+}
+
+// SetWorkspaceId sets field value
+func (o *EditorSession) SetWorkspaceId(v string) {
+	o.WorkspaceId.Set(&v)
 }
 
 // GetSurfaces returns the Surfaces field value
@@ -330,6 +359,7 @@ func (o EditorSession) ToMap() (map[string]interface{}, error) {
 	toSerialize["sessionId"] = o.SessionId
 	toSerialize["managedUserId"] = o.ManagedUserId
 	toSerialize["managedUserExternalId"] = o.ManagedUserExternalId
+	toSerialize["workspaceId"] = o.WorkspaceId.Get()
 	toSerialize["surfaces"] = o.Surfaces
 	if o.AllowedOrigin.IsSet() {
 		toSerialize["allowedOrigin"] = o.AllowedOrigin.Get()
@@ -351,6 +381,7 @@ func (o *EditorSession) UnmarshalJSON(data []byte) (err error) {
 		"sessionId",
 		"managedUserId",
 		"managedUserExternalId",
+		"workspaceId",
 		"surfaces",
 		"expiresAt",
 		"createdAt",

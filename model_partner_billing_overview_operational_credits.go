@@ -19,7 +19,7 @@ import (
 // checks if the PartnerBillingOverviewOperationalCredits type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PartnerBillingOverviewOperationalCredits{}
 
-// PartnerBillingOverviewOperationalCredits The partner's credits: what the account that pays for the partner (its administrator's) holds, and the newest entries of that account's ledger. A partner with no administrator reads 0 and an empty list. 
+// PartnerBillingOverviewOperationalCredits The partner's credits: what the partner's workspace holds in the account that pays for the partner (its administrator's), and the newest entries of that workspace's ledger. A partner with no administrator reads 0 and an empty list. 
 type PartnerBillingOverviewOperationalCredits struct {
 	// Credits the account holds
 	Balance float32 `json:"balance"`

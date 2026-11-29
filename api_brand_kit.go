@@ -24,31 +24,169 @@ import (
 // BrandKitAPIService BrandKitAPI service
 type BrandKitAPIService service
 
-type ApiDeleteBrandKitAsset_0Request struct {
+type ApiDeleteBrandKitRequest struct {
+	ctx context.Context
+	ApiService *BrandKitAPIService
+	organizationId *string
+}
+
+func (r ApiDeleteBrandKitRequest) OrganizationId(organizationId string) ApiDeleteBrandKitRequest {
+	r.organizationId = &organizationId
+	return r
+}
+
+func (r ApiDeleteBrandKitRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
+	return r.ApiService.DeleteBrandKitExecute(r)
+}
+
+/*
+DeleteBrandKit Reset the Brand Kit to the default
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiDeleteBrandKitRequest
+*/
+func (a *BrandKitAPIService) DeleteBrandKit(ctx context.Context) ApiDeleteBrandKitRequest {
+	return ApiDeleteBrandKitRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return BrandKitViewResponse
+func (a *BrandKitAPIService) DeleteBrandKitExecute(r ApiDeleteBrandKitRequest) (*BrandKitViewResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *BrandKitViewResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BrandKitAPIService.DeleteBrandKit")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/brand-kit"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.organizationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "organizationId", r.organizationId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteBrandKitAssetRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	assetId string
 	organizationId *string
 }
 
-func (r ApiDeleteBrandKitAsset_0Request) OrganizationId(organizationId string) ApiDeleteBrandKitAsset_0Request {
+func (r ApiDeleteBrandKitAssetRequest) OrganizationId(organizationId string) ApiDeleteBrandKitAssetRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiDeleteBrandKitAsset_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiDeleteBrandKitAssetRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.DeleteBrandKitAssetExecute(r)
 }
 
 /*
-DeleteBrandKitAsset_0 Remove a font or icon from the Brand Kit
+DeleteBrandKitAsset Remove a font or icon from the Brand Kit
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param assetId
- @return ApiDeleteBrandKitAsset_0Request
+ @return ApiDeleteBrandKitAssetRequest
 */
-func (a *BrandKitAPIService) DeleteBrandKitAsset(ctx context.Context, assetId string) ApiDeleteBrandKitAsset_0Request {
-	return ApiDeleteBrandKitAsset_0Request{
+func (a *BrandKitAPIService) DeleteBrandKitAsset(ctx context.Context, assetId string) ApiDeleteBrandKitAssetRequest {
+	return ApiDeleteBrandKitAssetRequest{
 		ApiService: a,
 		ctx: ctx,
 		assetId: assetId,
@@ -57,7 +195,7 @@ func (a *BrandKitAPIService) DeleteBrandKitAsset(ctx context.Context, assetId st
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) DeleteBrandKitAssetExecute(r ApiDeleteBrandKitAsset_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) DeleteBrandKitAssetExecute(r ApiDeleteBrandKitAssetRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -177,170 +315,32 @@ func (a *BrandKitAPIService) DeleteBrandKitAssetExecute(r ApiDeleteBrandKitAsset
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteBrandKit_0Request struct {
-	ctx context.Context
-	ApiService *BrandKitAPIService
-	organizationId *string
-}
-
-func (r ApiDeleteBrandKit_0Request) OrganizationId(organizationId string) ApiDeleteBrandKit_0Request {
-	r.organizationId = &organizationId
-	return r
-}
-
-func (r ApiDeleteBrandKit_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
-	return r.ApiService.DeleteBrandKitExecute(r)
-}
-
-/*
-DeleteBrandKit_0 Reset the Brand Kit to the default
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiDeleteBrandKit_0Request
-*/
-func (a *BrandKitAPIService) DeleteBrandKit(ctx context.Context) ApiDeleteBrandKit_0Request {
-	return ApiDeleteBrandKit_0Request{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-//  @return BrandKitViewResponse
-func (a *BrandKitAPIService) DeleteBrandKitExecute(r ApiDeleteBrandKit_0Request) (*BrandKitViewResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BrandKitViewResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BrandKitAPIService.DeleteBrandKit")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/brand-kit"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	if r.organizationId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "organizationId", r.organizationId, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 503 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiGetBrandKit_0Request struct {
+type ApiGetBrandKitRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	organizationId *string
 }
 
 // An organisation&#39;s kit; omit for the caller&#39;s current workspace.
-func (r ApiGetBrandKit_0Request) OrganizationId(organizationId string) ApiGetBrandKit_0Request {
+func (r ApiGetBrandKitRequest) OrganizationId(organizationId string) ApiGetBrandKitRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiGetBrandKit_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiGetBrandKitRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.GetBrandKitExecute(r)
 }
 
 /*
-GetBrandKit_0 The Brand Kit of the current workspace
+GetBrandKit The Brand Kit of the current workspace
 
 The colors, fonts, icons, corner radius and style notes every widget made by this account is generated with. An account that never saved a kit gets Widgetic's default one (`isDefault` is true). A partner account's kit is the default for everything its keys create, and a key reads and changes the kit of the account it belongs to; there is no kit per managed user.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetBrandKit_0Request
+ @return ApiGetBrandKitRequest
 */
-func (a *BrandKitAPIService) GetBrandKit(ctx context.Context) ApiGetBrandKit_0Request {
-	return ApiGetBrandKit_0Request{
+func (a *BrandKitAPIService) GetBrandKit(ctx context.Context) ApiGetBrandKitRequest {
+	return ApiGetBrandKitRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -348,7 +348,7 @@ func (a *BrandKitAPIService) GetBrandKit(ctx context.Context) ApiGetBrandKit_0Re
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) GetBrandKitExecute(r ApiGetBrandKit_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) GetBrandKitExecute(r ApiGetBrandKitRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -456,7 +456,180 @@ func (a *BrandKitAPIService) GetBrandKitExecute(r ApiGetBrandKit_0Request) (*Bra
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiPatchBrandKitAsset_0Request struct {
+type ApiPatchBrandKitRequest struct {
+	ctx context.Context
+	ApiService *BrandKitAPIService
+	patchBrandKitRequest *PatchBrandKitRequest
+	organizationId *string
+}
+
+func (r ApiPatchBrandKitRequest) PatchBrandKitRequest(patchBrandKitRequest PatchBrandKitRequest) ApiPatchBrandKitRequest {
+	r.patchBrandKitRequest = &patchBrandKitRequest
+	return r
+}
+
+func (r ApiPatchBrandKitRequest) OrganizationId(organizationId string) ApiPatchBrandKitRequest {
+	r.organizationId = &organizationId
+	return r
+}
+
+func (r ApiPatchBrandKitRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
+	return r.ApiService.PatchBrandKitExecute(r)
+}
+
+/*
+PatchBrandKit Change part of the Brand Kit
+
+Changes only what is sent: the colors, a font role, the text styles, a spacing step, one corner radius (0 for square corners) or the style notes, and keeps the rest of the saved kit, text styles included. An account that never saved a kit starts from Widgetic's default one. The response lists what is worth fixing in `warnings`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiPatchBrandKitRequest
+*/
+func (a *BrandKitAPIService) PatchBrandKit(ctx context.Context) ApiPatchBrandKitRequest {
+	return ApiPatchBrandKitRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return BrandKitViewResponse
+func (a *BrandKitAPIService) PatchBrandKitExecute(r ApiPatchBrandKitRequest) (*BrandKitViewResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *BrandKitViewResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BrandKitAPIService.PatchBrandKit")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/brand-kit"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.patchBrandKitRequest == nil {
+		return localVarReturnValue, nil, reportError("patchBrandKitRequest is required and must be specified")
+	}
+
+	if r.organizationId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "organizationId", r.organizationId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.patchBrandKitRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPatchBrandKitAssetRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	assetId string
@@ -464,29 +637,29 @@ type ApiPatchBrandKitAsset_0Request struct {
 	organizationId *string
 }
 
-func (r ApiPatchBrandKitAsset_0Request) PatchBrandKitAssetRequest(patchBrandKitAssetRequest PatchBrandKitAssetRequest) ApiPatchBrandKitAsset_0Request {
+func (r ApiPatchBrandKitAssetRequest) PatchBrandKitAssetRequest(patchBrandKitAssetRequest PatchBrandKitAssetRequest) ApiPatchBrandKitAssetRequest {
 	r.patchBrandKitAssetRequest = &patchBrandKitAssetRequest
 	return r
 }
 
-func (r ApiPatchBrandKitAsset_0Request) OrganizationId(organizationId string) ApiPatchBrandKitAsset_0Request {
+func (r ApiPatchBrandKitAssetRequest) OrganizationId(organizationId string) ApiPatchBrandKitAssetRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiPatchBrandKitAsset_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiPatchBrandKitAssetRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.PatchBrandKitAssetExecute(r)
 }
 
 /*
-PatchBrandKitAsset_0 Rename an icon or relabel a font variant
+PatchBrandKitAsset Rename an icon or relabel a font variant
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param assetId
- @return ApiPatchBrandKitAsset_0Request
+ @return ApiPatchBrandKitAssetRequest
 */
-func (a *BrandKitAPIService) PatchBrandKitAsset(ctx context.Context, assetId string) ApiPatchBrandKitAsset_0Request {
-	return ApiPatchBrandKitAsset_0Request{
+func (a *BrandKitAPIService) PatchBrandKitAsset(ctx context.Context, assetId string) ApiPatchBrandKitAssetRequest {
+	return ApiPatchBrandKitAssetRequest{
 		ApiService: a,
 		ctx: ctx,
 		assetId: assetId,
@@ -495,7 +668,7 @@ func (a *BrandKitAPIService) PatchBrandKitAsset(ctx context.Context, assetId str
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) PatchBrandKitAssetExecute(r ApiPatchBrandKitAsset_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) PatchBrandKitAssetExecute(r ApiPatchBrandKitAssetRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -642,180 +815,7 @@ func (a *BrandKitAPIService) PatchBrandKitAssetExecute(r ApiPatchBrandKitAsset_0
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiPatchBrandKit_0Request struct {
-	ctx context.Context
-	ApiService *BrandKitAPIService
-	patchBrandKitRequest *PatchBrandKitRequest
-	organizationId *string
-}
-
-func (r ApiPatchBrandKit_0Request) PatchBrandKitRequest(patchBrandKitRequest PatchBrandKitRequest) ApiPatchBrandKit_0Request {
-	r.patchBrandKitRequest = &patchBrandKitRequest
-	return r
-}
-
-func (r ApiPatchBrandKit_0Request) OrganizationId(organizationId string) ApiPatchBrandKit_0Request {
-	r.organizationId = &organizationId
-	return r
-}
-
-func (r ApiPatchBrandKit_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
-	return r.ApiService.PatchBrandKitExecute(r)
-}
-
-/*
-PatchBrandKit_0 Change part of the Brand Kit
-
-Changes only what is sent: the colors, a font role, a spacing step, one corner radius (0 for square corners) or the style notes, and keeps the rest of the saved kit. An account that never saved a kit starts from Widgetic's default one. The response lists what is worth fixing in `warnings`.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPatchBrandKit_0Request
-*/
-func (a *BrandKitAPIService) PatchBrandKit(ctx context.Context) ApiPatchBrandKit_0Request {
-	return ApiPatchBrandKit_0Request{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-//  @return BrandKitViewResponse
-func (a *BrandKitAPIService) PatchBrandKitExecute(r ApiPatchBrandKit_0Request) (*BrandKitViewResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BrandKitViewResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BrandKitAPIService.PatchBrandKit")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/brand-kit"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.patchBrandKitRequest == nil {
-		return localVarReturnValue, nil, reportError("patchBrandKitRequest is required and must be specified")
-	}
-
-	if r.organizationId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "organizationId", r.organizationId, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.patchBrandKitRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 503 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiPostBrandKitFont_0Request struct {
+type ApiPostBrandKitFontRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	file *os.File
@@ -825,43 +825,43 @@ type ApiPostBrandKitFont_0Request struct {
 	style *string
 }
 
-func (r ApiPostBrandKitFont_0Request) File(file *os.File) ApiPostBrandKitFont_0Request {
+func (r ApiPostBrandKitFontRequest) File(file *os.File) ApiPostBrandKitFontRequest {
 	r.file = file
 	return r
 }
 
-func (r ApiPostBrandKitFont_0Request) Family(family string) ApiPostBrandKitFont_0Request {
+func (r ApiPostBrandKitFontRequest) Family(family string) ApiPostBrandKitFontRequest {
 	r.family = &family
 	return r
 }
 
-func (r ApiPostBrandKitFont_0Request) Weight(weight int32) ApiPostBrandKitFont_0Request {
+func (r ApiPostBrandKitFontRequest) Weight(weight int32) ApiPostBrandKitFontRequest {
 	r.weight = &weight
 	return r
 }
 
-func (r ApiPostBrandKitFont_0Request) OrganizationId(organizationId string) ApiPostBrandKitFont_0Request {
+func (r ApiPostBrandKitFontRequest) OrganizationId(organizationId string) ApiPostBrandKitFontRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiPostBrandKitFont_0Request) Style(style string) ApiPostBrandKitFont_0Request {
+func (r ApiPostBrandKitFontRequest) Style(style string) ApiPostBrandKitFontRequest {
 	r.style = &style
 	return r
 }
 
-func (r ApiPostBrandKitFont_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiPostBrandKitFontRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.PostBrandKitFontExecute(r)
 }
 
 /*
-PostBrandKitFont_0 Upload a font file to the Brand Kit
+PostBrandKitFont Upload a font file to the Brand Kit
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostBrandKitFont_0Request
+ @return ApiPostBrandKitFontRequest
 */
-func (a *BrandKitAPIService) PostBrandKitFont(ctx context.Context) ApiPostBrandKitFont_0Request {
-	return ApiPostBrandKitFont_0Request{
+func (a *BrandKitAPIService) PostBrandKitFont(ctx context.Context) ApiPostBrandKitFontRequest {
+	return ApiPostBrandKitFontRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -869,7 +869,7 @@ func (a *BrandKitAPIService) PostBrandKitFont(ctx context.Context) ApiPostBrandK
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) PostBrandKitFontExecute(r ApiPostBrandKitFont_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) PostBrandKitFontExecute(r ApiPostBrandKitFontRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1061,35 +1061,35 @@ func (a *BrandKitAPIService) PostBrandKitFontExecute(r ApiPostBrandKitFont_0Requ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiPostBrandKitIcon_0Request struct {
+type ApiPostBrandKitIconRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	postBrandKitIconRequest *PostBrandKitIconRequest
 	organizationId *string
 }
 
-func (r ApiPostBrandKitIcon_0Request) PostBrandKitIconRequest(postBrandKitIconRequest PostBrandKitIconRequest) ApiPostBrandKitIcon_0Request {
+func (r ApiPostBrandKitIconRequest) PostBrandKitIconRequest(postBrandKitIconRequest PostBrandKitIconRequest) ApiPostBrandKitIconRequest {
 	r.postBrandKitIconRequest = &postBrandKitIconRequest
 	return r
 }
 
-func (r ApiPostBrandKitIcon_0Request) OrganizationId(organizationId string) ApiPostBrandKitIcon_0Request {
+func (r ApiPostBrandKitIconRequest) OrganizationId(organizationId string) ApiPostBrandKitIconRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiPostBrandKitIcon_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiPostBrandKitIconRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.PostBrandKitIconExecute(r)
 }
 
 /*
-PostBrandKitIcon_0 Add a named SVG icon to the Brand Kit
+PostBrandKitIcon Add a named SVG icon to the Brand Kit
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostBrandKitIcon_0Request
+ @return ApiPostBrandKitIconRequest
 */
-func (a *BrandKitAPIService) PostBrandKitIcon(ctx context.Context) ApiPostBrandKitIcon_0Request {
-	return ApiPostBrandKitIcon_0Request{
+func (a *BrandKitAPIService) PostBrandKitIcon(ctx context.Context) ApiPostBrandKitIconRequest {
+	return ApiPostBrandKitIconRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -1097,7 +1097,7 @@ func (a *BrandKitAPIService) PostBrandKitIcon(ctx context.Context) ApiPostBrandK
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) PostBrandKitIconExecute(r ApiPostBrandKitIcon_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) PostBrandKitIconExecute(r ApiPostBrandKitIconRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1254,37 +1254,37 @@ func (a *BrandKitAPIService) PostBrandKitIconExecute(r ApiPostBrandKitIcon_0Requ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiPutBrandKit_0Request struct {
+type ApiPutBrandKitRequest struct {
 	ctx context.Context
 	ApiService *BrandKitAPIService
 	putBrandKitRequest *PutBrandKitRequest
 	organizationId *string
 }
 
-func (r ApiPutBrandKit_0Request) PutBrandKitRequest(putBrandKitRequest PutBrandKitRequest) ApiPutBrandKit_0Request {
+func (r ApiPutBrandKitRequest) PutBrandKitRequest(putBrandKitRequest PutBrandKitRequest) ApiPutBrandKitRequest {
 	r.putBrandKitRequest = &putBrandKitRequest
 	return r
 }
 
-func (r ApiPutBrandKit_0Request) OrganizationId(organizationId string) ApiPutBrandKit_0Request {
+func (r ApiPutBrandKitRequest) OrganizationId(organizationId string) ApiPutBrandKitRequest {
 	r.organizationId = &organizationId
 	return r
 }
 
-func (r ApiPutBrandKit_0Request) Execute() (*BrandKitViewResponse, *http.Response, error) {
+func (r ApiPutBrandKitRequest) Execute() (*BrandKitViewResponse, *http.Response, error) {
 	return r.ApiService.PutBrandKitExecute(r)
 }
 
 /*
-PutBrandKit_0 Save Brand Kit tokens
+PutBrandKit Save Brand Kit tokens
 
-Replaces the colors, fonts, spacing and notes of the kit with the ones sent. To change one thing, use PATCH.
+Replaces the colors, fonts, text styles, spacing and notes of the kit with the ones sent, so text styles left out of the body are removed. To change one thing, use PATCH.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPutBrandKit_0Request
+ @return ApiPutBrandKitRequest
 */
-func (a *BrandKitAPIService) PutBrandKit(ctx context.Context) ApiPutBrandKit_0Request {
-	return ApiPutBrandKit_0Request{
+func (a *BrandKitAPIService) PutBrandKit(ctx context.Context) ApiPutBrandKitRequest {
+	return ApiPutBrandKitRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -1292,7 +1292,7 @@ func (a *BrandKitAPIService) PutBrandKit(ctx context.Context) ApiPutBrandKit_0Re
 
 // Execute executes the request
 //  @return BrandKitViewResponse
-func (a *BrandKitAPIService) PutBrandKitExecute(r ApiPutBrandKit_0Request) (*BrandKitViewResponse, *http.Response, error) {
+func (a *BrandKitAPIService) PutBrandKitExecute(r ApiPutBrandKitRequest) (*BrandKitViewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}

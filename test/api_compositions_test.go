@@ -28,7 +28,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeDocument_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeDocument(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -42,7 +42,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeFile_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeFile(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -56,7 +56,19 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.CheckCompositionAccess_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.CheckCompositionAccess(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService CreateComposition", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.CompositionsAPI.CreateComposition(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -71,7 +83,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 		var list string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.CreateCompositionContentItem_0(context.Background(), id, list).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.CreateCompositionContentItem(context.Background(), id, list).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -86,7 +98,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 		var table string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.CreateCompositionDatabaseRecord_0(context.Background(), id, table).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.CreateCompositionDatabaseRecord(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -94,14 +106,15 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test CompositionsAPIService CreateComposition", func(t *testing.T) {
+	t.Run("Test CompositionsAPIService DeleteComposition", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.CompositionsAPI.CreateComposition_0(context.Background()).Execute()
+		var id string
+
+		httpRes, err := apiClient.CompositionsAPI.DeleteComposition(context.Background(), id).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -114,7 +127,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var list string
 		var itemId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionContentItem_0(context.Background(), id, list, itemId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionContentItem(context.Background(), id, list, itemId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -128,7 +141,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionDataSource_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionDataSource(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -144,7 +157,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var table string
 		var recordId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionDatabaseRecord_0(context.Background(), id, table, recordId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionDatabaseRecord(context.Background(), id, table, recordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -152,15 +165,17 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test CompositionsAPIService DeleteComposition", func(t *testing.T) {
+	t.Run("Test CompositionsAPIService DeleteCompositionEntryItems", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var id string
+		var table string
 
-		httpRes, err := apiClient.CompositionsAPI.DeleteComposition_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DeleteCompositionEntryItems(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -171,7 +186,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.DescribeCompositionEntries_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DescribeCompositionEntries(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -185,7 +200,22 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.DuplicateComposition_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.DuplicateComposition(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService ExportCompositionEntryItems", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+		var table string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.ExportCompositionEntryItems(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -199,7 +229,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetAiAnswersKnowledge_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetAiAnswersKnowledge(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -211,7 +241,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetAllCompositions_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetAllCompositions(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -225,21 +255,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionById_0(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CompositionsAPIService GetCompositionContentSchema", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionContentSchema_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionById(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -253,7 +269,21 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionContent_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionContent(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService GetCompositionContentSchema", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionContentSchema(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -267,7 +297,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDataSource_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDataSource(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -283,7 +313,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var table string
 		var recordId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecord_0(context.Background(), id, table, recordId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecord(context.Background(), id, table, recordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -298,21 +328,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 		var table string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecords_0(context.Background(), id, table).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CompositionsAPIService GetCompositionDesignSchema", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDesignSchema_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecords(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -326,7 +342,21 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDesign_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDesign(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService GetCompositionDesignSchema", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionDesignSchema(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -340,7 +370,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionEmbedSchema_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionEmbedSchema(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -354,7 +384,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionEmbedSettings_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionEmbedSettings(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -368,7 +398,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionPreview_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionPreview(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -382,7 +412,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionVersions_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionVersions(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -394,7 +424,22 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionsBatch_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.GetCompositionsBatch(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService ListCompositionEntryItems", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+		var table string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.ListCompositionEntryItems(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -410,7 +455,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var list string
 		var itemId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.PatchCompositionContentItem_0(context.Background(), id, list, itemId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.PatchCompositionContentItem(context.Background(), id, list, itemId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -425,7 +470,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 		var table string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.ReadCompositionEntries_0(context.Background(), id, table).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.ReadCompositionEntries(context.Background(), id, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -440,7 +485,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 		var documentId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.RemoveAiAnswersKnowledgeDocument_0(context.Background(), id, documentId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.RemoveAiAnswersKnowledgeDocument(context.Background(), id, documentId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -454,7 +499,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.SetCompositionDataSource_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.SetCompositionDataSource(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -468,7 +513,21 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.SetDynamicContent_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.SetDynamicContent(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService UpdateComposition", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.UpdateComposition(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -484,7 +543,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var table string
 		var recordId string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.UpdateCompositionDatabaseRecord_0(context.Background(), id, table, recordId).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.UpdateCompositionDatabaseRecord(context.Background(), id, table, recordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -498,21 +557,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.UpdateCompositionStatus_0(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CompositionsAPIService UpdateComposition", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.CompositionsAPI.UpdateComposition_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.UpdateCompositionStatus(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -526,7 +571,7 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CompositionsAPI.ValidateCompositionContent_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CompositionsAPI.ValidateCompositionContent(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

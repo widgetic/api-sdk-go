@@ -26,7 +26,7 @@ func Test_widgetic_TokensAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.TokensAPI.ValidateToken_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.TokensAPI.ValidateToken(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

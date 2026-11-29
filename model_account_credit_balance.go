@@ -18,11 +18,11 @@ import (
 // checks if the AccountCreditBalance type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AccountCreditBalance{}
 
-// AccountCreditBalance The credits an account holds. Credits are held per user, so the same balance applies in a personal workspace and in an organization the user belongs to. 
+// AccountCreditBalance The credits an account holds in one workspace. A workspace's credits are its own and can be spent in that workspace only, so the same person reads a different balance in each workspace they belong to, and a workspace nobody subscribed holds none. 
 type AccountCreditBalance struct {
 	Id *string `json:"id,omitempty"`
 	UserId *string `json:"userId,omitempty"`
-	// Credits the account holds
+	// Credits the account holds in the workspace the request acts in
 	Balance *float32 `json:"balance,omitempty"`
 	// Credits committed to an operation that is still running. They cannot be spent, so what a new operation can use is `balance - reservedBalance`. 
 	ReservedBalance *float32 `json:"reservedBalance,omitempty"`

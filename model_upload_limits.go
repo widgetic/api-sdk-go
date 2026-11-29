@@ -19,11 +19,11 @@ var _ MappedNullable = &UploadLimits{}
 
 // UploadLimits What the upload endpoints accept. Read it rather than hard-coding the numbers.
 type UploadLimits struct {
-	// The largest file `uploadsPost` takes in one request, in bytes. The same for every account.
+	// The largest file `uploadFile` takes in one request, in bytes. The same for every account.
 	MultipartMaxBytes *int32 `json:"multipart_max_bytes,omitempty"`
-	// The file types `uploadsPost` takes for media (`content-property` uploads)
+	// The file types `uploadFile` takes for media (`content-property` uploads)
 	MultipartMimeTypes []string `json:"multipart_mime_types,omitempty"`
-	// Whether resumable uploads are switched on. They need a signed-in session; an API key uses `uploadsPost`.
+	// Whether resumable uploads are switched on. They need a signed-in session; an API key uses `uploadFile`.
 	TusEnabled *bool `json:"tus_enabled,omitempty"`
 	// The largest file a resumable upload takes, in bytes (250 MB by default). The same for every account, whatever its plan. A file over `multipart_max_bytes` goes through a resumable upload.
 	TusMaxBytes *int32 `json:"tus_max_bytes,omitempty"`

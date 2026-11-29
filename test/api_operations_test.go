@@ -22,13 +22,13 @@ func Test_widgetic_OperationsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test OperationsAPIService OperationsIdGet", func(t *testing.T) {
+	t.Run("Test OperationsAPIService GetOperation", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var id string
 
-		resp, httpRes, err := apiClient.OperationsAPI.OperationsIdGet_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.OperationsAPI.GetOperation(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

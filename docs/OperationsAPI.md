@@ -4,13 +4,13 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**OperationsIdGet_0**](OperationsAPI.md#OperationsIdGet_0) | **Get** /operations/{id} | Get operation status
+[**GetOperation**](OperationsAPI.md#GetOperation) | **Get** /operations/{id} | Get operation status
 
 
 
-## OperationsIdGet_0
+## GetOperation
 
-> OperationsIdGetResponse OperationsIdGet_0(ctx, id).Execute()
+> GetOperationResponse GetOperation(ctx, id).Execute()
 
 Get operation status
 
@@ -33,13 +33,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OperationsAPI.OperationsIdGet_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.OperationsAPI.GetOperation(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OperationsAPI.OperationsIdGet_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `OperationsAPI.GetOperation``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `OperationsIdGet_0`: OperationsIdGetResponse
-	fmt.Fprintf(os.Stdout, "Response from `OperationsAPI.OperationsIdGet_0`: %v\n", resp)
+	// response from `GetOperation`: GetOperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `OperationsAPI.GetOperation`: %v\n", resp)
 }
 ```
 
@@ -53,7 +53,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiOperationsIdGetRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetOperationRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationsIdGetResponse**](OperationsIdGetResponse.md)
+[**GetOperationResponse**](GetOperationResponse.md)
 
 ### Authorization
 

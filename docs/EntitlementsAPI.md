@@ -4,14 +4,14 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetManagedUserEntitlements_0**](EntitlementsAPI.md#GetManagedUserEntitlements_0) | **Get** /entitlements/managed-users/{managedUserId} | Get managed user entitlements
-[**GetPartnerEntitlements_0**](EntitlementsAPI.md#GetPartnerEntitlements_0) | **Get** /entitlements/partners/{partnerId} | Get partner entitlements
+[**GetManagedUserEntitlements**](EntitlementsAPI.md#GetManagedUserEntitlements) | **Get** /entitlements/managed-users/{managedUserId} | Get managed user entitlements
+[**GetPartnerEntitlements**](EntitlementsAPI.md#GetPartnerEntitlements) | **Get** /entitlements/partners/{partnerId} | Get partner entitlements
 
 
 
-## GetManagedUserEntitlements_0
+## GetManagedUserEntitlements
 
-> GetManagedUserEntitlementsResponse GetManagedUserEntitlements_0(ctx, managedUserId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
+> GetManagedUserEntitlementsResponse GetManagedUserEntitlements(ctx, managedUserId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
 
 Get managed user entitlements
 
@@ -37,13 +37,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementsAPI.GetManagedUserEntitlements_0(context.Background(), managedUserId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
+	resp, r, err := apiClient.EntitlementsAPI.GetManagedUserEntitlements(context.Background(), managedUserId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementsAPI.GetManagedUserEntitlements_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementsAPI.GetManagedUserEntitlements``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserEntitlements_0`: GetManagedUserEntitlementsResponse
-	fmt.Fprintf(os.Stdout, "Response from `EntitlementsAPI.GetManagedUserEntitlements_0`: %v\n", resp)
+	// response from `GetManagedUserEntitlements`: GetManagedUserEntitlementsResponse
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementsAPI.GetManagedUserEntitlements`: %v\n", resp)
 }
 ```
 
@@ -85,9 +85,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPartnerEntitlements_0
+## GetPartnerEntitlements
 
-> GetPartnerEntitlementsResponse GetPartnerEntitlements_0(ctx, partnerId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
+> GetPartnerEntitlementsResponse GetPartnerEntitlements(ctx, partnerId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
 
 Get partner entitlements
 
@@ -113,13 +113,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementsAPI.GetPartnerEntitlements_0(context.Background(), partnerId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
+	resp, r, err := apiClient.EntitlementsAPI.GetPartnerEntitlements(context.Background(), partnerId).IncludeExpired(includeExpired).Feature(feature).Source(source).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementsAPI.GetPartnerEntitlements_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementsAPI.GetPartnerEntitlements``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPartnerEntitlements_0`: GetPartnerEntitlementsResponse
-	fmt.Fprintf(os.Stdout, "Response from `EntitlementsAPI.GetPartnerEntitlements_0`: %v\n", resp)
+	// response from `GetPartnerEntitlements`: GetPartnerEntitlementsResponse
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementsAPI.GetPartnerEntitlements`: %v\n", resp)
 }
 ```
 

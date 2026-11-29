@@ -4,14 +4,14 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetUserCreditBalance_0**](CreditsAPI.md#GetUserCreditBalance_0) | **Get** /credits/user/{userId}/balance | Get an account&#39;s credit balance
-[**GetUserCreditTransactions_0**](CreditsAPI.md#GetUserCreditTransactions_0) | **Get** /credits/user/{userId}/transactions | List an account&#39;s credit ledger
+[**GetUserCreditBalance**](CreditsAPI.md#GetUserCreditBalance) | **Get** /credits/user/{userId}/balance | Get an account&#39;s credit balance
+[**GetUserCreditTransactions**](CreditsAPI.md#GetUserCreditTransactions) | **Get** /credits/user/{userId}/transactions | List an account&#39;s credit ledger
 
 
 
-## GetUserCreditBalance_0
+## GetUserCreditBalance
 
-> AccountCreditBalanceResponse GetUserCreditBalance_0(ctx, userId).Execute()
+> AccountCreditBalanceResponse GetUserCreditBalance(ctx, userId).Execute()
 
 Get an account's credit balance
 
@@ -34,13 +34,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CreditsAPI.GetUserCreditBalance_0(context.Background(), userId).Execute()
+	resp, r, err := apiClient.CreditsAPI.GetUserCreditBalance(context.Background(), userId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CreditsAPI.GetUserCreditBalance_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CreditsAPI.GetUserCreditBalance``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetUserCreditBalance_0`: AccountCreditBalanceResponse
-	fmt.Fprintf(os.Stdout, "Response from `CreditsAPI.GetUserCreditBalance_0`: %v\n", resp)
+	// response from `GetUserCreditBalance`: AccountCreditBalanceResponse
+	fmt.Fprintf(os.Stdout, "Response from `CreditsAPI.GetUserCreditBalance`: %v\n", resp)
 }
 ```
 
@@ -79,9 +79,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetUserCreditTransactions_0
+## GetUserCreditTransactions
 
-> GetPartnerCreditTransactions200Response GetUserCreditTransactions_0(ctx, userId).TransactionType(transactionType).Limit(limit).Offset(offset).Execute()
+> AccountCreditTransactionListResponse GetUserCreditTransactions(ctx, userId).TransactionType(transactionType).Limit(limit).Offset(offset).Execute()
 
 List an account's credit ledger
 
@@ -107,13 +107,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CreditsAPI.GetUserCreditTransactions_0(context.Background(), userId).TransactionType(transactionType).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.CreditsAPI.GetUserCreditTransactions(context.Background(), userId).TransactionType(transactionType).Limit(limit).Offset(offset).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CreditsAPI.GetUserCreditTransactions_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CreditsAPI.GetUserCreditTransactions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetUserCreditTransactions_0`: GetPartnerCreditTransactions200Response
-	fmt.Fprintf(os.Stdout, "Response from `CreditsAPI.GetUserCreditTransactions_0`: %v\n", resp)
+	// response from `GetUserCreditTransactions`: AccountCreditTransactionListResponse
+	fmt.Fprintf(os.Stdout, "Response from `CreditsAPI.GetUserCreditTransactions`: %v\n", resp)
 }
 ```
 
@@ -139,7 +139,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerCreditTransactions200Response**](GetPartnerCreditTransactions200Response.md)
+[**AccountCreditTransactionListResponse**](AccountCreditTransactionListResponse.md)
 
 ### Authorization
 

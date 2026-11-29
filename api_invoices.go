@@ -23,7 +23,7 @@ import (
 // InvoicesAPIService InvoicesAPI service
 type InvoicesAPIService service
 
-type ApiGetInvoicesByPartnerId_0Request struct {
+type ApiGetInvoicesByPartnerIdRequest struct {
 	ctx context.Context
 	ApiService *InvoicesAPIService
 	partnerId string
@@ -33,29 +33,29 @@ type ApiGetInvoicesByPartnerId_0Request struct {
 }
 
 // Only invoices with this status
-func (r ApiGetInvoicesByPartnerId_0Request) Status(status string) ApiGetInvoicesByPartnerId_0Request {
+func (r ApiGetInvoicesByPartnerIdRequest) Status(status string) ApiGetInvoicesByPartnerIdRequest {
 	r.status = &status
 	return r
 }
 
 // Maximum number of invoices to return
-func (r ApiGetInvoicesByPartnerId_0Request) Limit(limit int32) ApiGetInvoicesByPartnerId_0Request {
+func (r ApiGetInvoicesByPartnerIdRequest) Limit(limit int32) ApiGetInvoicesByPartnerIdRequest {
 	r.limit = &limit
 	return r
 }
 
 // Number of invoices to skip
-func (r ApiGetInvoicesByPartnerId_0Request) Offset(offset int32) ApiGetInvoicesByPartnerId_0Request {
+func (r ApiGetInvoicesByPartnerIdRequest) Offset(offset int32) ApiGetInvoicesByPartnerIdRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiGetInvoicesByPartnerId_0Request) Execute() (*GetInvoicesByPartnerId200Response, *http.Response, error) {
+func (r ApiGetInvoicesByPartnerIdRequest) Execute() (*GetInvoicesByPartnerId200Response, *http.Response, error) {
 	return r.ApiService.GetInvoicesByPartnerIdExecute(r)
 }
 
 /*
-GetInvoicesByPartnerId_0 List a partner's invoices
+GetInvoicesByPartnerId List a partner's invoices
 
 Lists the invoices issued to a partner, newest first. Each carries the price (`subtotal`), the tax on
 it (`taxAmount`) and what is paid (`total`), its status as the payment provider reports it, why the
@@ -71,10 +71,10 @@ The page is always bounded: `limit` defaults to 50 and is capped at 100, `offset
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose invoices to list
- @return ApiGetInvoicesByPartnerId_0Request
+ @return ApiGetInvoicesByPartnerIdRequest
 */
-func (a *InvoicesAPIService) GetInvoicesByPartnerId(ctx context.Context, partnerId string) ApiGetInvoicesByPartnerId_0Request {
-	return ApiGetInvoicesByPartnerId_0Request{
+func (a *InvoicesAPIService) GetInvoicesByPartnerId(ctx context.Context, partnerId string) ApiGetInvoicesByPartnerIdRequest {
+	return ApiGetInvoicesByPartnerIdRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -83,7 +83,7 @@ func (a *InvoicesAPIService) GetInvoicesByPartnerId(ctx context.Context, partner
 
 // Execute executes the request
 //  @return GetInvoicesByPartnerId200Response
-func (a *InvoicesAPIService) GetInvoicesByPartnerIdExecute(r ApiGetInvoicesByPartnerId_0Request) (*GetInvoicesByPartnerId200Response, *http.Response, error) {
+func (a *InvoicesAPIService) GetInvoicesByPartnerIdExecute(r ApiGetInvoicesByPartnerIdRequest) (*GetInvoicesByPartnerId200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}

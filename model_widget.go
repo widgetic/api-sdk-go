@@ -44,6 +44,8 @@ type Widget struct {
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 	// Path to the JavaScript file for this widget.
 	JsPath NullableString `json:"jsPath,omitempty"`
+	// A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn.
+	ThumbnailSvg NullableString `json:"thumbnailSvg,omitempty"`
 	// ID of the canvas associated with this widget.
 	CanvasId NullableString `json:"canvasId,omitempty"`
 	// Repository identifier for source code.
@@ -54,6 +56,10 @@ type Widget struct {
 	Version NullableFloat32 `json:"version,omitempty"`
 	// Latest Git commit SHA of the widget's code repository.
 	LastCommitSha NullableString `json:"lastCommitSha,omitempty"`
+	// True when the widget was published at least once and the latest saved commit differs from the published commit. Never-published drafts are false.
+	HasUnpublishedChanges *bool `json:"hasUnpublishedChanges,omitempty"`
+	// ISO timestamp of the last publish, or null when the widget was never published.
+	PublishedAt NullableTime `json:"publishedAt,omitempty"`
 	// Organization ID if created in an organization workspace.
 	OrganizationId NullableString `json:"organizationId,omitempty"`
 	// Project folder reference for organization widgets.
@@ -495,6 +501,48 @@ func (o *Widget) UnsetJsPath() {
 	o.JsPath.Unset()
 }
 
+// GetThumbnailSvg returns the ThumbnailSvg field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Widget) GetThumbnailSvg() string {
+	if o == nil || IsNil(o.ThumbnailSvg.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ThumbnailSvg.Get()
+}
+
+// GetThumbnailSvgOk returns a tuple with the ThumbnailSvg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Widget) GetThumbnailSvgOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ThumbnailSvg.Get(), o.ThumbnailSvg.IsSet()
+}
+
+// HasThumbnailSvg returns a boolean if a field has been set.
+func (o *Widget) HasThumbnailSvg() bool {
+	if o != nil && o.ThumbnailSvg.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThumbnailSvg gets a reference to the given NullableString and assigns it to the ThumbnailSvg field.
+func (o *Widget) SetThumbnailSvg(v string) {
+	o.ThumbnailSvg.Set(&v)
+}
+// SetThumbnailSvgNil sets the value for ThumbnailSvg to be an explicit nil
+func (o *Widget) SetThumbnailSvgNil() {
+	o.ThumbnailSvg.Set(nil)
+}
+
+// UnsetThumbnailSvg ensures that no value is present for ThumbnailSvg, not even an explicit nil
+func (o *Widget) UnsetThumbnailSvg() {
+	o.ThumbnailSvg.Unset()
+}
+
 // GetCanvasId returns the CanvasId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Widget) GetCanvasId() string {
 	if o == nil || IsNil(o.CanvasId.Get()) {
@@ -703,6 +751,80 @@ func (o *Widget) SetLastCommitShaNil() {
 // UnsetLastCommitSha ensures that no value is present for LastCommitSha, not even an explicit nil
 func (o *Widget) UnsetLastCommitSha() {
 	o.LastCommitSha.Unset()
+}
+
+// GetHasUnpublishedChanges returns the HasUnpublishedChanges field value if set, zero value otherwise.
+func (o *Widget) GetHasUnpublishedChanges() bool {
+	if o == nil || IsNil(o.HasUnpublishedChanges) {
+		var ret bool
+		return ret
+	}
+	return *o.HasUnpublishedChanges
+}
+
+// GetHasUnpublishedChangesOk returns a tuple with the HasUnpublishedChanges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Widget) GetHasUnpublishedChangesOk() (*bool, bool) {
+	if o == nil || IsNil(o.HasUnpublishedChanges) {
+		return nil, false
+	}
+	return o.HasUnpublishedChanges, true
+}
+
+// HasHasUnpublishedChanges returns a boolean if a field has been set.
+func (o *Widget) HasHasUnpublishedChanges() bool {
+	if o != nil && !IsNil(o.HasUnpublishedChanges) {
+		return true
+	}
+
+	return false
+}
+
+// SetHasUnpublishedChanges gets a reference to the given bool and assigns it to the HasUnpublishedChanges field.
+func (o *Widget) SetHasUnpublishedChanges(v bool) {
+	o.HasUnpublishedChanges = &v
+}
+
+// GetPublishedAt returns the PublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Widget) GetPublishedAt() time.Time {
+	if o == nil || IsNil(o.PublishedAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.PublishedAt.Get()
+}
+
+// GetPublishedAtOk returns a tuple with the PublishedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Widget) GetPublishedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PublishedAt.Get(), o.PublishedAt.IsSet()
+}
+
+// HasPublishedAt returns a boolean if a field has been set.
+func (o *Widget) HasPublishedAt() bool {
+	if o != nil && o.PublishedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPublishedAt gets a reference to the given NullableTime and assigns it to the PublishedAt field.
+func (o *Widget) SetPublishedAt(v time.Time) {
+	o.PublishedAt.Set(&v)
+}
+// SetPublishedAtNil sets the value for PublishedAt to be an explicit nil
+func (o *Widget) SetPublishedAtNil() {
+	o.PublishedAt.Set(nil)
+}
+
+// UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
+func (o *Widget) UnsetPublishedAt() {
+	o.PublishedAt.Unset()
 }
 
 // GetOrganizationId returns the OrganizationId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -919,6 +1041,9 @@ func (o Widget) ToMap() (map[string]interface{}, error) {
 	if o.JsPath.IsSet() {
 		toSerialize["jsPath"] = o.JsPath.Get()
 	}
+	if o.ThumbnailSvg.IsSet() {
+		toSerialize["thumbnailSvg"] = o.ThumbnailSvg.Get()
+	}
 	if o.CanvasId.IsSet() {
 		toSerialize["canvasId"] = o.CanvasId.Get()
 	}
@@ -933,6 +1058,12 @@ func (o Widget) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LastCommitSha.IsSet() {
 		toSerialize["lastCommitSha"] = o.LastCommitSha.Get()
+	}
+	if !IsNil(o.HasUnpublishedChanges) {
+		toSerialize["hasUnpublishedChanges"] = o.HasUnpublishedChanges
+	}
+	if o.PublishedAt.IsSet() {
+		toSerialize["publishedAt"] = o.PublishedAt.Get()
 	}
 	if o.OrganizationId.IsSet() {
 		toSerialize["organizationId"] = o.OrganizationId.Get()

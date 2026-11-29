@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **ManagedUserId** | Pointer to **NullableString** | The managed user the canvas was made for (Widgetic&#39;s id for the user); null for a canvas that is the account&#39;s own. | [optional] 
 **CreatedAt** | **time.Time** | Timestamp when the canvas was created | 
 **UpdatedAt** | **time.Time** | Timestamp when the canvas was last updated | 
+**ActiveOperation** | Pointer to [**CanvasActiveOperation**](CanvasActiveOperation.md) |  | [optional] 
 
 ## Methods
 
@@ -231,6 +232,31 @@ and a boolean to check if the value has been set.
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
+
+### GetActiveOperation
+
+`func (o *Canvas) GetActiveOperation() CanvasActiveOperation`
+
+GetActiveOperation returns the ActiveOperation field if non-nil, zero value otherwise.
+
+### GetActiveOperationOk
+
+`func (o *Canvas) GetActiveOperationOk() (*CanvasActiveOperation, bool)`
+
+GetActiveOperationOk returns a tuple with the ActiveOperation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActiveOperation
+
+`func (o *Canvas) SetActiveOperation(v CanvasActiveOperation)`
+
+SetActiveOperation sets ActiveOperation field to given value.
+
+### HasActiveOperation
+
+`func (o *Canvas) HasActiveOperation() bool`
+
+HasActiveOperation returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

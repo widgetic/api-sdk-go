@@ -22,20 +22,6 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test UsersAPIService AddPersonalWorkspaceDomain", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.UsersAPI.AddPersonalWorkspaceDomain_0(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test UsersAPIService ConfirmUserAdapterConnection", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -44,7 +30,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.UsersAPI.ConfirmUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.ConfirmUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -58,22 +44,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.UsersAPI.CreateUserApiKey_0(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService DeletePersonalWorkspaceDomain", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-		var domainId string
-
-		resp, httpRes, err := apiClient.UsersAPI.DeletePersonalWorkspaceDomain_0(context.Background(), id, domainId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.CreateUserApiKey(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -88,21 +59,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var id string
 		var keyId string
 
-		resp, httpRes, err := apiClient.UsersAPI.DeleteUserApiKey_0(context.Background(), id, keyId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService GetPersonalWorkspaceDomains", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.UsersAPI.GetPersonalWorkspaceDomains_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.DeleteUserApiKey(context.Background(), id, keyId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -116,7 +73,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 
 		var userId string
 
-		resp, httpRes, err := apiClient.UsersAPI.GetUserAdapterConnections_0(context.Background(), userId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.GetUserAdapterConnections(context.Background(), userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -131,7 +88,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var id string
 		var keyId string
 
-		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeyUsageLogs_0(context.Background(), id, keyId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeyUsageLogs(context.Background(), id, keyId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -145,7 +102,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeys_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeys(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -161,7 +118,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.UsersAPI.RemoveUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.RemoveUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -177,22 +134,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.UsersAPI.SetUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService UpdatePersonalWorkspaceDomain", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-		var domainId string
-
-		resp, httpRes, err := apiClient.UsersAPI.UpdatePersonalWorkspaceDomain_0(context.Background(), id, domainId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.SetUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -207,7 +149,7 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var id string
 		var keyId string
 
-		resp, httpRes, err := apiClient.UsersAPI.UpdateUserApiKey_0(context.Background(), id, keyId).Execute()
+		resp, httpRes, err := apiClient.UsersAPI.UpdateUserApiKey(context.Background(), id, keyId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

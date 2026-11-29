@@ -23,7 +23,7 @@ import (
 // EntitlementsAPIService EntitlementsAPI service
 type EntitlementsAPIService service
 
-type ApiGetManagedUserEntitlements_0Request struct {
+type ApiGetManagedUserEntitlementsRequest struct {
 	ctx context.Context
 	ApiService *EntitlementsAPIService
 	managedUserId string
@@ -33,38 +33,38 @@ type ApiGetManagedUserEntitlements_0Request struct {
 }
 
 // Include expired entitlements in results
-func (r ApiGetManagedUserEntitlements_0Request) IncludeExpired(includeExpired bool) ApiGetManagedUserEntitlements_0Request {
+func (r ApiGetManagedUserEntitlementsRequest) IncludeExpired(includeExpired bool) ApiGetManagedUserEntitlementsRequest {
 	r.includeExpired = &includeExpired
 	return r
 }
 
 // Filter by specific feature
-func (r ApiGetManagedUserEntitlements_0Request) Feature(feature string) ApiGetManagedUserEntitlements_0Request {
+func (r ApiGetManagedUserEntitlementsRequest) Feature(feature string) ApiGetManagedUserEntitlementsRequest {
 	r.feature = &feature
 	return r
 }
 
 // Filter by entitlement source
-func (r ApiGetManagedUserEntitlements_0Request) Source(source string) ApiGetManagedUserEntitlements_0Request {
+func (r ApiGetManagedUserEntitlementsRequest) Source(source string) ApiGetManagedUserEntitlementsRequest {
 	r.source = &source
 	return r
 }
 
-func (r ApiGetManagedUserEntitlements_0Request) Execute() (*GetManagedUserEntitlementsResponse, *http.Response, error) {
+func (r ApiGetManagedUserEntitlementsRequest) Execute() (*GetManagedUserEntitlementsResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUserEntitlementsExecute(r)
 }
 
 /*
-GetManagedUserEntitlements_0 Get managed user entitlements
+GetManagedUserEntitlements Get managed user entitlements
 
 Retrieves all entitlements for a managed user (admin or partner access).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param managedUserId Managed user ID
- @return ApiGetManagedUserEntitlements_0Request
+ @return ApiGetManagedUserEntitlementsRequest
 */
-func (a *EntitlementsAPIService) GetManagedUserEntitlements(ctx context.Context, managedUserId string) ApiGetManagedUserEntitlements_0Request {
-	return ApiGetManagedUserEntitlements_0Request{
+func (a *EntitlementsAPIService) GetManagedUserEntitlements(ctx context.Context, managedUserId string) ApiGetManagedUserEntitlementsRequest {
+	return ApiGetManagedUserEntitlementsRequest{
 		ApiService: a,
 		ctx: ctx,
 		managedUserId: managedUserId,
@@ -73,7 +73,7 @@ func (a *EntitlementsAPIService) GetManagedUserEntitlements(ctx context.Context,
 
 // Execute executes the request
 //  @return GetManagedUserEntitlementsResponse
-func (a *EntitlementsAPIService) GetManagedUserEntitlementsExecute(r ApiGetManagedUserEntitlements_0Request) (*GetManagedUserEntitlementsResponse, *http.Response, error) {
+func (a *EntitlementsAPIService) GetManagedUserEntitlementsExecute(r ApiGetManagedUserEntitlementsRequest) (*GetManagedUserEntitlementsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -177,7 +177,7 @@ func (a *EntitlementsAPIService) GetManagedUserEntitlementsExecute(r ApiGetManag
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerEntitlements_0Request struct {
+type ApiGetPartnerEntitlementsRequest struct {
 	ctx context.Context
 	ApiService *EntitlementsAPIService
 	partnerId string
@@ -187,38 +187,38 @@ type ApiGetPartnerEntitlements_0Request struct {
 }
 
 // Include expired entitlements in results
-func (r ApiGetPartnerEntitlements_0Request) IncludeExpired(includeExpired bool) ApiGetPartnerEntitlements_0Request {
+func (r ApiGetPartnerEntitlementsRequest) IncludeExpired(includeExpired bool) ApiGetPartnerEntitlementsRequest {
 	r.includeExpired = &includeExpired
 	return r
 }
 
 // Filter by specific feature
-func (r ApiGetPartnerEntitlements_0Request) Feature(feature string) ApiGetPartnerEntitlements_0Request {
+func (r ApiGetPartnerEntitlementsRequest) Feature(feature string) ApiGetPartnerEntitlementsRequest {
 	r.feature = &feature
 	return r
 }
 
 // Filter by entitlement source
-func (r ApiGetPartnerEntitlements_0Request) Source(source string) ApiGetPartnerEntitlements_0Request {
+func (r ApiGetPartnerEntitlementsRequest) Source(source string) ApiGetPartnerEntitlementsRequest {
 	r.source = &source
 	return r
 }
 
-func (r ApiGetPartnerEntitlements_0Request) Execute() (*GetPartnerEntitlementsResponse, *http.Response, error) {
+func (r ApiGetPartnerEntitlementsRequest) Execute() (*GetPartnerEntitlementsResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerEntitlementsExecute(r)
 }
 
 /*
-GetPartnerEntitlements_0 Get partner entitlements
+GetPartnerEntitlements Get partner entitlements
 
 Retrieves all entitlements for a partner (admin or partner access).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId Partner ID
- @return ApiGetPartnerEntitlements_0Request
+ @return ApiGetPartnerEntitlementsRequest
 */
-func (a *EntitlementsAPIService) GetPartnerEntitlements(ctx context.Context, partnerId string) ApiGetPartnerEntitlements_0Request {
-	return ApiGetPartnerEntitlements_0Request{
+func (a *EntitlementsAPIService) GetPartnerEntitlements(ctx context.Context, partnerId string) ApiGetPartnerEntitlementsRequest {
+	return ApiGetPartnerEntitlementsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -227,7 +227,7 @@ func (a *EntitlementsAPIService) GetPartnerEntitlements(ctx context.Context, par
 
 // Execute executes the request
 //  @return GetPartnerEntitlementsResponse
-func (a *EntitlementsAPIService) GetPartnerEntitlementsExecute(r ApiGetPartnerEntitlements_0Request) (*GetPartnerEntitlementsResponse, *http.Response, error) {
+func (a *EntitlementsAPIService) GetPartnerEntitlementsExecute(r ApiGetPartnerEntitlementsRequest) (*GetPartnerEntitlementsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}

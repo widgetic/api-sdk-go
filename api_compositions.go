@@ -25,7 +25,7 @@ import (
 // CompositionsAPIService CompositionsAPI service
 type CompositionsAPIService service
 
-type ApiAddAiAnswersKnowledgeDocument_0Request struct {
+type ApiAddAiAnswersKnowledgeDocumentRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -34,29 +34,29 @@ type ApiAddAiAnswersKnowledgeDocument_0Request struct {
 	xManagedUserExternalId *string
 }
 
-func (r ApiAddAiAnswersKnowledgeDocument_0Request) AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest AddAiAnswersKnowledgeDocumentRequest) ApiAddAiAnswersKnowledgeDocument_0Request {
+func (r ApiAddAiAnswersKnowledgeDocumentRequest) AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest AddAiAnswersKnowledgeDocumentRequest) ApiAddAiAnswersKnowledgeDocumentRequest {
 	r.addAiAnswersKnowledgeDocumentRequest = &addAiAnswersKnowledgeDocumentRequest
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiAddAiAnswersKnowledgeDocument_0Request) XManagedUserId(xManagedUserId string) ApiAddAiAnswersKnowledgeDocument_0Request {
+func (r ApiAddAiAnswersKnowledgeDocumentRequest) XManagedUserId(xManagedUserId string) ApiAddAiAnswersKnowledgeDocumentRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiAddAiAnswersKnowledgeDocument_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiAddAiAnswersKnowledgeDocument_0Request {
+func (r ApiAddAiAnswersKnowledgeDocumentRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiAddAiAnswersKnowledgeDocumentRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiAddAiAnswersKnowledgeDocument_0Request) Execute() (*AddAiAnswersKnowledgeDocument201Response, *http.Response, error) {
+func (r ApiAddAiAnswersKnowledgeDocumentRequest) Execute() (*AiAnswersKnowledgeDocumentResponse, *http.Response, error) {
 	return r.ApiService.AddAiAnswersKnowledgeDocumentExecute(r)
 }
 
 /*
-AddAiAnswersKnowledgeDocument_0 Add a document for a widget's AI to answer from
+AddAiAnswersKnowledgeDocument Add a document for a widget's AI to answer from
 
 Gives the widget's AI a document to answer visitors' questions from. Send the title and the plain text. The call
 returns once the document is ready to be used, which takes a few seconds, longer for a long text.
@@ -85,10 +85,10 @@ counted with the partner's other customers'.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The widget (composition) to add the document to
- @return ApiAddAiAnswersKnowledgeDocument_0Request
+ @return ApiAddAiAnswersKnowledgeDocumentRequest
 */
-func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocument(ctx context.Context, id string) ApiAddAiAnswersKnowledgeDocument_0Request {
-	return ApiAddAiAnswersKnowledgeDocument_0Request{
+func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocument(ctx context.Context, id string) ApiAddAiAnswersKnowledgeDocumentRequest {
+	return ApiAddAiAnswersKnowledgeDocumentRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -96,13 +96,13 @@ func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocument(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return AddAiAnswersKnowledgeDocument201Response
-func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocumentExecute(r ApiAddAiAnswersKnowledgeDocument_0Request) (*AddAiAnswersKnowledgeDocument201Response, *http.Response, error) {
+//  @return AiAnswersKnowledgeDocumentResponse
+func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocumentExecute(r ApiAddAiAnswersKnowledgeDocumentRequest) (*AiAnswersKnowledgeDocumentResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *AddAiAnswersKnowledgeDocument201Response
+		localVarReturnValue  *AiAnswersKnowledgeDocumentResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.AddAiAnswersKnowledgeDocument")
@@ -280,7 +280,7 @@ func (a *CompositionsAPIService) AddAiAnswersKnowledgeDocumentExecute(r ApiAddAi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiAddAiAnswersKnowledgeFile_0Request struct {
+type ApiAddAiAnswersKnowledgeFileRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -291,35 +291,35 @@ type ApiAddAiAnswersKnowledgeFile_0Request struct {
 }
 
 // The file, which is a text file or a picture of a document (a PDF is not read yet). One file only
-func (r ApiAddAiAnswersKnowledgeFile_0Request) File(file *os.File) ApiAddAiAnswersKnowledgeFile_0Request {
+func (r ApiAddAiAnswersKnowledgeFileRequest) File(file *os.File) ApiAddAiAnswersKnowledgeFileRequest {
 	r.file = file
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiAddAiAnswersKnowledgeFile_0Request) XManagedUserId(xManagedUserId string) ApiAddAiAnswersKnowledgeFile_0Request {
+func (r ApiAddAiAnswersKnowledgeFileRequest) XManagedUserId(xManagedUserId string) ApiAddAiAnswersKnowledgeFileRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiAddAiAnswersKnowledgeFile_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiAddAiAnswersKnowledgeFile_0Request {
+func (r ApiAddAiAnswersKnowledgeFileRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiAddAiAnswersKnowledgeFileRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
 // What the document is called, on one line. Visitors see it as the source of an answer. Left out, the name of the file stands in for it
-func (r ApiAddAiAnswersKnowledgeFile_0Request) Title(title string) ApiAddAiAnswersKnowledgeFile_0Request {
+func (r ApiAddAiAnswersKnowledgeFileRequest) Title(title string) ApiAddAiAnswersKnowledgeFileRequest {
 	r.title = &title
 	return r
 }
 
-func (r ApiAddAiAnswersKnowledgeFile_0Request) Execute() (*AddAiAnswersKnowledgeDocument201Response, *http.Response, error) {
+func (r ApiAddAiAnswersKnowledgeFileRequest) Execute() (*AiAnswersKnowledgeDocumentResponse, *http.Response, error) {
 	return r.ApiService.AddAiAnswersKnowledgeFileExecute(r)
 }
 
 /*
-AddAiAnswersKnowledgeFile_0 Add a text file or a picture of a document (a PDF once PDFs are read) for a widget's AI to answer from
+AddAiAnswersKnowledgeFile Add a text file or a picture of a document (a PDF once PDFs are read) for a widget's AI to answer from
 
 Gives the widget's AI a document made from a file. Send a `multipart/form-data` request with the file in the field
 named `file` and, if you like, a `title`. The file is turned into text and then added exactly as
@@ -368,10 +368,10 @@ of its own: its adds are not counted with the partner's other customers'.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The widget (composition) to add the document to
- @return ApiAddAiAnswersKnowledgeFile_0Request
+ @return ApiAddAiAnswersKnowledgeFileRequest
 */
-func (a *CompositionsAPIService) AddAiAnswersKnowledgeFile(ctx context.Context, id string) ApiAddAiAnswersKnowledgeFile_0Request {
-	return ApiAddAiAnswersKnowledgeFile_0Request{
+func (a *CompositionsAPIService) AddAiAnswersKnowledgeFile(ctx context.Context, id string) ApiAddAiAnswersKnowledgeFileRequest {
+	return ApiAddAiAnswersKnowledgeFileRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -379,13 +379,13 @@ func (a *CompositionsAPIService) AddAiAnswersKnowledgeFile(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return AddAiAnswersKnowledgeDocument201Response
-func (a *CompositionsAPIService) AddAiAnswersKnowledgeFileExecute(r ApiAddAiAnswersKnowledgeFile_0Request) (*AddAiAnswersKnowledgeDocument201Response, *http.Response, error) {
+//  @return AiAnswersKnowledgeDocumentResponse
+func (a *CompositionsAPIService) AddAiAnswersKnowledgeFileExecute(r ApiAddAiAnswersKnowledgeFileRequest) (*AiAnswersKnowledgeDocumentResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *AddAiAnswersKnowledgeDocument201Response
+		localVarReturnValue  *AiAnswersKnowledgeDocumentResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.AddAiAnswersKnowledgeFile")
@@ -601,27 +601,27 @@ func (a *CompositionsAPIService) AddAiAnswersKnowledgeFileExecute(r ApiAddAiAnsw
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCheckCompositionAccess_0Request struct {
+type ApiCheckCompositionAccessRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
 }
 
-func (r ApiCheckCompositionAccess_0Request) Execute() (*CheckCompositionAccessResponse, *http.Response, error) {
+func (r ApiCheckCompositionAccessRequest) Execute() (*CheckCompositionAccessResponse, *http.Response, error) {
 	return r.ApiService.CheckCompositionAccessExecute(r)
 }
 
 /*
-CheckCompositionAccess_0 Check Composition Access
+CheckCompositionAccess Check Composition Access
 
 Checks if the authenticated user can access a specific composition based on workspace context and permissions.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Composition ID
- @return ApiCheckCompositionAccess_0Request
+ @return ApiCheckCompositionAccessRequest
 */
-func (a *CompositionsAPIService) CheckCompositionAccess(ctx context.Context, id string) ApiCheckCompositionAccess_0Request {
-	return ApiCheckCompositionAccess_0Request{
+func (a *CompositionsAPIService) CheckCompositionAccess(ctx context.Context, id string) ApiCheckCompositionAccessRequest {
+	return ApiCheckCompositionAccessRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -630,7 +630,7 @@ func (a *CompositionsAPIService) CheckCompositionAccess(ctx context.Context, id 
 
 // Execute executes the request
 //  @return CheckCompositionAccessResponse
-func (a *CompositionsAPIService) CheckCompositionAccessExecute(r ApiCheckCompositionAccess_0Request) (*CheckCompositionAccessResponse, *http.Response, error) {
+func (a *CompositionsAPIService) CheckCompositionAccessExecute(r ApiCheckCompositionAccessRequest) (*CheckCompositionAccessResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -725,7 +725,223 @@ func (a *CompositionsAPIService) CheckCompositionAccessExecute(r ApiCheckComposi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateCompositionContentItem_0Request struct {
+type ApiCreateCompositionRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	idempotencyKey *string
+	createCompositionRequest *CreateCompositionRequest
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
+func (r ApiCreateCompositionRequest) IdempotencyKey(idempotencyKey string) ApiCreateCompositionRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiCreateCompositionRequest) CreateCompositionRequest(createCompositionRequest CreateCompositionRequest) ApiCreateCompositionRequest {
+	r.createCompositionRequest = &createCompositionRequest
+	return r
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiCreateCompositionRequest) XManagedUserId(xManagedUserId string) ApiCreateCompositionRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiCreateCompositionRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateCompositionRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiCreateCompositionRequest) Execute() (*CompositionResponse, *http.Response, error) {
+	return r.ApiService.CreateCompositionExecute(r)
+}
+
+/*
+CreateComposition Create Composition
+
+Creates a new composition.
+
+To make the composition for one of your managed users, send `managedUserId` or `managedUserExternalId`.
+The composition stays in your account and is yours to edit; the tag lets you list one user's compositions
+with `getAllCompositions`. The managed user must be yours and active: one that is not yours, or does not
+exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and
+`MANAGED_USER_INACTIVE`. The tag is set here and does not change afterwards. A copy made with
+`duplicateComposition` keeps the tag of the original.
+
+An editor session with the `creator` surface may call this to start a composition of a widget it built:
+it sends only `name`, `widgetId` (a widget made for the session's managed user) and `content`, and the
+composition is always made for that managed user.
+
+Send `databaseSchema` to give the composition tables of its own for what visitors send it (the shape, the
+allowed types and the limits are described on the field). A `databaseSchema` that cannot be used is refused
+before anything is created, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is created but its
+tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.
+
+Leave `databaseSchema` out and the composition gets the tables its widget declares in its own source
+(`src/lib/meta/database.json`), if it declares any: they are made the same way, in a schema of the
+composition's own. A widget that keeps nothing leaves the composition without tables. If the widget's file
+cannot be used, or its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.
+The widget is read as it was when it was last published (as it is now, when it never was).
+
+The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one
+composition is created, not two.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateCompositionRequest
+*/
+func (a *CompositionsAPIService) CreateComposition(ctx context.Context) ApiCreateCompositionRequest {
+	return ApiCreateCompositionRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return CompositionResponse
+func (a *CompositionsAPIService) CreateCompositionExecute(r ApiCreateCompositionRequest) (*CompositionResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CompositionResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.CreateComposition")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.idempotencyKey == nil {
+		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
+	}
+	if strlen(*r.idempotencyKey) < 8 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
+	}
+	if strlen(*r.idempotencyKey) > 50 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
+	}
+	if r.createCompositionRequest == nil {
+		return localVarReturnValue, nil, reportError("createCompositionRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.createCompositionRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateCompositionContentItemRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -738,50 +954,50 @@ type ApiCreateCompositionContentItem_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateCompositionContentItem_0Request) IdempotencyKey(idempotencyKey string) ApiCreateCompositionContentItem_0Request {
+func (r ApiCreateCompositionContentItemRequest) IdempotencyKey(idempotencyKey string) ApiCreateCompositionContentItemRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCreateCompositionContentItem_0Request) CreateCompositionContentItemRequest(createCompositionContentItemRequest CreateCompositionContentItemRequest) ApiCreateCompositionContentItem_0Request {
+func (r ApiCreateCompositionContentItemRequest) CreateCompositionContentItemRequest(createCompositionContentItemRequest CreateCompositionContentItemRequest) ApiCreateCompositionContentItemRequest {
 	r.createCompositionContentItemRequest = &createCompositionContentItemRequest
 	return r
 }
 
 // Optional content version from ETag
-func (r ApiCreateCompositionContentItem_0Request) IfMatch(ifMatch string) ApiCreateCompositionContentItem_0Request {
+func (r ApiCreateCompositionContentItemRequest) IfMatch(ifMatch string) ApiCreateCompositionContentItemRequest {
 	r.ifMatch = &ifMatch
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateCompositionContentItem_0Request) XManagedUserId(xManagedUserId string) ApiCreateCompositionContentItem_0Request {
+func (r ApiCreateCompositionContentItemRequest) XManagedUserId(xManagedUserId string) ApiCreateCompositionContentItemRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateCompositionContentItem_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateCompositionContentItem_0Request {
+func (r ApiCreateCompositionContentItemRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateCompositionContentItemRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiCreateCompositionContentItem_0Request) Execute() (*CreateCompositionContentItem201Response, *http.Response, error) {
+func (r ApiCreateCompositionContentItemRequest) Execute() (*ContentItemWriteResultResponse, *http.Response, error) {
 	return r.ApiService.CreateCompositionContentItemExecute(r)
 }
 
 /*
-CreateCompositionContentItem_0 Add a content list item
+CreateCompositionContentItem Add a content list item
 
 Creates one item in a widget content list without replacing the whole list. Item field keys are widget data (camelCase or snake_case are kept as sent). Partners use this to keep galleries in sync.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
  @param list List name from the content schema (`contentItems`) or `items`
- @return ApiCreateCompositionContentItem_0Request
+ @return ApiCreateCompositionContentItemRequest
 */
-func (a *CompositionsAPIService) CreateCompositionContentItem(ctx context.Context, id string, list string) ApiCreateCompositionContentItem_0Request {
-	return ApiCreateCompositionContentItem_0Request{
+func (a *CompositionsAPIService) CreateCompositionContentItem(ctx context.Context, id string, list string) ApiCreateCompositionContentItemRequest {
+	return ApiCreateCompositionContentItemRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -790,13 +1006,13 @@ func (a *CompositionsAPIService) CreateCompositionContentItem(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return CreateCompositionContentItem201Response
-func (a *CompositionsAPIService) CreateCompositionContentItemExecute(r ApiCreateCompositionContentItem_0Request) (*CreateCompositionContentItem201Response, *http.Response, error) {
+//  @return ContentItemWriteResultResponse
+func (a *CompositionsAPIService) CreateCompositionContentItemExecute(r ApiCreateCompositionContentItemRequest) (*ContentItemWriteResultResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionContentItem201Response
+		localVarReturnValue  *ContentItemWriteResultResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.CreateCompositionContentItem")
@@ -955,7 +1171,7 @@ func (a *CompositionsAPIService) CreateCompositionContentItemExecute(r ApiCreate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateCompositionDatabaseRecord_0Request struct {
+type ApiCreateCompositionDatabaseRecordRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -967,44 +1183,44 @@ type ApiCreateCompositionDatabaseRecord_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateCompositionDatabaseRecord_0Request) IdempotencyKey(idempotencyKey string) ApiCreateCompositionDatabaseRecord_0Request {
+func (r ApiCreateCompositionDatabaseRecordRequest) IdempotencyKey(idempotencyKey string) ApiCreateCompositionDatabaseRecordRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCreateCompositionDatabaseRecord_0Request) Body(body map[string]interface{}) ApiCreateCompositionDatabaseRecord_0Request {
+func (r ApiCreateCompositionDatabaseRecordRequest) Body(body map[string]interface{}) ApiCreateCompositionDatabaseRecordRequest {
 	r.body = &body
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateCompositionDatabaseRecord_0Request) XManagedUserId(xManagedUserId string) ApiCreateCompositionDatabaseRecord_0Request {
+func (r ApiCreateCompositionDatabaseRecordRequest) XManagedUserId(xManagedUserId string) ApiCreateCompositionDatabaseRecordRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateCompositionDatabaseRecord_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateCompositionDatabaseRecord_0Request {
+func (r ApiCreateCompositionDatabaseRecordRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateCompositionDatabaseRecordRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiCreateCompositionDatabaseRecord_0Request) Execute() (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+func (r ApiCreateCompositionDatabaseRecordRequest) Execute() (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	return r.ApiService.CreateCompositionDatabaseRecordExecute(r)
 }
 
 /*
-CreateCompositionDatabaseRecord_0 Create Record In Composition Database
+CreateCompositionDatabaseRecord Create Record In Composition Database
 
 Creates a new record in one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
  @param table Name of the database table
- @return ApiCreateCompositionDatabaseRecord_0Request
+ @return ApiCreateCompositionDatabaseRecordRequest
 */
-func (a *CompositionsAPIService) CreateCompositionDatabaseRecord(ctx context.Context, id string, table string) ApiCreateCompositionDatabaseRecord_0Request {
-	return ApiCreateCompositionDatabaseRecord_0Request{
+func (a *CompositionsAPIService) CreateCompositionDatabaseRecord(ctx context.Context, id string, table string) ApiCreateCompositionDatabaseRecordRequest {
+	return ApiCreateCompositionDatabaseRecordRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1013,13 +1229,13 @@ func (a *CompositionsAPIService) CreateCompositionDatabaseRecord(ctx context.Con
 }
 
 // Execute executes the request
-//  @return CreateCompositionDatabaseRecord201Response
-func (a *CompositionsAPIService) CreateCompositionDatabaseRecordExecute(r ApiCreateCompositionDatabaseRecord_0Request) (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+//  @return CompositionDatabaseRecordResponse
+func (a *CompositionsAPIService) CreateCompositionDatabaseRecordExecute(r ApiCreateCompositionDatabaseRecordRequest) (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionDatabaseRecord201Response
+		localVarReturnValue  *CompositionDatabaseRecordResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.CreateCompositionDatabaseRecord")
@@ -1131,118 +1347,69 @@ func (a *CompositionsAPIService) CreateCompositionDatabaseRecordExecute(r ApiCre
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateComposition_0Request struct {
+type ApiDeleteCompositionRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
-	idempotencyKey *string
-	createCompositionRequest *CreateCompositionRequest
+	id string
 	xManagedUserId *string
 	xManagedUserExternalId *string
 }
 
-// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateComposition_0Request) IdempotencyKey(idempotencyKey string) ApiCreateComposition_0Request {
-	r.idempotencyKey = &idempotencyKey
-	return r
-}
-
-func (r ApiCreateComposition_0Request) CreateCompositionRequest(createCompositionRequest CreateCompositionRequest) ApiCreateComposition_0Request {
-	r.createCompositionRequest = &createCompositionRequest
-	return r
-}
-
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateComposition_0Request) XManagedUserId(xManagedUserId string) ApiCreateComposition_0Request {
+func (r ApiDeleteCompositionRequest) XManagedUserId(xManagedUserId string) ApiDeleteCompositionRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiCreateComposition_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiCreateComposition_0Request {
+func (r ApiDeleteCompositionRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiCreateComposition_0Request) Execute() (*CreateCompositionFromWidget201Response, *http.Response, error) {
-	return r.ApiService.CreateCompositionExecute(r)
+func (r ApiDeleteCompositionRequest) Execute() (*http.Response, error) {
+	return r.ApiService.DeleteCompositionExecute(r)
 }
 
 /*
-CreateComposition_0 Create Composition
+DeleteComposition Delete Composition
 
-Creates a new composition.
-
-To make the composition for one of your managed users, send `managedUserId` or `managedUserExternalId`.
-The composition stays in your account and is yours to edit; the tag lets you list one user's compositions
-with `getAllCompositions`. The managed user must be yours and active: one that is not yours, or does not
-exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and
-`MANAGED_USER_INACTIVE`. The tag is set here and does not change afterwards. A copy made with
-`duplicateComposition` keeps the tag of the original.
-
-An editor session with the `creator` surface may call this to start a composition of a widget it built:
-it sends only `name`, `widgetId` (a widget made for the session's managed user) and `content`, and the
-composition is always made for that managed user.
-
-Send `databaseSchema` to give the composition tables of its own for what visitors send it (the shape, the
-allowed types and the limits are described on the field). A `databaseSchema` that cannot be used is refused
-before anything is created, with `400` and `INVALID_DATABASE_SCHEMA`. If the composition is created but its
-tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.
-
-Leave `databaseSchema` out and the composition gets the tables its widget declares in its own source
-(`src/lib/meta/database.json`), if it declares any: they are made the same way, in a schema of the
-composition's own. A widget that keeps nothing leaves the composition without tables. If the widget's file
-cannot be used, or its tables cannot be made just now, the answer is still `201` and `meta.warnings` says so.
-The widget is read as it was when it was last published (as it is now, when it never was).
-
-The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry, so one
-composition is created, not two.
-
+Deletes a specific composition, and the data it keeps (the tables it declared and what visitors left in them).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateComposition_0Request
+ @param id The ID of the composition to delete
+ @return ApiDeleteCompositionRequest
 */
-func (a *CompositionsAPIService) CreateComposition(ctx context.Context) ApiCreateComposition_0Request {
-	return ApiCreateComposition_0Request{
+func (a *CompositionsAPIService) DeleteComposition(ctx context.Context, id string) ApiDeleteCompositionRequest {
+	return ApiDeleteCompositionRequest{
 		ApiService: a,
 		ctx: ctx,
+		id: id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateCompositionFromWidget201Response
-func (a *CompositionsAPIService) CreateCompositionExecute(r ApiCreateComposition_0Request) (*CreateCompositionFromWidget201Response, *http.Response, error) {
+func (a *CompositionsAPIService) DeleteCompositionExecute(r ApiDeleteCompositionRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionFromWidget201Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.CreateComposition")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.DeleteComposition")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/compositions"
+	localVarPath := localBasePath + "/compositions/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.idempotencyKey == nil {
-		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
-	}
-	if strlen(*r.idempotencyKey) < 8 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
-	}
-	if strlen(*r.idempotencyKey) > 50 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
-	}
-	if r.createCompositionRequest == nil {
-		return localVarReturnValue, nil, reportError("createCompositionRequest is required and must be specified")
-	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1258,30 +1425,27 @@ func (a *CompositionsAPIService) CreateCompositionExecute(r ApiCreateComposition
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
 	if r.xManagedUserId != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
 	}
 	if r.xManagedUserExternalId != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
 	}
-	// body params
-	localVarPostBody = r.createCompositionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -1289,65 +1453,45 @@ func (a *CompositionsAPIService) CreateCompositionExecute(r ApiCreateComposition
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
-type ApiDeleteCompositionContentItem_0Request struct {
+type ApiDeleteCompositionContentItemRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -1360,43 +1504,43 @@ type ApiDeleteCompositionContentItem_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiDeleteCompositionContentItem_0Request) IdempotencyKey(idempotencyKey string) ApiDeleteCompositionContentItem_0Request {
+func (r ApiDeleteCompositionContentItemRequest) IdempotencyKey(idempotencyKey string) ApiDeleteCompositionContentItemRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiDeleteCompositionContentItem_0Request) IfMatch(ifMatch string) ApiDeleteCompositionContentItem_0Request {
+func (r ApiDeleteCompositionContentItemRequest) IfMatch(ifMatch string) ApiDeleteCompositionContentItemRequest {
 	r.ifMatch = &ifMatch
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionContentItem_0Request) XManagedUserId(xManagedUserId string) ApiDeleteCompositionContentItem_0Request {
+func (r ApiDeleteCompositionContentItemRequest) XManagedUserId(xManagedUserId string) ApiDeleteCompositionContentItemRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionContentItem_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionContentItem_0Request {
+func (r ApiDeleteCompositionContentItemRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionContentItemRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDeleteCompositionContentItem_0Request) Execute() (*DeleteCompositionContentItemResponse, *http.Response, error) {
+func (r ApiDeleteCompositionContentItemRequest) Execute() (*DeleteCompositionContentItemResponse, *http.Response, error) {
 	return r.ApiService.DeleteCompositionContentItemExecute(r)
 }
 
 /*
-DeleteCompositionContentItem_0 Delete a content list item
+DeleteCompositionContentItem Delete a content list item
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
  @param list
  @param itemId
- @return ApiDeleteCompositionContentItem_0Request
+ @return ApiDeleteCompositionContentItemRequest
 */
-func (a *CompositionsAPIService) DeleteCompositionContentItem(ctx context.Context, id string, list string, itemId string) ApiDeleteCompositionContentItem_0Request {
-	return ApiDeleteCompositionContentItem_0Request{
+func (a *CompositionsAPIService) DeleteCompositionContentItem(ctx context.Context, id string, list string, itemId string) ApiDeleteCompositionContentItemRequest {
+	return ApiDeleteCompositionContentItemRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1407,7 +1551,7 @@ func (a *CompositionsAPIService) DeleteCompositionContentItem(ctx context.Contex
 
 // Execute executes the request
 //  @return DeleteCompositionContentItemResponse
-func (a *CompositionsAPIService) DeleteCompositionContentItemExecute(r ApiDeleteCompositionContentItem_0Request) (*DeleteCompositionContentItemResponse, *http.Response, error) {
+func (a *CompositionsAPIService) DeleteCompositionContentItemExecute(r ApiDeleteCompositionContentItemRequest) (*DeleteCompositionContentItemResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1512,7 +1656,7 @@ func (a *CompositionsAPIService) DeleteCompositionContentItemExecute(r ApiDelete
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteCompositionDataSource_0Request struct {
+type ApiDeleteCompositionDataSourceRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -1522,38 +1666,38 @@ type ApiDeleteCompositionDataSource_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiDeleteCompositionDataSource_0Request) IdempotencyKey(idempotencyKey string) ApiDeleteCompositionDataSource_0Request {
+func (r ApiDeleteCompositionDataSourceRequest) IdempotencyKey(idempotencyKey string) ApiDeleteCompositionDataSourceRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionDataSource_0Request) XManagedUserId(xManagedUserId string) ApiDeleteCompositionDataSource_0Request {
+func (r ApiDeleteCompositionDataSourceRequest) XManagedUserId(xManagedUserId string) ApiDeleteCompositionDataSourceRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionDataSource_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionDataSource_0Request {
+func (r ApiDeleteCompositionDataSourceRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionDataSourceRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDeleteCompositionDataSource_0Request) Execute() (*DeleteCompositionDataSourceResponse, *http.Response, error) {
+func (r ApiDeleteCompositionDataSourceRequest) Execute() (*DeleteCompositionDataSourceResponse, *http.Response, error) {
 	return r.ApiService.DeleteCompositionDataSourceExecute(r)
 }
 
 /*
-DeleteCompositionDataSource_0 Remove the composition data source binding
+DeleteCompositionDataSource Remove the composition data source binding
 
 Removes the binding. Asking again, or asking for a composition that had none, is not an error: the composition has no data source afterwards, and that is all `removed: true` says.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiDeleteCompositionDataSource_0Request
+ @return ApiDeleteCompositionDataSourceRequest
 */
-func (a *CompositionsAPIService) DeleteCompositionDataSource(ctx context.Context, id string) ApiDeleteCompositionDataSource_0Request {
-	return ApiDeleteCompositionDataSource_0Request{
+func (a *CompositionsAPIService) DeleteCompositionDataSource(ctx context.Context, id string) ApiDeleteCompositionDataSourceRequest {
+	return ApiDeleteCompositionDataSourceRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1562,7 +1706,7 @@ func (a *CompositionsAPIService) DeleteCompositionDataSource(ctx context.Context
 
 // Execute executes the request
 //  @return DeleteCompositionDataSourceResponse
-func (a *CompositionsAPIService) DeleteCompositionDataSourceExecute(r ApiDeleteCompositionDataSource_0Request) (*DeleteCompositionDataSourceResponse, *http.Response, error) {
+func (a *CompositionsAPIService) DeleteCompositionDataSourceExecute(r ApiDeleteCompositionDataSourceRequest) (*DeleteCompositionDataSourceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1662,7 +1806,7 @@ func (a *CompositionsAPIService) DeleteCompositionDataSourceExecute(r ApiDeleteC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteCompositionDatabaseRecord_0Request struct {
+type ApiDeleteCompositionDatabaseRecordRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -1673,23 +1817,23 @@ type ApiDeleteCompositionDatabaseRecord_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionDatabaseRecord_0Request) XManagedUserId(xManagedUserId string) ApiDeleteCompositionDatabaseRecord_0Request {
+func (r ApiDeleteCompositionDatabaseRecordRequest) XManagedUserId(xManagedUserId string) ApiDeleteCompositionDatabaseRecordRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteCompositionDatabaseRecord_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionDatabaseRecord_0Request {
+func (r ApiDeleteCompositionDatabaseRecordRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionDatabaseRecordRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDeleteCompositionDatabaseRecord_0Request) Execute() (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+func (r ApiDeleteCompositionDatabaseRecordRequest) Execute() (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	return r.ApiService.DeleteCompositionDatabaseRecordExecute(r)
 }
 
 /*
-DeleteCompositionDatabaseRecord_0 Delete Record From Composition Database
+DeleteCompositionDatabaseRecord Delete Record From Composition Database
 
 Deletes a specific record from one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
 
@@ -1697,10 +1841,10 @@ Deletes a specific record from one of the composition's tables. Only the composi
  @param id ID of the composition
  @param table Name of the database table
  @param recordId ID of the record to delete
- @return ApiDeleteCompositionDatabaseRecord_0Request
+ @return ApiDeleteCompositionDatabaseRecordRequest
 */
-func (a *CompositionsAPIService) DeleteCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiDeleteCompositionDatabaseRecord_0Request {
-	return ApiDeleteCompositionDatabaseRecord_0Request{
+func (a *CompositionsAPIService) DeleteCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiDeleteCompositionDatabaseRecordRequest {
+	return ApiDeleteCompositionDatabaseRecordRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1710,13 +1854,13 @@ func (a *CompositionsAPIService) DeleteCompositionDatabaseRecord(ctx context.Con
 }
 
 // Execute executes the request
-//  @return CreateCompositionDatabaseRecord201Response
-func (a *CompositionsAPIService) DeleteCompositionDatabaseRecordExecute(r ApiDeleteCompositionDatabaseRecord_0Request) (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+//  @return CompositionDatabaseRecordResponse
+func (a *CompositionsAPIService) DeleteCompositionDatabaseRecordExecute(r ApiDeleteCompositionDatabaseRecordRequest) (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionDatabaseRecord201Response
+		localVarReturnValue  *CompositionDatabaseRecordResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.DeleteCompositionDatabaseRecord")
@@ -1814,67 +1958,105 @@ func (a *CompositionsAPIService) DeleteCompositionDatabaseRecordExecute(r ApiDel
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteComposition_0Request struct {
+type ApiDeleteCompositionEntryItemsRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
+	table string
+	ids *string
+	context *map[string]string
+	filter *map[string]string
 	xManagedUserId *string
 	xManagedUserExternalId *string
 }
 
+func (r ApiDeleteCompositionEntryItemsRequest) Ids(ids string) ApiDeleteCompositionEntryItemsRequest {
+	r.ids = &ids
+	return r
+}
+
+// Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters.
+func (r ApiDeleteCompositionEntryItemsRequest) Context(context map[string]string) ApiDeleteCompositionEntryItemsRequest {
+	r.context = &context
+	return r
+}
+
+// Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;.
+func (r ApiDeleteCompositionEntryItemsRequest) Filter(filter map[string]string) ApiDeleteCompositionEntryItemsRequest {
+	r.filter = &filter
+	return r
+}
+
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteComposition_0Request) XManagedUserId(xManagedUserId string) ApiDeleteComposition_0Request {
+func (r ApiDeleteCompositionEntryItemsRequest) XManagedUserId(xManagedUserId string) ApiDeleteCompositionEntryItemsRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDeleteComposition_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteComposition_0Request {
+func (r ApiDeleteCompositionEntryItemsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDeleteCompositionEntryItemsRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDeleteComposition_0Request) Execute() (*http.Response, error) {
-	return r.ApiService.DeleteCompositionExecute(r)
+func (r ApiDeleteCompositionEntryItemsRequest) Execute() (*CompositionEntryDeleteSuccess, *http.Response, error) {
+	return r.ApiService.DeleteCompositionEntryItemsExecute(r)
 }
 
 /*
-DeleteComposition_0 Delete Composition
+DeleteCompositionEntryItems Delete composition entry items by id or host context
 
-Deletes a specific composition, and the data it keeps (the tables it declared and what visitors left in them).
+Delete by comma-separated ids (1–100) or by context filters (not both). Rate limit 30 requests per minute.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the composition to delete
- @return ApiDeleteComposition_0Request
+ @param id
+ @param table
+ @return ApiDeleteCompositionEntryItemsRequest
 */
-func (a *CompositionsAPIService) DeleteComposition(ctx context.Context, id string) ApiDeleteComposition_0Request {
-	return ApiDeleteComposition_0Request{
+func (a *CompositionsAPIService) DeleteCompositionEntryItems(ctx context.Context, id string, table string) ApiDeleteCompositionEntryItemsRequest {
+	return ApiDeleteCompositionEntryItemsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
+		table: table,
 	}
 }
 
 // Execute executes the request
-func (a *CompositionsAPIService) DeleteCompositionExecute(r ApiDeleteComposition_0Request) (*http.Response, error) {
+//  @return CompositionEntryDeleteSuccess
+func (a *CompositionsAPIService) DeleteCompositionEntryItemsExecute(r ApiDeleteCompositionEntryItemsRequest) (*CompositionEntryDeleteSuccess, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
+		localVarReturnValue  *CompositionEntryDeleteSuccess
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.DeleteComposition")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.DeleteCompositionEntryItems")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/compositions/{id}"
+	localVarPath := localBasePath + "/compositions/{id}/entries/{table}/items"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if strlen(r.table) > 63 {
+		return localVarReturnValue, nil, reportError("table must have less than 63 elements")
+	}
 
+	if r.ids != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ids", r.ids, "form", "")
+	}
+	if r.context != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "context", r.context, "deepObject", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "deepObject", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1900,19 +2082,19 @@ func (a *CompositionsAPIService) DeleteCompositionExecute(r ApiDeleteComposition
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return nil, err
+		return localVarReturnValue, nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -1920,45 +2102,76 @@ func (a *CompositionsAPIService) DeleteCompositionExecute(r ApiDeleteComposition
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarHTTPResponse, newErr
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
-	return localVarHTTPResponse, nil
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDescribeCompositionEntries_0Request struct {
+type ApiDescribeCompositionEntriesRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -1967,23 +2180,23 @@ type ApiDescribeCompositionEntries_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDescribeCompositionEntries_0Request) XManagedUserId(xManagedUserId string) ApiDescribeCompositionEntries_0Request {
+func (r ApiDescribeCompositionEntriesRequest) XManagedUserId(xManagedUserId string) ApiDescribeCompositionEntriesRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDescribeCompositionEntries_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDescribeCompositionEntries_0Request {
+func (r ApiDescribeCompositionEntriesRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDescribeCompositionEntriesRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDescribeCompositionEntries_0Request) Execute() (*CompositionEntriesDescriptionResponse, *http.Response, error) {
+func (r ApiDescribeCompositionEntriesRequest) Execute() (*CompositionEntriesDescriptionResponse, *http.Response, error) {
 	return r.ApiService.DescribeCompositionEntriesExecute(r)
 }
 
 /*
-DescribeCompositionEntries_0 Describe What a Composition Keeps
+DescribeCompositionEntries Describe What a Composition Keeps
 
 Names the tables a composition's widget keeps entries in (the votes, ratings, answers or sign-ups its
 visitors left), their columns, and how many entries each holds. Call it first to learn the table and
@@ -1998,10 +2211,10 @@ An editor session cannot call this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiDescribeCompositionEntries_0Request
+ @return ApiDescribeCompositionEntriesRequest
 */
-func (a *CompositionsAPIService) DescribeCompositionEntries(ctx context.Context, id string) ApiDescribeCompositionEntries_0Request {
-	return ApiDescribeCompositionEntries_0Request{
+func (a *CompositionsAPIService) DescribeCompositionEntries(ctx context.Context, id string) ApiDescribeCompositionEntriesRequest {
+	return ApiDescribeCompositionEntriesRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2010,7 +2223,7 @@ func (a *CompositionsAPIService) DescribeCompositionEntries(ctx context.Context,
 
 // Execute executes the request
 //  @return CompositionEntriesDescriptionResponse
-func (a *CompositionsAPIService) DescribeCompositionEntriesExecute(r ApiDescribeCompositionEntries_0Request) (*CompositionEntriesDescriptionResponse, *http.Response, error) {
+func (a *CompositionsAPIService) DescribeCompositionEntriesExecute(r ApiDescribeCompositionEntriesRequest) (*CompositionEntriesDescriptionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2122,7 +2335,7 @@ func (a *CompositionsAPIService) DescribeCompositionEntriesExecute(r ApiDescribe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDuplicateComposition_0Request struct {
+type ApiDuplicateCompositionRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -2133,34 +2346,34 @@ type ApiDuplicateComposition_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiDuplicateComposition_0Request) IdempotencyKey(idempotencyKey string) ApiDuplicateComposition_0Request {
+func (r ApiDuplicateCompositionRequest) IdempotencyKey(idempotencyKey string) ApiDuplicateCompositionRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDuplicateComposition_0Request) XManagedUserId(xManagedUserId string) ApiDuplicateComposition_0Request {
+func (r ApiDuplicateCompositionRequest) XManagedUserId(xManagedUserId string) ApiDuplicateCompositionRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiDuplicateComposition_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiDuplicateComposition_0Request {
+func (r ApiDuplicateCompositionRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiDuplicateCompositionRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiDuplicateComposition_0Request) DuplicateCompositionRequest(duplicateCompositionRequest DuplicateCompositionRequest) ApiDuplicateComposition_0Request {
+func (r ApiDuplicateCompositionRequest) DuplicateCompositionRequest(duplicateCompositionRequest DuplicateCompositionRequest) ApiDuplicateCompositionRequest {
 	r.duplicateCompositionRequest = &duplicateCompositionRequest
 	return r
 }
 
-func (r ApiDuplicateComposition_0Request) Execute() (*DuplicateComposition202Response, *http.Response, error) {
+func (r ApiDuplicateCompositionRequest) Execute() (*DuplicateComposition202Response, *http.Response, error) {
 	return r.ApiService.DuplicateCompositionExecute(r)
 }
 
 /*
-DuplicateComposition_0 Duplicate Composition
+DuplicateComposition Duplicate Composition
 
 Creates a duplicate of an existing composition for the authenticated user.
 
@@ -2175,10 +2388,10 @@ duplicate is made, not two.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition to duplicate
- @return ApiDuplicateComposition_0Request
+ @return ApiDuplicateCompositionRequest
 */
-func (a *CompositionsAPIService) DuplicateComposition(ctx context.Context, id string) ApiDuplicateComposition_0Request {
-	return ApiDuplicateComposition_0Request{
+func (a *CompositionsAPIService) DuplicateComposition(ctx context.Context, id string) ApiDuplicateCompositionRequest {
+	return ApiDuplicateCompositionRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2187,7 +2400,7 @@ func (a *CompositionsAPIService) DuplicateComposition(ctx context.Context, id st
 
 // Execute executes the request
 //  @return DuplicateComposition202Response
-func (a *CompositionsAPIService) DuplicateCompositionExecute(r ApiDuplicateComposition_0Request) (*DuplicateComposition202Response, *http.Response, error) {
+func (a *CompositionsAPIService) DuplicateCompositionExecute(r ApiDuplicateCompositionRequest) (*DuplicateComposition202Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2311,7 +2524,256 @@ func (a *CompositionsAPIService) DuplicateCompositionExecute(r ApiDuplicateCompo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetAiAnswersKnowledge_0Request struct {
+type ApiExportCompositionEntryItemsRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	table string
+	format *string
+	order *string
+	since *time.Time
+	until *time.Time
+	context *map[string]string
+	filter *map[string]string
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+func (r ApiExportCompositionEntryItemsRequest) Format(format string) ApiExportCompositionEntryItemsRequest {
+	r.format = &format
+	return r
+}
+
+// &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. 
+func (r ApiExportCompositionEntryItemsRequest) Order(order string) ApiExportCompositionEntryItemsRequest {
+	r.order = &order
+	return r
+}
+
+// Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. 
+func (r ApiExportCompositionEntryItemsRequest) Since(since time.Time) ApiExportCompositionEntryItemsRequest {
+	r.since = &since
+	return r
+}
+
+// Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). 
+func (r ApiExportCompositionEntryItemsRequest) Until(until time.Time) ApiExportCompositionEntryItemsRequest {
+	r.until = &until
+	return r
+}
+
+// Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters.
+func (r ApiExportCompositionEntryItemsRequest) Context(context map[string]string) ApiExportCompositionEntryItemsRequest {
+	r.context = &context
+	return r
+}
+
+// Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;.
+func (r ApiExportCompositionEntryItemsRequest) Filter(filter map[string]string) ApiExportCompositionEntryItemsRequest {
+	r.filter = &filter
+	return r
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiExportCompositionEntryItemsRequest) XManagedUserId(xManagedUserId string) ApiExportCompositionEntryItemsRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiExportCompositionEntryItemsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiExportCompositionEntryItemsRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiExportCompositionEntryItemsRequest) Execute() (string, *http.Response, error) {
+	return r.ApiService.ExportCompositionEntryItemsExecute(r)
+}
+
+/*
+ExportCompositionEntryItems Export composition entry items
+
+Streams up to 50,000 matching rows in batches of 1,000. Tables without cursor paging export at most one batch; when more rows exist the response sets `X-Widgetic-Export-Truncated: true`. Rate limit 20 requests per minute.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @param table
+ @return ApiExportCompositionEntryItemsRequest
+*/
+func (a *CompositionsAPIService) ExportCompositionEntryItems(ctx context.Context, id string, table string) ApiExportCompositionEntryItemsRequest {
+	return ApiExportCompositionEntryItemsRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+		table: table,
+	}
+}
+
+// Execute executes the request
+//  @return string
+func (a *CompositionsAPIService) ExportCompositionEntryItemsExecute(r ApiExportCompositionEntryItemsRequest) (string, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.ExportCompositionEntryItems")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/entries/{table}/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.table) > 63 {
+		return localVarReturnValue, nil, reportError("table must have less than 63 elements")
+	}
+
+	if r.format != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
+	} else {
+		var defaultValue string = "csv"
+		r.format = &defaultValue
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
+	} else {
+		var defaultValue string = "desc"
+		r.order = &defaultValue
+	}
+	if r.since != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "since", r.since, "form", "")
+	}
+	if r.until != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "until", r.until, "form", "")
+	}
+	if r.context != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "context", r.context, "deepObject", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "deepObject", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"text/csv", "application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetAiAnswersKnowledgeRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -2320,23 +2782,23 @@ type ApiGetAiAnswersKnowledge_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetAiAnswersKnowledge_0Request) XManagedUserId(xManagedUserId string) ApiGetAiAnswersKnowledge_0Request {
+func (r ApiGetAiAnswersKnowledgeRequest) XManagedUserId(xManagedUserId string) ApiGetAiAnswersKnowledgeRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetAiAnswersKnowledge_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetAiAnswersKnowledge_0Request {
+func (r ApiGetAiAnswersKnowledgeRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetAiAnswersKnowledgeRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetAiAnswersKnowledge_0Request) Execute() (*GetAiAnswersKnowledge200Response, *http.Response, error) {
+func (r ApiGetAiAnswersKnowledgeRequest) Execute() (*GetAiAnswersKnowledge200Response, *http.Response, error) {
 	return r.ApiService.GetAiAnswersKnowledgeExecute(r)
 }
 
 /*
-GetAiAnswersKnowledge_0 See the documents a widget's AI answers from
+GetAiAnswersKnowledge See the documents a widget's AI answers from
 
 The `ai-answers` adapter lets a widget answer a visitor's question with text an AI model writes from documents the
 widget's owner provides. This lists those documents, and how much room is left for more: `totals` carries the widget's
@@ -2354,10 +2816,10 @@ administrator. An API key needs the `content:read` scope.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The widget (composition) whose documents to list
- @return ApiGetAiAnswersKnowledge_0Request
+ @return ApiGetAiAnswersKnowledgeRequest
 */
-func (a *CompositionsAPIService) GetAiAnswersKnowledge(ctx context.Context, id string) ApiGetAiAnswersKnowledge_0Request {
-	return ApiGetAiAnswersKnowledge_0Request{
+func (a *CompositionsAPIService) GetAiAnswersKnowledge(ctx context.Context, id string) ApiGetAiAnswersKnowledgeRequest {
+	return ApiGetAiAnswersKnowledgeRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2366,7 +2828,7 @@ func (a *CompositionsAPIService) GetAiAnswersKnowledge(ctx context.Context, id s
 
 // Execute executes the request
 //  @return GetAiAnswersKnowledge200Response
-func (a *CompositionsAPIService) GetAiAnswersKnowledgeExecute(r ApiGetAiAnswersKnowledge_0Request) (*GetAiAnswersKnowledge200Response, *http.Response, error) {
+func (a *CompositionsAPIService) GetAiAnswersKnowledgeExecute(r ApiGetAiAnswersKnowledgeRequest) (*GetAiAnswersKnowledge200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2511,7 +2973,7 @@ func (a *CompositionsAPIService) GetAiAnswersKnowledgeExecute(r ApiGetAiAnswersK
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetAllCompositions_0Request struct {
+type ApiGetAllCompositionsRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	page *int32
@@ -2528,77 +2990,77 @@ type ApiGetAllCompositions_0Request struct {
 }
 
 // Page number for pagination
-func (r ApiGetAllCompositions_0Request) Page(page int32) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) Page(page int32) ApiGetAllCompositionsRequest {
 	r.page = &page
 	return r
 }
 
 // Number of items per page
-func (r ApiGetAllCompositions_0Request) Size(size int32) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) Size(size int32) ApiGetAllCompositionsRequest {
 	r.size = &size
 	return r
 }
 
 // The order of the list, as &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;name&#x60; or &#x60;status&#x60; (the snake_case spelling, such as &#x60;created_at&#x60;, is read too). &#x60;asc&#x60; or &#x60;desc&#x60; alone orders by &#x60;createdAt&#x60;. Default: &#x60;createdAt:desc&#x60;. Any other field is a 400. 
-func (r ApiGetAllCompositions_0Request) Sort(sort string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) Sort(sort string) ApiGetAllCompositionsRequest {
 	r.sort = &sort
 	return r
 }
 
 // Filter compositions by widget ID
-func (r ApiGetAllCompositions_0Request) WidgetId(widgetId string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) WidgetId(widgetId string) ApiGetAllCompositionsRequest {
 	r.widgetId = &widgetId
 	return r
 }
 
 // Filter by workspace
-func (r ApiGetAllCompositions_0Request) Workspace(workspace string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) Workspace(workspace string) ApiGetAllCompositionsRequest {
 	r.workspace = &workspace
 	return r
 }
 
 // Only the compositions in this project (the project&#39;s id).
-func (r ApiGetAllCompositions_0Request) ProjectFolder(projectFolder string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) ProjectFolder(projectFolder string) ApiGetAllCompositionsRequest {
 	r.projectFolder = &projectFolder
 	return r
 }
 
 // Only the compositions in this status. Without it, every status is listed.
-func (r ApiGetAllCompositions_0Request) Status(status string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) Status(status string) ApiGetAllCompositionsRequest {
 	r.status = &status
 	return r
 }
 
 // List only the compositions made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. Send it as &#x60;managedUserId&#x60;; the snake_case spelling &#x60;managed_user_id&#x60; is refused with a 400, not ignored.
-func (r ApiGetAllCompositions_0Request) ManagedUserId(managedUserId string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) ManagedUserId(managedUserId string) ApiGetAllCompositionsRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // List only the compositions made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiGetAllCompositions_0Request) ManagedUserExternalId(managedUserExternalId string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetAllCompositionsRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetAllCompositions_0Request) XManagedUserId(xManagedUserId string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) XManagedUserId(xManagedUserId string) ApiGetAllCompositionsRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetAllCompositions_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetAllCompositions_0Request {
+func (r ApiGetAllCompositionsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetAllCompositionsRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetAllCompositions_0Request) Execute() (*GetAllCompositions200Response, *http.Response, error) {
+func (r ApiGetAllCompositionsRequest) Execute() (*GetAllCompositions200Response, *http.Response, error) {
 	return r.ApiService.GetAllCompositionsExecute(r)
 }
 
 /*
-GetAllCompositions_0 Get All Compositions
+GetAllCompositions Get All Compositions
 
 Retrieves all compositions with pagination support.
 
@@ -2613,10 +3075,10 @@ managed user.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetAllCompositions_0Request
+ @return ApiGetAllCompositionsRequest
 */
-func (a *CompositionsAPIService) GetAllCompositions(ctx context.Context) ApiGetAllCompositions_0Request {
-	return ApiGetAllCompositions_0Request{
+func (a *CompositionsAPIService) GetAllCompositions(ctx context.Context) ApiGetAllCompositionsRequest {
+	return ApiGetAllCompositionsRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -2624,7 +3086,7 @@ func (a *CompositionsAPIService) GetAllCompositions(ctx context.Context) ApiGetA
 
 // Execute executes the request
 //  @return GetAllCompositions200Response
-func (a *CompositionsAPIService) GetAllCompositionsExecute(r ApiGetAllCompositions_0Request) (*GetAllCompositions200Response, *http.Response, error) {
+func (a *CompositionsAPIService) GetAllCompositionsExecute(r ApiGetAllCompositionsRequest) (*GetAllCompositions200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2768,32 +3230,39 @@ func (a *CompositionsAPIService) GetAllCompositionsExecute(r ApiGetAllCompositio
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionById_0Request struct {
+type ApiGetCompositionByIdRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
+	ifNoneMatch *string
 	xManagedUserId *string
 	xManagedUserExternalId *string
 }
 
+// When it contains the composition&#39;s current content version (as quoted integer, e.g. &#x60;\&quot;3\&quot;&#x60;), and nothing else on the row changed that the version does not cover, the answer is 304 with an ETag and no body. Express&#39;s weak body-hash validators never match a numeric content version.
+func (r ApiGetCompositionByIdRequest) IfNoneMatch(ifNoneMatch string) ApiGetCompositionByIdRequest {
+	r.ifNoneMatch = &ifNoneMatch
+	return r
+}
+
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionById_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionById_0Request {
+func (r ApiGetCompositionByIdRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionByIdRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionById_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionById_0Request {
+func (r ApiGetCompositionByIdRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionByIdRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionById_0Request) Execute() (*CreateCompositionFromWidget201Response, *http.Response, error) {
+func (r ApiGetCompositionByIdRequest) Execute() (*CompositionResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionByIdExecute(r)
 }
 
 /*
-GetCompositionById_0 Get Composition
+GetCompositionById Get Composition
 
 Retrieves a specific composition by its ID.
 
@@ -2815,10 +3284,10 @@ a person is told who a teammate is.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Composition ID
- @return ApiGetCompositionById_0Request
+ @return ApiGetCompositionByIdRequest
 */
-func (a *CompositionsAPIService) GetCompositionById(ctx context.Context, id string) ApiGetCompositionById_0Request {
-	return ApiGetCompositionById_0Request{
+func (a *CompositionsAPIService) GetCompositionById(ctx context.Context, id string) ApiGetCompositionByIdRequest {
+	return ApiGetCompositionByIdRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2826,13 +3295,13 @@ func (a *CompositionsAPIService) GetCompositionById(ctx context.Context, id stri
 }
 
 // Execute executes the request
-//  @return CreateCompositionFromWidget201Response
-func (a *CompositionsAPIService) GetCompositionByIdExecute(r ApiGetCompositionById_0Request) (*CreateCompositionFromWidget201Response, *http.Response, error) {
+//  @return CompositionResponse
+func (a *CompositionsAPIService) GetCompositionByIdExecute(r ApiGetCompositionByIdRequest) (*CompositionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionFromWidget201Response
+		localVarReturnValue  *CompositionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionById")
@@ -2864,149 +3333,8 @@ func (a *CompositionsAPIService) GetCompositionByIdExecute(r ApiGetCompositionBy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.xManagedUserId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
-	}
-	if r.xManagedUserExternalId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiGetCompositionContentSchema_0Request struct {
-	ctx context.Context
-	ApiService *CompositionsAPIService
-	id string
-	xManagedUserId *string
-	xManagedUserExternalId *string
-}
-
-// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionContentSchema_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionContentSchema_0Request {
-	r.xManagedUserId = &xManagedUserId
-	return r
-}
-
-// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionContentSchema_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionContentSchema_0Request {
-	r.xManagedUserExternalId = &xManagedUserExternalId
-	return r
-}
-
-func (r ApiGetCompositionContentSchema_0Request) Execute() (*GetCompositionContentSchemaResponse, *http.Response, error) {
-	return r.ApiService.GetCompositionContentSchemaExecute(r)
-}
-
-/*
-GetCompositionContentSchema_0 Get Content Schema
-
-Retrieves the content schema for a composition based on its widget type
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id ID of the composition
- @return ApiGetCompositionContentSchema_0Request
-*/
-func (a *CompositionsAPIService) GetCompositionContentSchema(ctx context.Context, id string) ApiGetCompositionContentSchema_0Request {
-	return ApiGetCompositionContentSchema_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return GetCompositionContentSchemaResponse
-func (a *CompositionsAPIService) GetCompositionContentSchemaExecute(r ApiGetCompositionContentSchema_0Request) (*GetCompositionContentSchemaResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetCompositionContentSchemaResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionContentSchema")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/compositions/{id}/schema/content"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	if r.ifNoneMatch != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "If-None-Match", r.ifNoneMatch, "simple", "")
 	}
 	if r.xManagedUserId != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
@@ -3072,7 +3400,7 @@ func (a *CompositionsAPIService) GetCompositionContentSchemaExecute(r ApiGetComp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionContent_0Request struct {
+type ApiGetCompositionContentRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3081,32 +3409,32 @@ type ApiGetCompositionContent_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionContent_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionContent_0Request {
+func (r ApiGetCompositionContentRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionContentRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionContent_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionContent_0Request {
+func (r ApiGetCompositionContentRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionContentRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionContent_0Request) Execute() (*GetCompositionContentResponse, *http.Response, error) {
+func (r ApiGetCompositionContentRequest) Execute() (*GetCompositionContentResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionContentExecute(r)
 }
 
 /*
-GetCompositionContent_0 Get Current Content
+GetCompositionContent Get Current Content
 
 Retrieves the current content of a composition
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiGetCompositionContent_0Request
+ @return ApiGetCompositionContentRequest
 */
-func (a *CompositionsAPIService) GetCompositionContent(ctx context.Context, id string) ApiGetCompositionContent_0Request {
-	return ApiGetCompositionContent_0Request{
+func (a *CompositionsAPIService) GetCompositionContent(ctx context.Context, id string) ApiGetCompositionContentRequest {
+	return ApiGetCompositionContentRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -3115,7 +3443,7 @@ func (a *CompositionsAPIService) GetCompositionContent(ctx context.Context, id s
 
 // Execute executes the request
 //  @return GetCompositionContentResponse
-func (a *CompositionsAPIService) GetCompositionContentExecute(r ApiGetCompositionContent_0Request) (*GetCompositionContentResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionContentExecute(r ApiGetCompositionContentRequest) (*GetCompositionContentResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3216,7 +3544,7 @@ func (a *CompositionsAPIService) GetCompositionContentExecute(r ApiGetCompositio
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionDataSource_0Request struct {
+type ApiGetCompositionContentSchemaRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3225,32 +3553,176 @@ type ApiGetCompositionDataSource_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDataSource_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionDataSource_0Request {
+func (r ApiGetCompositionContentSchemaRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionContentSchemaRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDataSource_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDataSource_0Request {
+func (r ApiGetCompositionContentSchemaRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionContentSchemaRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionDataSource_0Request) Execute() (*GetCompositionDataSourceResponse, *http.Response, error) {
+func (r ApiGetCompositionContentSchemaRequest) Execute() (*GetCompositionContentSchemaResponse, *http.Response, error) {
+	return r.ApiService.GetCompositionContentSchemaExecute(r)
+}
+
+/*
+GetCompositionContentSchema Get Content Schema
+
+Retrieves the content schema for a composition based on its widget type
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id ID of the composition
+ @return ApiGetCompositionContentSchemaRequest
+*/
+func (a *CompositionsAPIService) GetCompositionContentSchema(ctx context.Context, id string) ApiGetCompositionContentSchemaRequest {
+	return ApiGetCompositionContentSchemaRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return GetCompositionContentSchemaResponse
+func (a *CompositionsAPIService) GetCompositionContentSchemaExecute(r ApiGetCompositionContentSchemaRequest) (*GetCompositionContentSchemaResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetCompositionContentSchemaResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionContentSchema")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/schema/content"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetCompositionDataSourceRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiGetCompositionDataSourceRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionDataSourceRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiGetCompositionDataSourceRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDataSourceRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiGetCompositionDataSourceRequest) Execute() (*GetCompositionDataSourceResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionDataSourceExecute(r)
 }
 
 /*
-GetCompositionDataSource_0 Read the composition data source binding
+GetCompositionDataSource Read the composition data source binding
 
 The data source that is bound to the composition: `url` and `refreshSeconds`. The answer's `data` is `null` when none is bound, and also when what is stored does not pass the rule for a public https address (a binding written by another path, such as the general embed-settings update, is never shown to a page unless it passes the same checks as this route).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiGetCompositionDataSource_0Request
+ @return ApiGetCompositionDataSourceRequest
 */
-func (a *CompositionsAPIService) GetCompositionDataSource(ctx context.Context, id string) ApiGetCompositionDataSource_0Request {
-	return ApiGetCompositionDataSource_0Request{
+func (a *CompositionsAPIService) GetCompositionDataSource(ctx context.Context, id string) ApiGetCompositionDataSourceRequest {
+	return ApiGetCompositionDataSourceRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -3259,7 +3731,7 @@ func (a *CompositionsAPIService) GetCompositionDataSource(ctx context.Context, i
 
 // Execute executes the request
 //  @return GetCompositionDataSourceResponse
-func (a *CompositionsAPIService) GetCompositionDataSourceExecute(r ApiGetCompositionDataSource_0Request) (*GetCompositionDataSourceResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionDataSourceExecute(r ApiGetCompositionDataSourceRequest) (*GetCompositionDataSourceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3349,7 +3821,7 @@ func (a *CompositionsAPIService) GetCompositionDataSourceExecute(r ApiGetComposi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionDatabaseRecord_0Request struct {
+type ApiGetCompositionDatabaseRecordRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3360,23 +3832,23 @@ type ApiGetCompositionDatabaseRecord_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDatabaseRecord_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionDatabaseRecord_0Request {
+func (r ApiGetCompositionDatabaseRecordRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionDatabaseRecordRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDatabaseRecord_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDatabaseRecord_0Request {
+func (r ApiGetCompositionDatabaseRecordRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDatabaseRecordRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionDatabaseRecord_0Request) Execute() (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+func (r ApiGetCompositionDatabaseRecordRequest) Execute() (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionDatabaseRecordExecute(r)
 }
 
 /*
-GetCompositionDatabaseRecord_0 Get Record From Composition Database
+GetCompositionDatabaseRecord Get Record From Composition Database
 
 Retrieves a specific record from one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
 
@@ -3384,10 +3856,10 @@ Retrieves a specific record from one of the composition's tables. Only the compo
  @param id ID of the composition
  @param table Name of the database table
  @param recordId ID of the record to retrieve
- @return ApiGetCompositionDatabaseRecord_0Request
+ @return ApiGetCompositionDatabaseRecordRequest
 */
-func (a *CompositionsAPIService) GetCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiGetCompositionDatabaseRecord_0Request {
-	return ApiGetCompositionDatabaseRecord_0Request{
+func (a *CompositionsAPIService) GetCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiGetCompositionDatabaseRecordRequest {
+	return ApiGetCompositionDatabaseRecordRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -3397,13 +3869,13 @@ func (a *CompositionsAPIService) GetCompositionDatabaseRecord(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return CreateCompositionDatabaseRecord201Response
-func (a *CompositionsAPIService) GetCompositionDatabaseRecordExecute(r ApiGetCompositionDatabaseRecord_0Request) (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
+//  @return CompositionDatabaseRecordResponse
+func (a *CompositionsAPIService) GetCompositionDatabaseRecordExecute(r ApiGetCompositionDatabaseRecordRequest) (*CompositionDatabaseRecordResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionDatabaseRecord201Response
+		localVarReturnValue  *CompositionDatabaseRecordResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionDatabaseRecord")
@@ -3501,7 +3973,7 @@ func (a *CompositionsAPIService) GetCompositionDatabaseRecordExecute(r ApiGetCom
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionDatabaseRecords_0Request struct {
+type ApiGetCompositionDatabaseRecordsRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3511,33 +3983,33 @@ type ApiGetCompositionDatabaseRecords_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDatabaseRecords_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionDatabaseRecords_0Request {
+func (r ApiGetCompositionDatabaseRecordsRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionDatabaseRecordsRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDatabaseRecords_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDatabaseRecords_0Request {
+func (r ApiGetCompositionDatabaseRecordsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDatabaseRecordsRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionDatabaseRecords_0Request) Execute() (*GetCompositionDatabaseRecords200Response, *http.Response, error) {
+func (r ApiGetCompositionDatabaseRecordsRequest) Execute() (*GetCompositionDatabaseRecords200Response, *http.Response, error) {
 	return r.ApiService.GetCompositionDatabaseRecordsExecute(r)
 }
 
 /*
-GetCompositionDatabaseRecords_0 Get All Records From Composition Database Table
+GetCompositionDatabaseRecords Get All Records From Composition Database Table
 
 Retrieves all records from one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
  @param table Name of the database table
- @return ApiGetCompositionDatabaseRecords_0Request
+ @return ApiGetCompositionDatabaseRecordsRequest
 */
-func (a *CompositionsAPIService) GetCompositionDatabaseRecords(ctx context.Context, id string, table string) ApiGetCompositionDatabaseRecords_0Request {
-	return ApiGetCompositionDatabaseRecords_0Request{
+func (a *CompositionsAPIService) GetCompositionDatabaseRecords(ctx context.Context, id string, table string) ApiGetCompositionDatabaseRecordsRequest {
+	return ApiGetCompositionDatabaseRecordsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -3547,7 +4019,7 @@ func (a *CompositionsAPIService) GetCompositionDatabaseRecords(ctx context.Conte
 
 // Execute executes the request
 //  @return GetCompositionDatabaseRecords200Response
-func (a *CompositionsAPIService) GetCompositionDatabaseRecordsExecute(r ApiGetCompositionDatabaseRecords_0Request) (*GetCompositionDatabaseRecords200Response, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionDatabaseRecordsExecute(r ApiGetCompositionDatabaseRecordsRequest) (*GetCompositionDatabaseRecords200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3649,7 +4121,7 @@ func (a *CompositionsAPIService) GetCompositionDatabaseRecordsExecute(r ApiGetCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionDesignSchema_0Request struct {
+type ApiGetCompositionDesignRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3658,176 +4130,32 @@ type ApiGetCompositionDesignSchema_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDesignSchema_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionDesignSchema_0Request {
+func (r ApiGetCompositionDesignRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionDesignRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDesignSchema_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDesignSchema_0Request {
+func (r ApiGetCompositionDesignRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDesignRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionDesignSchema_0Request) Execute() (*GetCompositionDesignSchemaResponse, *http.Response, error) {
-	return r.ApiService.GetCompositionDesignSchemaExecute(r)
-}
-
-/*
-GetCompositionDesignSchema_0 Get Design Schema
-
-Retrieves the design schema for a composition based on its widget type
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id ID of the composition
- @return ApiGetCompositionDesignSchema_0Request
-*/
-func (a *CompositionsAPIService) GetCompositionDesignSchema(ctx context.Context, id string) ApiGetCompositionDesignSchema_0Request {
-	return ApiGetCompositionDesignSchema_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return GetCompositionDesignSchemaResponse
-func (a *CompositionsAPIService) GetCompositionDesignSchemaExecute(r ApiGetCompositionDesignSchema_0Request) (*GetCompositionDesignSchemaResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetCompositionDesignSchemaResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionDesignSchema")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/compositions/{id}/schema/design"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.xManagedUserId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
-	}
-	if r.xManagedUserExternalId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiGetCompositionDesign_0Request struct {
-	ctx context.Context
-	ApiService *CompositionsAPIService
-	id string
-	xManagedUserId *string
-	xManagedUserExternalId *string
-}
-
-// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDesign_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionDesign_0Request {
-	r.xManagedUserId = &xManagedUserId
-	return r
-}
-
-// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionDesign_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDesign_0Request {
-	r.xManagedUserExternalId = &xManagedUserExternalId
-	return r
-}
-
-func (r ApiGetCompositionDesign_0Request) Execute() (*GetCompositionDesignResponse, *http.Response, error) {
+func (r ApiGetCompositionDesignRequest) Execute() (*GetCompositionDesignResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionDesignExecute(r)
 }
 
 /*
-GetCompositionDesign_0 Get Composition Design
+GetCompositionDesign Get Composition Design
 
 Retrieves only the design field from a composition.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiGetCompositionDesign_0Request
+ @return ApiGetCompositionDesignRequest
 */
-func (a *CompositionsAPIService) GetCompositionDesign(ctx context.Context, id string) ApiGetCompositionDesign_0Request {
-	return ApiGetCompositionDesign_0Request{
+func (a *CompositionsAPIService) GetCompositionDesign(ctx context.Context, id string) ApiGetCompositionDesignRequest {
+	return ApiGetCompositionDesignRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -3836,7 +4164,7 @@ func (a *CompositionsAPIService) GetCompositionDesign(ctx context.Context, id st
 
 // Execute executes the request
 //  @return GetCompositionDesignResponse
-func (a *CompositionsAPIService) GetCompositionDesignExecute(r ApiGetCompositionDesign_0Request) (*GetCompositionDesignResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionDesignExecute(r ApiGetCompositionDesignRequest) (*GetCompositionDesignResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3937,7 +4265,7 @@ func (a *CompositionsAPIService) GetCompositionDesignExecute(r ApiGetComposition
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionEmbedSchema_0Request struct {
+type ApiGetCompositionDesignSchemaRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -3946,23 +4274,167 @@ type ApiGetCompositionEmbedSchema_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionEmbedSchema_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionEmbedSchema_0Request {
+func (r ApiGetCompositionDesignSchemaRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionDesignSchemaRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionEmbedSchema_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionEmbedSchema_0Request {
+func (r ApiGetCompositionDesignSchemaRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionDesignSchemaRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionEmbedSchema_0Request) Execute() (*GetCompositionEmbedSchemaResponse, *http.Response, error) {
+func (r ApiGetCompositionDesignSchemaRequest) Execute() (*GetCompositionDesignSchemaResponse, *http.Response, error) {
+	return r.ApiService.GetCompositionDesignSchemaExecute(r)
+}
+
+/*
+GetCompositionDesignSchema Get Design Schema
+
+Retrieves the design schema for a composition based on its widget type
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id ID of the composition
+ @return ApiGetCompositionDesignSchemaRequest
+*/
+func (a *CompositionsAPIService) GetCompositionDesignSchema(ctx context.Context, id string) ApiGetCompositionDesignSchemaRequest {
+	return ApiGetCompositionDesignSchemaRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return GetCompositionDesignSchemaResponse
+func (a *CompositionsAPIService) GetCompositionDesignSchemaExecute(r ApiGetCompositionDesignSchemaRequest) (*GetCompositionDesignSchemaResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetCompositionDesignSchemaResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.GetCompositionDesignSchema")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/schema/design"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetCompositionEmbedSchemaRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiGetCompositionEmbedSchemaRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionEmbedSchemaRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiGetCompositionEmbedSchemaRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionEmbedSchemaRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiGetCompositionEmbedSchemaRequest) Execute() (*GetCompositionEmbedSchemaResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionEmbedSchemaExecute(r)
 }
 
 /*
-GetCompositionEmbedSchema_0 Get Embed Schema
+GetCompositionEmbedSchema Get Embed Schema
 
 Retrieves the definition of the composition's Embed tab: which settings exist, what each one holds, what it
 defaults to, and when its control is shown. It is the third tab beside `schema/content` and `schema/design`,
@@ -3991,10 +4463,10 @@ Its `defaultTransparency` is a percentage and the saved value a fraction (50 →
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiGetCompositionEmbedSchema_0Request
+ @return ApiGetCompositionEmbedSchemaRequest
 */
-func (a *CompositionsAPIService) GetCompositionEmbedSchema(ctx context.Context, id string) ApiGetCompositionEmbedSchema_0Request {
-	return ApiGetCompositionEmbedSchema_0Request{
+func (a *CompositionsAPIService) GetCompositionEmbedSchema(ctx context.Context, id string) ApiGetCompositionEmbedSchemaRequest {
+	return ApiGetCompositionEmbedSchemaRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -4003,7 +4475,7 @@ func (a *CompositionsAPIService) GetCompositionEmbedSchema(ctx context.Context, 
 
 // Execute executes the request
 //  @return GetCompositionEmbedSchemaResponse
-func (a *CompositionsAPIService) GetCompositionEmbedSchemaExecute(r ApiGetCompositionEmbedSchema_0Request) (*GetCompositionEmbedSchemaResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionEmbedSchemaExecute(r ApiGetCompositionEmbedSchemaRequest) (*GetCompositionEmbedSchemaResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4115,7 +4587,7 @@ func (a *CompositionsAPIService) GetCompositionEmbedSchemaExecute(r ApiGetCompos
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionEmbedSettings_0Request struct {
+type ApiGetCompositionEmbedSettingsRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -4124,32 +4596,32 @@ type ApiGetCompositionEmbedSettings_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionEmbedSettings_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionEmbedSettings_0Request {
+func (r ApiGetCompositionEmbedSettingsRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionEmbedSettingsRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionEmbedSettings_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionEmbedSettings_0Request {
+func (r ApiGetCompositionEmbedSettingsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionEmbedSettingsRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionEmbedSettings_0Request) Execute() (*GetCompositionEmbedSettingsResponse, *http.Response, error) {
+func (r ApiGetCompositionEmbedSettingsRequest) Execute() (*GetCompositionEmbedSettingsResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionEmbedSettingsExecute(r)
 }
 
 /*
-GetCompositionEmbedSettings_0 Get Composition Embed Settings
+GetCompositionEmbedSettings Get Composition Embed Settings
 
 Retrieves only the embedSettings field from a composition.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiGetCompositionEmbedSettings_0Request
+ @return ApiGetCompositionEmbedSettingsRequest
 */
-func (a *CompositionsAPIService) GetCompositionEmbedSettings(ctx context.Context, id string) ApiGetCompositionEmbedSettings_0Request {
-	return ApiGetCompositionEmbedSettings_0Request{
+func (a *CompositionsAPIService) GetCompositionEmbedSettings(ctx context.Context, id string) ApiGetCompositionEmbedSettingsRequest {
+	return ApiGetCompositionEmbedSettingsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -4158,7 +4630,7 @@ func (a *CompositionsAPIService) GetCompositionEmbedSettings(ctx context.Context
 
 // Execute executes the request
 //  @return GetCompositionEmbedSettingsResponse
-func (a *CompositionsAPIService) GetCompositionEmbedSettingsExecute(r ApiGetCompositionEmbedSettings_0Request) (*GetCompositionEmbedSettingsResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionEmbedSettingsExecute(r ApiGetCompositionEmbedSettingsRequest) (*GetCompositionEmbedSettingsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4259,7 +4731,7 @@ func (a *CompositionsAPIService) GetCompositionEmbedSettingsExecute(r ApiGetComp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionPreview_0Request struct {
+type ApiGetCompositionPreviewRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -4268,23 +4740,23 @@ type ApiGetCompositionPreview_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionPreview_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionPreview_0Request {
+func (r ApiGetCompositionPreviewRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionPreviewRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionPreview_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionPreview_0Request {
+func (r ApiGetCompositionPreviewRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionPreviewRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionPreview_0Request) Execute() (*GetCompositionPreviewResponse, *http.Response, error) {
+func (r ApiGetCompositionPreviewRequest) Execute() (*GetCompositionPreviewResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionPreviewExecute(r)
 }
 
 /*
-GetCompositionPreview_0 Get Composition Preview
+GetCompositionPreview Get Composition Preview
 
 Returns the address of the page an editor shows the composition in: the page of the widget's published
 version on the CDN, with the widget and version it is. Load it in a frame, then send the frame what to show
@@ -4301,10 +4773,10 @@ A widget that has never been published has no page to show: the answer is 409 `W
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiGetCompositionPreview_0Request
+ @return ApiGetCompositionPreviewRequest
 */
-func (a *CompositionsAPIService) GetCompositionPreview(ctx context.Context, id string) ApiGetCompositionPreview_0Request {
-	return ApiGetCompositionPreview_0Request{
+func (a *CompositionsAPIService) GetCompositionPreview(ctx context.Context, id string) ApiGetCompositionPreviewRequest {
+	return ApiGetCompositionPreviewRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -4313,7 +4785,7 @@ func (a *CompositionsAPIService) GetCompositionPreview(ctx context.Context, id s
 
 // Execute executes the request
 //  @return GetCompositionPreviewResponse
-func (a *CompositionsAPIService) GetCompositionPreviewExecute(r ApiGetCompositionPreview_0Request) (*GetCompositionPreviewResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionPreviewExecute(r ApiGetCompositionPreviewRequest) (*GetCompositionPreviewResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4436,7 +4908,7 @@ func (a *CompositionsAPIService) GetCompositionPreviewExecute(r ApiGetCompositio
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionVersions_0Request struct {
+type ApiGetCompositionVersionsRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -4445,32 +4917,32 @@ type ApiGetCompositionVersions_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionVersions_0Request) XManagedUserId(xManagedUserId string) ApiGetCompositionVersions_0Request {
+func (r ApiGetCompositionVersionsRequest) XManagedUserId(xManagedUserId string) ApiGetCompositionVersionsRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiGetCompositionVersions_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionVersions_0Request {
+func (r ApiGetCompositionVersionsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiGetCompositionVersionsRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiGetCompositionVersions_0Request) Execute() (*GetCompositionVersions200Response, *http.Response, error) {
+func (r ApiGetCompositionVersionsRequest) Execute() (*GetCompositionVersions200Response, *http.Response, error) {
 	return r.ApiService.GetCompositionVersionsExecute(r)
 }
 
 /*
-GetCompositionVersions_0 Get Composition Versions
+GetCompositionVersions Get Composition Versions
 
 Retrieves version history for a specific composition.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Composition ID
- @return ApiGetCompositionVersions_0Request
+ @return ApiGetCompositionVersionsRequest
 */
-func (a *CompositionsAPIService) GetCompositionVersions(ctx context.Context, id string) ApiGetCompositionVersions_0Request {
-	return ApiGetCompositionVersions_0Request{
+func (a *CompositionsAPIService) GetCompositionVersions(ctx context.Context, id string) ApiGetCompositionVersionsRequest {
+	return ApiGetCompositionVersionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -4479,7 +4951,7 @@ func (a *CompositionsAPIService) GetCompositionVersions(ctx context.Context, id 
 
 // Execute executes the request
 //  @return GetCompositionVersions200Response
-func (a *CompositionsAPIService) GetCompositionVersionsExecute(r ApiGetCompositionVersions_0Request) (*GetCompositionVersions200Response, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionVersionsExecute(r ApiGetCompositionVersionsRequest) (*GetCompositionVersions200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4580,23 +5052,23 @@ func (a *CompositionsAPIService) GetCompositionVersionsExecute(r ApiGetCompositi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCompositionsBatch_0Request struct {
+type ApiGetCompositionsBatchRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	getCompositionsBatchRequest *GetCompositionsBatchRequest
 }
 
-func (r ApiGetCompositionsBatch_0Request) GetCompositionsBatchRequest(getCompositionsBatchRequest GetCompositionsBatchRequest) ApiGetCompositionsBatch_0Request {
+func (r ApiGetCompositionsBatchRequest) GetCompositionsBatchRequest(getCompositionsBatchRequest GetCompositionsBatchRequest) ApiGetCompositionsBatchRequest {
 	r.getCompositionsBatchRequest = &getCompositionsBatchRequest
 	return r
 }
 
-func (r ApiGetCompositionsBatch_0Request) Execute() (*GetCompositionsBatchResponse, *http.Response, error) {
+func (r ApiGetCompositionsBatchRequest) Execute() (*GetCompositionsBatchResponse, *http.Response, error) {
 	return r.ApiService.GetCompositionsBatchExecute(r)
 }
 
 /*
-GetCompositionsBatch_0 Get Compositions Batch
+GetCompositionsBatch Get Compositions Batch
 
 Retrieves multiple compositions by their IDs in a single request.
 This endpoint includes domain validation for embed contexts and is used by the embed SDK.
@@ -4613,10 +5085,10 @@ compositions of that partner: a partner's list never has to name it.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetCompositionsBatch_0Request
+ @return ApiGetCompositionsBatchRequest
 */
-func (a *CompositionsAPIService) GetCompositionsBatch(ctx context.Context) ApiGetCompositionsBatch_0Request {
-	return ApiGetCompositionsBatch_0Request{
+func (a *CompositionsAPIService) GetCompositionsBatch(ctx context.Context) ApiGetCompositionsBatchRequest {
+	return ApiGetCompositionsBatchRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -4624,7 +5096,7 @@ func (a *CompositionsAPIService) GetCompositionsBatch(ctx context.Context) ApiGe
 
 // Execute executes the request
 //  @return GetCompositionsBatchResponse
-func (a *CompositionsAPIService) GetCompositionsBatchExecute(r ApiGetCompositionsBatch_0Request) (*GetCompositionsBatchResponse, *http.Response, error) {
+func (a *CompositionsAPIService) GetCompositionsBatchExecute(r ApiGetCompositionsBatchRequest) (*GetCompositionsBatchResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -4734,7 +5206,265 @@ func (a *CompositionsAPIService) GetCompositionsBatchExecute(r ApiGetComposition
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiPatchCompositionContentItem_0Request struct {
+type ApiListCompositionEntryItemsRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	table string
+	limit *int32
+	order *string
+	since *time.Time
+	until *time.Time
+	cursor *string
+	context *map[string]string
+	filter *map[string]string
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+func (r ApiListCompositionEntryItemsRequest) Limit(limit int32) ApiListCompositionEntryItemsRequest {
+	r.limit = &limit
+	return r
+}
+
+// &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id. 
+func (r ApiListCompositionEntryItemsRequest) Order(order string) ApiListCompositionEntryItemsRequest {
+	r.order = &order
+	return r
+}
+
+// Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. 
+func (r ApiListCompositionEntryItemsRequest) Since(since time.Time) ApiListCompositionEntryItemsRequest {
+	r.since = &since
+	return r
+}
+
+// Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). 
+func (r ApiListCompositionEntryItemsRequest) Until(until time.Time) ApiListCompositionEntryItemsRequest {
+	r.until = &until
+	return r
+}
+
+func (r ApiListCompositionEntryItemsRequest) Cursor(cursor string) ApiListCompositionEntryItemsRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters.
+func (r ApiListCompositionEntryItemsRequest) Context(context map[string]string) ApiListCompositionEntryItemsRequest {
+	r.context = &context
+	return r
+}
+
+// Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;.
+func (r ApiListCompositionEntryItemsRequest) Filter(filter map[string]string) ApiListCompositionEntryItemsRequest {
+	r.filter = &filter
+	return r
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiListCompositionEntryItemsRequest) XManagedUserId(xManagedUserId string) ApiListCompositionEntryItemsRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiListCompositionEntryItemsRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiListCompositionEntryItemsRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiListCompositionEntryItemsRequest) Execute() (*CompositionEntryItemsPageSuccess, *http.Response, error) {
+	return r.ApiService.ListCompositionEntryItemsExecute(r)
+}
+
+/*
+ListCompositionEntryItems List composition entry items with paging and filters
+
+Reads one widget table with cursor paging (time then id in byte order), optional since/until on the time column, and up to five context filters plus ten column filters. Rate limit 120 requests per minute. Each read batch uses a 5 s statement timeout.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @param table
+ @return ApiListCompositionEntryItemsRequest
+*/
+func (a *CompositionsAPIService) ListCompositionEntryItems(ctx context.Context, id string, table string) ApiListCompositionEntryItemsRequest {
+	return ApiListCompositionEntryItemsRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+		table: table,
+	}
+}
+
+// Execute executes the request
+//  @return CompositionEntryItemsPageSuccess
+func (a *CompositionsAPIService) ListCompositionEntryItemsExecute(r ApiListCompositionEntryItemsRequest) (*CompositionEntryItemsPageSuccess, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CompositionEntryItemsPageSuccess
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.ListCompositionEntryItems")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/entries/{table}/items"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if strlen(r.table) > 63 {
+		return localVarReturnValue, nil, reportError("table must have less than 63 elements")
+	}
+
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
+	} else {
+		var defaultValue string = "desc"
+		r.order = &defaultValue
+	}
+	if r.since != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "since", r.since, "form", "")
+	}
+	if r.until != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "until", r.until, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.context != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "context", r.context, "deepObject", "")
+	}
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "deepObject", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPatchCompositionContentItemRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -4748,48 +5478,48 @@ type ApiPatchCompositionContentItem_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiPatchCompositionContentItem_0Request) IdempotencyKey(idempotencyKey string) ApiPatchCompositionContentItem_0Request {
+func (r ApiPatchCompositionContentItemRequest) IdempotencyKey(idempotencyKey string) ApiPatchCompositionContentItemRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiPatchCompositionContentItem_0Request) RequestBody(requestBody map[string]interface{}) ApiPatchCompositionContentItem_0Request {
+func (r ApiPatchCompositionContentItemRequest) RequestBody(requestBody map[string]interface{}) ApiPatchCompositionContentItemRequest {
 	r.requestBody = &requestBody
 	return r
 }
 
-func (r ApiPatchCompositionContentItem_0Request) IfMatch(ifMatch string) ApiPatchCompositionContentItem_0Request {
+func (r ApiPatchCompositionContentItemRequest) IfMatch(ifMatch string) ApiPatchCompositionContentItemRequest {
 	r.ifMatch = &ifMatch
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiPatchCompositionContentItem_0Request) XManagedUserId(xManagedUserId string) ApiPatchCompositionContentItem_0Request {
+func (r ApiPatchCompositionContentItemRequest) XManagedUserId(xManagedUserId string) ApiPatchCompositionContentItemRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiPatchCompositionContentItem_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiPatchCompositionContentItem_0Request {
+func (r ApiPatchCompositionContentItemRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiPatchCompositionContentItemRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiPatchCompositionContentItem_0Request) Execute() (*CreateCompositionContentItem201Response, *http.Response, error) {
+func (r ApiPatchCompositionContentItemRequest) Execute() (*ContentItemWriteResultResponse, *http.Response, error) {
 	return r.ApiService.PatchCompositionContentItemExecute(r)
 }
 
 /*
-PatchCompositionContentItem_0 Update a content list item
+PatchCompositionContentItem Update a content list item
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
  @param list
  @param itemId
- @return ApiPatchCompositionContentItem_0Request
+ @return ApiPatchCompositionContentItemRequest
 */
-func (a *CompositionsAPIService) PatchCompositionContentItem(ctx context.Context, id string, list string, itemId string) ApiPatchCompositionContentItem_0Request {
-	return ApiPatchCompositionContentItem_0Request{
+func (a *CompositionsAPIService) PatchCompositionContentItem(ctx context.Context, id string, list string, itemId string) ApiPatchCompositionContentItemRequest {
+	return ApiPatchCompositionContentItemRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -4799,13 +5529,13 @@ func (a *CompositionsAPIService) PatchCompositionContentItem(ctx context.Context
 }
 
 // Execute executes the request
-//  @return CreateCompositionContentItem201Response
-func (a *CompositionsAPIService) PatchCompositionContentItemExecute(r ApiPatchCompositionContentItem_0Request) (*CreateCompositionContentItem201Response, *http.Response, error) {
+//  @return ContentItemWriteResultResponse
+func (a *CompositionsAPIService) PatchCompositionContentItemExecute(r ApiPatchCompositionContentItemRequest) (*ContentItemWriteResultResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionContentItem201Response
+		localVarReturnValue  *ContentItemWriteResultResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.PatchCompositionContentItem")
@@ -4910,7 +5640,7 @@ func (a *CompositionsAPIService) PatchCompositionContentItemExecute(r ApiPatchCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiReadCompositionEntries_0Request struct {
+type ApiReadCompositionEntriesRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -4928,71 +5658,71 @@ type ApiReadCompositionEntries_0Request struct {
 }
 
 // A column of the table to count entries per value of
-func (r ApiReadCompositionEntries_0Request) GroupBy(groupBy string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) GroupBy(groupBy string) ApiReadCompositionEntriesRequest {
 	r.groupBy = &groupBy
 	return r
 }
 
 // How many of the newest entries to return (0 returns counts and tallies only)
-func (r ApiReadCompositionEntries_0Request) Rows(rows int32) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Rows(rows int32) ApiReadCompositionEntriesRequest {
 	r.rows = &rows
 	return r
 }
 
 // The functions to compute, comma-separated, from &#x60;count&#x60;, &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;sum&#x60; (for example &#x60;count,avg&#x60;). Adds &#x60;aggregates&#x60; to the answer. Any other name answers 400 &#x60;ENTRY_AGGREGATE_INVALID&#x60;. 
-func (r ApiReadCompositionEntries_0Request) Aggregate(aggregate string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Aggregate(aggregate string) ApiReadCompositionEntriesRequest {
 	r.aggregate = &aggregate
 	return r
 }
 
 // The numeric column &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;sum&#x60; are computed over. Required by those four (400 &#x60;ENTRY_COLUMN_NOT_NUMERIC&#x60; when it is missing, or not a number column). Only with &#x60;aggregate&#x60;. 
-func (r ApiReadCompositionEntries_0Request) Column(column string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Column(column string) ApiReadCompositionEntriesRequest {
 	r.column = &column
 	return r
 }
 
 // Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;. 
-func (r ApiReadCompositionEntries_0Request) Since(since time.Time) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Since(since time.Time) ApiReadCompositionEntriesRequest {
 	r.since = &since
 	return r
 }
 
 // Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;). 
-func (r ApiReadCompositionEntries_0Request) Until(until time.Time) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Until(until time.Time) ApiReadCompositionEntriesRequest {
 	r.until = &until
 	return r
 }
 
 // Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters.
-func (r ApiReadCompositionEntries_0Request) Context(context map[string]string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Context(context map[string]string) ApiReadCompositionEntriesRequest {
 	r.context = &context
 	return r
 }
 
 // Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;.
-func (r ApiReadCompositionEntries_0Request) Filter(filter map[string]string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) Filter(filter map[string]string) ApiReadCompositionEntriesRequest {
 	r.filter = &filter
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiReadCompositionEntries_0Request) XManagedUserId(xManagedUserId string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) XManagedUserId(xManagedUserId string) ApiReadCompositionEntriesRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiReadCompositionEntries_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiReadCompositionEntries_0Request {
+func (r ApiReadCompositionEntriesRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiReadCompositionEntriesRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiReadCompositionEntries_0Request) Execute() (*CompositionEntriesReadingResponse, *http.Response, error) {
+func (r ApiReadCompositionEntriesRequest) Execute() (*CompositionEntriesReadingResponse, *http.Response, error) {
 	return r.ApiService.ReadCompositionEntriesExecute(r)
 }
 
 /*
-ReadCompositionEntries_0 Read the Entries of a Composition's Table
+ReadCompositionEntries Read the Entries of a Composition's Table
 
 Counts the entries visitors left in one table, tallies them per value of a column on request, and returns
 the newest entries only when asked to. To show the results of a rating widget, tally by its rating column
@@ -5034,10 +5764,10 @@ An editor session cannot call this route.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
  @param table The table to read, exactly as `describeCompositionEntries` lists it
- @return ApiReadCompositionEntries_0Request
+ @return ApiReadCompositionEntriesRequest
 */
-func (a *CompositionsAPIService) ReadCompositionEntries(ctx context.Context, id string, table string) ApiReadCompositionEntries_0Request {
-	return ApiReadCompositionEntries_0Request{
+func (a *CompositionsAPIService) ReadCompositionEntries(ctx context.Context, id string, table string) ApiReadCompositionEntriesRequest {
+	return ApiReadCompositionEntriesRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -5047,7 +5777,7 @@ func (a *CompositionsAPIService) ReadCompositionEntries(ctx context.Context, id 
 
 // Execute executes the request
 //  @return CompositionEntriesReadingResponse
-func (a *CompositionsAPIService) ReadCompositionEntriesExecute(r ApiReadCompositionEntries_0Request) (*CompositionEntriesReadingResponse, *http.Response, error) {
+func (a *CompositionsAPIService) ReadCompositionEntriesExecute(r ApiReadCompositionEntriesRequest) (*CompositionEntriesReadingResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5201,7 +5931,7 @@ func (a *CompositionsAPIService) ReadCompositionEntriesExecute(r ApiReadComposit
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemoveAiAnswersKnowledgeDocument_0Request struct {
+type ApiRemoveAiAnswersKnowledgeDocumentRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -5211,23 +5941,23 @@ type ApiRemoveAiAnswersKnowledgeDocument_0Request struct {
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiRemoveAiAnswersKnowledgeDocument_0Request) XManagedUserId(xManagedUserId string) ApiRemoveAiAnswersKnowledgeDocument_0Request {
+func (r ApiRemoveAiAnswersKnowledgeDocumentRequest) XManagedUserId(xManagedUserId string) ApiRemoveAiAnswersKnowledgeDocumentRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiRemoveAiAnswersKnowledgeDocument_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiRemoveAiAnswersKnowledgeDocument_0Request {
+func (r ApiRemoveAiAnswersKnowledgeDocumentRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiRemoveAiAnswersKnowledgeDocumentRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiRemoveAiAnswersKnowledgeDocument_0Request) Execute() (*RemoveAiAnswersKnowledgeDocument200Response, *http.Response, error) {
+func (r ApiRemoveAiAnswersKnowledgeDocumentRequest) Execute() (*RemoveAiAnswersKnowledgeDocument200Response, *http.Response, error) {
 	return r.ApiService.RemoveAiAnswersKnowledgeDocumentExecute(r)
 }
 
 /*
-RemoveAiAnswersKnowledgeDocument_0 Remove a document from a widget's knowledge base
+RemoveAiAnswersKnowledgeDocument Remove a document from a widget's knowledge base
 
 Removes one document and its passages: the widget's AI stops answering from it at once. Take the `documentId` from
 `getAiAnswersKnowledge`.
@@ -5238,10 +5968,10 @@ The caller must be allowed to change the widget. An API key needs the `content:w
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The widget (composition) the document is in
  @param documentId The document to remove
- @return ApiRemoveAiAnswersKnowledgeDocument_0Request
+ @return ApiRemoveAiAnswersKnowledgeDocumentRequest
 */
-func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocument(ctx context.Context, id string, documentId string) ApiRemoveAiAnswersKnowledgeDocument_0Request {
-	return ApiRemoveAiAnswersKnowledgeDocument_0Request{
+func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocument(ctx context.Context, id string, documentId string) ApiRemoveAiAnswersKnowledgeDocumentRequest {
+	return ApiRemoveAiAnswersKnowledgeDocumentRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -5251,7 +5981,7 @@ func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocument(ctx context.Co
 
 // Execute executes the request
 //  @return RemoveAiAnswersKnowledgeDocument200Response
-func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocumentExecute(r ApiRemoveAiAnswersKnowledgeDocument_0Request) (*RemoveAiAnswersKnowledgeDocument200Response, *http.Response, error) {
+func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocumentExecute(r ApiRemoveAiAnswersKnowledgeDocumentRequest) (*RemoveAiAnswersKnowledgeDocument200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -5397,7 +6127,7 @@ func (a *CompositionsAPIService) RemoveAiAnswersKnowledgeDocumentExecute(r ApiRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetCompositionDataSource_0Request struct {
+type ApiSetCompositionDataSourceRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -5408,43 +6138,43 @@ type ApiSetCompositionDataSource_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiSetCompositionDataSource_0Request) IdempotencyKey(idempotencyKey string) ApiSetCompositionDataSource_0Request {
+func (r ApiSetCompositionDataSourceRequest) IdempotencyKey(idempotencyKey string) ApiSetCompositionDataSourceRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiSetCompositionDataSource_0Request) SetCompositionDataSourceRequest(setCompositionDataSourceRequest SetCompositionDataSourceRequest) ApiSetCompositionDataSource_0Request {
+func (r ApiSetCompositionDataSourceRequest) SetCompositionDataSourceRequest(setCompositionDataSourceRequest SetCompositionDataSourceRequest) ApiSetCompositionDataSourceRequest {
 	r.setCompositionDataSourceRequest = &setCompositionDataSourceRequest
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiSetCompositionDataSource_0Request) XManagedUserId(xManagedUserId string) ApiSetCompositionDataSource_0Request {
+func (r ApiSetCompositionDataSourceRequest) XManagedUserId(xManagedUserId string) ApiSetCompositionDataSourceRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiSetCompositionDataSource_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiSetCompositionDataSource_0Request {
+func (r ApiSetCompositionDataSourceRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiSetCompositionDataSourceRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiSetCompositionDataSource_0Request) Execute() (*CompositionDataSourceResponse, *http.Response, error) {
+func (r ApiSetCompositionDataSourceRequest) Execute() (*CompositionDataSourceResponse, *http.Response, error) {
 	return r.ApiService.SetCompositionDataSourceExecute(r)
 }
 
 /*
-SetCompositionDataSource_0 Bind a public JSON data source for embed refresh
+SetCompositionDataSource Bind a public JSON data source for embed refresh
 
 Stores an https URL the widget runtime may read on load and every `refreshSeconds`. The URL must name a public host (no loopback, link-local or metadata addresses). A composition has one binding: saving another replaces it. The answer is the binding as it was saved (`url`, `refreshSeconds`).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
- @return ApiSetCompositionDataSource_0Request
+ @return ApiSetCompositionDataSourceRequest
 */
-func (a *CompositionsAPIService) SetCompositionDataSource(ctx context.Context, id string) ApiSetCompositionDataSource_0Request {
-	return ApiSetCompositionDataSource_0Request{
+func (a *CompositionsAPIService) SetCompositionDataSource(ctx context.Context, id string) ApiSetCompositionDataSourceRequest {
+	return ApiSetCompositionDataSourceRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -5453,7 +6183,7 @@ func (a *CompositionsAPIService) SetCompositionDataSource(ctx context.Context, i
 
 // Execute executes the request
 //  @return CompositionDataSourceResponse
-func (a *CompositionsAPIService) SetCompositionDataSourceExecute(r ApiSetCompositionDataSource_0Request) (*CompositionDataSourceResponse, *http.Response, error) {
+func (a *CompositionsAPIService) SetCompositionDataSourceExecute(r ApiSetCompositionDataSourceRequest) (*CompositionDataSourceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -5569,7 +6299,7 @@ func (a *CompositionsAPIService) SetCompositionDataSourceExecute(r ApiSetComposi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetDynamicContent_0Request struct {
+type ApiSetDynamicContentRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -5581,40 +6311,40 @@ type ApiSetDynamicContent_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiSetDynamicContent_0Request) IdempotencyKey(idempotencyKey string) ApiSetDynamicContent_0Request {
+func (r ApiSetDynamicContentRequest) IdempotencyKey(idempotencyKey string) ApiSetDynamicContentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiSetDynamicContent_0Request) SetDynamicContentRequest(setDynamicContentRequest SetDynamicContentRequest) ApiSetDynamicContent_0Request {
+func (r ApiSetDynamicContentRequest) SetDynamicContentRequest(setDynamicContentRequest SetDynamicContentRequest) ApiSetDynamicContentRequest {
 	r.setDynamicContentRequest = &setDynamicContentRequest
 	return r
 }
 
 // Optional content version from ETag (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;)
-func (r ApiSetDynamicContent_0Request) IfMatch(ifMatch string) ApiSetDynamicContent_0Request {
+func (r ApiSetDynamicContentRequest) IfMatch(ifMatch string) ApiSetDynamicContentRequest {
 	r.ifMatch = &ifMatch
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiSetDynamicContent_0Request) XManagedUserId(xManagedUserId string) ApiSetDynamicContent_0Request {
+func (r ApiSetDynamicContentRequest) XManagedUserId(xManagedUserId string) ApiSetDynamicContentRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiSetDynamicContent_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiSetDynamicContent_0Request {
+func (r ApiSetDynamicContentRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiSetDynamicContentRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiSetDynamicContent_0Request) Execute() (*SetDynamicContentResponse, *http.Response, error) {
+func (r ApiSetDynamicContentRequest) Execute() (*SetDynamicContentResponse, *http.Response, error) {
 	return r.ApiService.SetDynamicContentExecute(r)
 }
 
 /*
-SetDynamicContent_0 Set Dynamic Content
+SetDynamicContent Set Dynamic Content
 
 Updates the content of a composition dynamically with optional schema validation.
 
@@ -5625,10 +6355,10 @@ or any other field is refused with `403` and `EDITOR_SESSION_FIELD_NOT_ALLOWED`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiSetDynamicContent_0Request
+ @return ApiSetDynamicContentRequest
 */
-func (a *CompositionsAPIService) SetDynamicContent(ctx context.Context, id string) ApiSetDynamicContent_0Request {
-	return ApiSetDynamicContent_0Request{
+func (a *CompositionsAPIService) SetDynamicContent(ctx context.Context, id string) ApiSetDynamicContentRequest {
+	return ApiSetDynamicContentRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -5637,7 +6367,7 @@ func (a *CompositionsAPIService) SetDynamicContent(ctx context.Context, id strin
 
 // Execute executes the request
 //  @return SetDynamicContentResponse
-func (a *CompositionsAPIService) SetDynamicContentExecute(r ApiSetDynamicContent_0Request) (*SetDynamicContentResponse, *http.Response, error) {
+func (a *CompositionsAPIService) SetDynamicContentExecute(r ApiSetDynamicContentRequest) (*SetDynamicContentResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -5811,373 +6541,7 @@ func (a *CompositionsAPIService) SetDynamicContentExecute(r ApiSetDynamicContent
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdateCompositionDatabaseRecord_0Request struct {
-	ctx context.Context
-	ApiService *CompositionsAPIService
-	id string
-	table string
-	recordId string
-	idempotencyKey *string
-	body *map[string]interface{}
-	xManagedUserId *string
-	xManagedUserExternalId *string
-}
-
-// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdateCompositionDatabaseRecord_0Request) IdempotencyKey(idempotencyKey string) ApiUpdateCompositionDatabaseRecord_0Request {
-	r.idempotencyKey = &idempotencyKey
-	return r
-}
-
-func (r ApiUpdateCompositionDatabaseRecord_0Request) Body(body map[string]interface{}) ApiUpdateCompositionDatabaseRecord_0Request {
-	r.body = &body
-	return r
-}
-
-// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateCompositionDatabaseRecord_0Request) XManagedUserId(xManagedUserId string) ApiUpdateCompositionDatabaseRecord_0Request {
-	r.xManagedUserId = &xManagedUserId
-	return r
-}
-
-// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateCompositionDatabaseRecord_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateCompositionDatabaseRecord_0Request {
-	r.xManagedUserExternalId = &xManagedUserExternalId
-	return r
-}
-
-func (r ApiUpdateCompositionDatabaseRecord_0Request) Execute() (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
-	return r.ApiService.UpdateCompositionDatabaseRecordExecute(r)
-}
-
-/*
-UpdateCompositionDatabaseRecord_0 Update Record In Composition Database
-
-Updates a specific record in one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id ID of the composition
- @param table Name of the database table
- @param recordId ID of the record to update
- @return ApiUpdateCompositionDatabaseRecord_0Request
-*/
-func (a *CompositionsAPIService) UpdateCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiUpdateCompositionDatabaseRecord_0Request {
-	return ApiUpdateCompositionDatabaseRecord_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-		table: table,
-		recordId: recordId,
-	}
-}
-
-// Execute executes the request
-//  @return CreateCompositionDatabaseRecord201Response
-func (a *CompositionsAPIService) UpdateCompositionDatabaseRecordExecute(r ApiUpdateCompositionDatabaseRecord_0Request) (*CreateCompositionDatabaseRecord201Response, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionDatabaseRecord201Response
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.UpdateCompositionDatabaseRecord")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/compositions/{id}/database/{table}/{recordId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"recordId"+"}", url.PathEscape(parameterValueToString(r.recordId, "recordId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.idempotencyKey == nil {
-		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
-	}
-	if strlen(*r.idempotencyKey) < 8 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
-	}
-	if strlen(*r.idempotencyKey) > 50 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
-	}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
-	if r.xManagedUserId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
-	}
-	if r.xManagedUserExternalId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
-	}
-	// body params
-	localVarPostBody = r.body
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUpdateCompositionStatus_0Request struct {
-	ctx context.Context
-	ApiService *CompositionsAPIService
-	id string
-	idempotencyKey *string
-	updateCompositionStatusRequest *UpdateCompositionStatusRequest
-	xManagedUserId *string
-	xManagedUserExternalId *string
-}
-
-// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdateCompositionStatus_0Request) IdempotencyKey(idempotencyKey string) ApiUpdateCompositionStatus_0Request {
-	r.idempotencyKey = &idempotencyKey
-	return r
-}
-
-func (r ApiUpdateCompositionStatus_0Request) UpdateCompositionStatusRequest(updateCompositionStatusRequest UpdateCompositionStatusRequest) ApiUpdateCompositionStatus_0Request {
-	r.updateCompositionStatusRequest = &updateCompositionStatusRequest
-	return r
-}
-
-// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateCompositionStatus_0Request) XManagedUserId(xManagedUserId string) ApiUpdateCompositionStatus_0Request {
-	r.xManagedUserId = &xManagedUserId
-	return r
-}
-
-// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateCompositionStatus_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateCompositionStatus_0Request {
-	r.xManagedUserExternalId = &xManagedUserExternalId
-	return r
-}
-
-func (r ApiUpdateCompositionStatus_0Request) Execute() (*CompositionResponse, *http.Response, error) {
-	return r.ApiService.UpdateCompositionStatusExecute(r)
-}
-
-/*
-UpdateCompositionStatus_0 Update Composition Status
-
-Updates the status of a specific composition.
-
-The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry.
-
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id Composition ID
- @return ApiUpdateCompositionStatus_0Request
-*/
-func (a *CompositionsAPIService) UpdateCompositionStatus(ctx context.Context, id string) ApiUpdateCompositionStatus_0Request {
-	return ApiUpdateCompositionStatus_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return CompositionResponse
-func (a *CompositionsAPIService) UpdateCompositionStatusExecute(r ApiUpdateCompositionStatus_0Request) (*CompositionResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CompositionResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.UpdateCompositionStatus")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/compositions/{id}/status"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.idempotencyKey == nil {
-		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
-	}
-	if strlen(*r.idempotencyKey) < 8 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
-	}
-	if strlen(*r.idempotencyKey) > 50 {
-		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
-	}
-	if r.updateCompositionStatusRequest == nil {
-		return localVarReturnValue, nil, reportError("updateCompositionStatusRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
-	if r.xManagedUserId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
-	}
-	if r.xManagedUserExternalId != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
-	}
-	// body params
-	localVarPostBody = r.updateCompositionStatusRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUpdateComposition_0Request struct {
+type ApiUpdateCompositionRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -6189,40 +6553,40 @@ type ApiUpdateComposition_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdateComposition_0Request) IdempotencyKey(idempotencyKey string) ApiUpdateComposition_0Request {
+func (r ApiUpdateCompositionRequest) IdempotencyKey(idempotencyKey string) ApiUpdateCompositionRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiUpdateComposition_0Request) UpdateComposition(updateComposition UpdateComposition) ApiUpdateComposition_0Request {
+func (r ApiUpdateCompositionRequest) UpdateComposition(updateComposition UpdateComposition) ApiUpdateCompositionRequest {
 	r.updateComposition = &updateComposition
 	return r
 }
 
 // Optional content version from &#x60;contentVersion&#x60; or an &#x60;ETag&#x60; (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;). Read only when the body has &#x60;content&#x60;.
-func (r ApiUpdateComposition_0Request) IfMatch(ifMatch string) ApiUpdateComposition_0Request {
+func (r ApiUpdateCompositionRequest) IfMatch(ifMatch string) ApiUpdateCompositionRequest {
 	r.ifMatch = &ifMatch
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateComposition_0Request) XManagedUserId(xManagedUserId string) ApiUpdateComposition_0Request {
+func (r ApiUpdateCompositionRequest) XManagedUserId(xManagedUserId string) ApiUpdateCompositionRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiUpdateComposition_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateComposition_0Request {
+func (r ApiUpdateCompositionRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateCompositionRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiUpdateComposition_0Request) Execute() (*CreateCompositionFromWidget201Response, *http.Response, error) {
+func (r ApiUpdateCompositionRequest) Execute() (*CompositionResponse, *http.Response, error) {
 	return r.ApiService.UpdateCompositionExecute(r)
 }
 
 /*
-UpdateComposition_0 Update Composition
+UpdateComposition Update Composition
 
 Updates a specific composition.
 
@@ -6249,10 +6613,10 @@ person's change is replaced, as it always was.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Composition ID
- @return ApiUpdateComposition_0Request
+ @return ApiUpdateCompositionRequest
 */
-func (a *CompositionsAPIService) UpdateComposition(ctx context.Context, id string) ApiUpdateComposition_0Request {
-	return ApiUpdateComposition_0Request{
+func (a *CompositionsAPIService) UpdateComposition(ctx context.Context, id string) ApiUpdateCompositionRequest {
+	return ApiUpdateCompositionRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -6260,13 +6624,13 @@ func (a *CompositionsAPIService) UpdateComposition(ctx context.Context, id strin
 }
 
 // Execute executes the request
-//  @return CreateCompositionFromWidget201Response
-func (a *CompositionsAPIService) UpdateCompositionExecute(r ApiUpdateComposition_0Request) (*CreateCompositionFromWidget201Response, *http.Response, error) {
+//  @return CompositionResponse
+func (a *CompositionsAPIService) UpdateCompositionExecute(r ApiUpdateCompositionRequest) (*CompositionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateCompositionFromWidget201Response
+		localVarReturnValue  *CompositionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.UpdateComposition")
@@ -6424,7 +6788,373 @@ func (a *CompositionsAPIService) UpdateCompositionExecute(r ApiUpdateComposition
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiValidateCompositionContent_0Request struct {
+type ApiUpdateCompositionDatabaseRecordRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	table string
+	recordId string
+	idempotencyKey *string
+	body *map[string]interface{}
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
+func (r ApiUpdateCompositionDatabaseRecordRequest) IdempotencyKey(idempotencyKey string) ApiUpdateCompositionDatabaseRecordRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiUpdateCompositionDatabaseRecordRequest) Body(body map[string]interface{}) ApiUpdateCompositionDatabaseRecordRequest {
+	r.body = &body
+	return r
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiUpdateCompositionDatabaseRecordRequest) XManagedUserId(xManagedUserId string) ApiUpdateCompositionDatabaseRecordRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiUpdateCompositionDatabaseRecordRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateCompositionDatabaseRecordRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiUpdateCompositionDatabaseRecordRequest) Execute() (*CompositionDatabaseRecordResponse, *http.Response, error) {
+	return r.ApiService.UpdateCompositionDatabaseRecordExecute(r)
+}
+
+/*
+UpdateCompositionDatabaseRecord Update Record In Composition Database
+
+Updates a specific record in one of the composition's tables. Only the composition's own tables (made from its `databaseSchema` or from the tables its widget declares) can be reached; any other table name answers `404`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id ID of the composition
+ @param table Name of the database table
+ @param recordId ID of the record to update
+ @return ApiUpdateCompositionDatabaseRecordRequest
+*/
+func (a *CompositionsAPIService) UpdateCompositionDatabaseRecord(ctx context.Context, id string, table string, recordId string) ApiUpdateCompositionDatabaseRecordRequest {
+	return ApiUpdateCompositionDatabaseRecordRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+		table: table,
+		recordId: recordId,
+	}
+}
+
+// Execute executes the request
+//  @return CompositionDatabaseRecordResponse
+func (a *CompositionsAPIService) UpdateCompositionDatabaseRecordExecute(r ApiUpdateCompositionDatabaseRecordRequest) (*CompositionDatabaseRecordResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CompositionDatabaseRecordResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.UpdateCompositionDatabaseRecord")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/database/{table}/{recordId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"recordId"+"}", url.PathEscape(parameterValueToString(r.recordId, "recordId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.idempotencyKey == nil {
+		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
+	}
+	if strlen(*r.idempotencyKey) < 8 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
+	}
+	if strlen(*r.idempotencyKey) > 50 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
+	}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.body
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateCompositionStatusRequest struct {
+	ctx context.Context
+	ApiService *CompositionsAPIService
+	id string
+	idempotencyKey *string
+	updateCompositionStatusRequest *UpdateCompositionStatusRequest
+	xManagedUserId *string
+	xManagedUserExternalId *string
+}
+
+// Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
+func (r ApiUpdateCompositionStatusRequest) IdempotencyKey(idempotencyKey string) ApiUpdateCompositionStatusRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiUpdateCompositionStatusRequest) UpdateCompositionStatusRequest(updateCompositionStatusRequest UpdateCompositionStatusRequest) ApiUpdateCompositionStatusRequest {
+	r.updateCompositionStatusRequest = &updateCompositionStatusRequest
+	return r
+}
+
+// The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiUpdateCompositionStatusRequest) XManagedUserId(xManagedUserId string) ApiUpdateCompositionStatusRequest {
+	r.xManagedUserId = &xManagedUserId
+	return r
+}
+
+// Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
+func (r ApiUpdateCompositionStatusRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiUpdateCompositionStatusRequest {
+	r.xManagedUserExternalId = &xManagedUserExternalId
+	return r
+}
+
+func (r ApiUpdateCompositionStatusRequest) Execute() (*CompositionResponse, *http.Response, error) {
+	return r.ApiService.UpdateCompositionStatusExecute(r)
+}
+
+/*
+UpdateCompositionStatus Update Composition Status
+
+Updates the status of a specific composition.
+
+The `Idempotency-Key` header is required (`400` without it). Send the same key when you retry.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id Composition ID
+ @return ApiUpdateCompositionStatusRequest
+*/
+func (a *CompositionsAPIService) UpdateCompositionStatus(ctx context.Context, id string) ApiUpdateCompositionStatusRequest {
+	return ApiUpdateCompositionStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CompositionResponse
+func (a *CompositionsAPIService) UpdateCompositionStatusExecute(r ApiUpdateCompositionStatusRequest) (*CompositionResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CompositionResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CompositionsAPIService.UpdateCompositionStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/compositions/{id}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.idempotencyKey == nil {
+		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
+	}
+	if strlen(*r.idempotencyKey) < 8 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have at least 8 elements")
+	}
+	if strlen(*r.idempotencyKey) > 50 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 50 elements")
+	}
+	if r.updateCompositionStatusRequest == nil {
+		return localVarReturnValue, nil, reportError("updateCompositionStatusRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	if r.xManagedUserId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-Id", r.xManagedUserId, "simple", "")
+	}
+	if r.xManagedUserExternalId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Managed-User-External-Id", r.xManagedUserExternalId, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.updateCompositionStatusRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiValidateCompositionContentRequest struct {
 	ctx context.Context
 	ApiService *CompositionsAPIService
 	id string
@@ -6435,43 +7165,43 @@ type ApiValidateCompositionContent_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiValidateCompositionContent_0Request) IdempotencyKey(idempotencyKey string) ApiValidateCompositionContent_0Request {
+func (r ApiValidateCompositionContentRequest) IdempotencyKey(idempotencyKey string) ApiValidateCompositionContentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiValidateCompositionContent_0Request) RequestBody(requestBody map[string]interface{}) ApiValidateCompositionContent_0Request {
+func (r ApiValidateCompositionContentRequest) RequestBody(requestBody map[string]interface{}) ApiValidateCompositionContentRequest {
 	r.requestBody = &requestBody
 	return r
 }
 
 // The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiValidateCompositionContent_0Request) XManagedUserId(xManagedUserId string) ApiValidateCompositionContent_0Request {
+func (r ApiValidateCompositionContentRequest) XManagedUserId(xManagedUserId string) ApiValidateCompositionContentRequest {
 	r.xManagedUserId = &xManagedUserId
 	return r
 }
 
 // Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user.
-func (r ApiValidateCompositionContent_0Request) XManagedUserExternalId(xManagedUserExternalId string) ApiValidateCompositionContent_0Request {
+func (r ApiValidateCompositionContentRequest) XManagedUserExternalId(xManagedUserExternalId string) ApiValidateCompositionContentRequest {
 	r.xManagedUserExternalId = &xManagedUserExternalId
 	return r
 }
 
-func (r ApiValidateCompositionContent_0Request) Execute() (*ValidateCompositionContentResponse, *http.Response, error) {
+func (r ApiValidateCompositionContentRequest) Execute() (*ValidateCompositionContentResponse, *http.Response, error) {
 	return r.ApiService.ValidateCompositionContentExecute(r)
 }
 
 /*
-ValidateCompositionContent_0 Validate Content
+ValidateCompositionContent Validate Content
 
 Checks content against the composition's widget schema without saving it. Send what a content update (`PUT /compositions/{id}/content`) would store, `{ "design": {...}, "content": {...} }`, or the widget's values alone. Each value is checked by the kind of field the widget declares for it: text, a number within the limits of its slider, true or false, one of the choices of a dropdown, a color, a font, the address of an image, a date. The items of the widget's list are checked the same way, and their number against the limits of the list. A value that cannot be what the field holds, or a number outside its range, is an error and `valid` is false. Text longer than the field takes, a number or true/false sent as text, and a name the widget has no field for are warnings, and `valid` stays true. The design is not checked here. Nothing is saved and nothing in the body is changed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the composition
- @return ApiValidateCompositionContent_0Request
+ @return ApiValidateCompositionContentRequest
 */
-func (a *CompositionsAPIService) ValidateCompositionContent(ctx context.Context, id string) ApiValidateCompositionContent_0Request {
-	return ApiValidateCompositionContent_0Request{
+func (a *CompositionsAPIService) ValidateCompositionContent(ctx context.Context, id string) ApiValidateCompositionContentRequest {
+	return ApiValidateCompositionContentRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -6480,7 +7210,7 @@ func (a *CompositionsAPIService) ValidateCompositionContent(ctx context.Context,
 
 // Execute executes the request
 //  @return ValidateCompositionContentResponse
-func (a *CompositionsAPIService) ValidateCompositionContentExecute(r ApiValidateCompositionContent_0Request) (*ValidateCompositionContentResponse, *http.Response, error) {
+func (a *CompositionsAPIService) ValidateCompositionContentExecute(r ApiValidateCompositionContentRequest) (*ValidateCompositionContentResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}

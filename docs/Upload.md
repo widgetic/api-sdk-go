@@ -16,8 +16,9 @@ Name | Type | Description | Notes
 **Source** | **string** | Which part of the product, or which client, uploaded the file. &#x60;widget-visitor-upload&#x60; is a file a visitor sent through a widget&#39;s upload adapter; it cannot be asked for when uploading. | 
 **WidgetId** | Pointer to **NullableString** |  | [optional] 
 **ConversationId** | Pointer to **NullableString** |  | [optional] 
-**ManagedUserId** | Pointer to **NullableString** | The managed user the file was uploaded for, or null when it is the account&#39;s own. List one managed user&#39;s files with the &#x60;managed_user_id&#x60; or &#x60;managed_user_external_id&#x60; query parameter of &#x60;uploadsGet&#x60;. | [optional] 
+**ManagedUserId** | Pointer to **NullableString** | The managed user the file was uploaded for, or null when it is the account&#39;s own. List one managed user&#39;s files with the &#x60;managed_user_id&#x60; or &#x60;managed_user_external_id&#x60; query parameter of &#x60;listUploads&#x60;. | [optional] 
 **Purpose** | Pointer to **NullableString** | Where in the product the partner uses the file, or null when unknown | [optional] 
+**LibraryFolderPath** | Pointer to **NullableString** | The Media Library folder the file belongs to when it is part of the brand kit (for example &#x60;Brand kit/Fonts/Inter&#x60; or &#x60;Brand kit/Logos&#x60;), or null for every other file | [optional] 
 
 ## Methods
 
@@ -408,6 +409,41 @@ HasPurpose returns a boolean if a field has been set.
 `func (o *Upload) UnsetPurpose()`
 
 UnsetPurpose ensures that no value is present for Purpose, not even an explicit nil
+### GetLibraryFolderPath
+
+`func (o *Upload) GetLibraryFolderPath() string`
+
+GetLibraryFolderPath returns the LibraryFolderPath field if non-nil, zero value otherwise.
+
+### GetLibraryFolderPathOk
+
+`func (o *Upload) GetLibraryFolderPathOk() (*string, bool)`
+
+GetLibraryFolderPathOk returns a tuple with the LibraryFolderPath field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLibraryFolderPath
+
+`func (o *Upload) SetLibraryFolderPath(v string)`
+
+SetLibraryFolderPath sets LibraryFolderPath field to given value.
+
+### HasLibraryFolderPath
+
+`func (o *Upload) HasLibraryFolderPath() bool`
+
+HasLibraryFolderPath returns a boolean if a field has been set.
+
+### SetLibraryFolderPathNil
+
+`func (o *Upload) SetLibraryFolderPathNil(b bool)`
+
+ SetLibraryFolderPathNil sets the value for LibraryFolderPath to be an explicit nil
+
+### UnsetLibraryFolderPath
+`func (o *Upload) UnsetLibraryFolderPath()`
+
+UnsetLibraryFolderPath ensures that no value is present for LibraryFolderPath, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

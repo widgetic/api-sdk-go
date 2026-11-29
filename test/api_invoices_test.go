@@ -28,7 +28,7 @@ func Test_widgetic_InvoicesAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.InvoicesAPI.GetInvoicesByPartnerId_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.InvoicesAPI.GetInvoicesByPartnerId(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

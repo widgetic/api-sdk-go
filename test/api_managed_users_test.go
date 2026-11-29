@@ -29,7 +29,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 		var id string
 		var key string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.CopyPresetForManagedUser_0(context.Background(), id, key).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.CopyPresetForManagedUser(context.Background(), id, key).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -44,7 +44,19 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 		var id string
 		var key string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateCompositionFromPreset_0(context.Background(), id, key).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateCompositionFromPreset(context.Background(), id, key).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ManagedUsersAPIService CreateManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateManagedUser(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -58,19 +70,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateManagedUserEditorSession_0(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ManagedUsersAPIService CreateManagedUser", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateManagedUser_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.CreateManagedUserEditorSession(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -84,7 +84,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.DeleteManagedUser_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.DeleteManagedUser(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -96,7 +96,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetAllManagedUsers_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetAllManagedUsers(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -110,7 +110,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserById_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserById(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -124,7 +124,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserDesignDefaults_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserDesignDefaults(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -138,7 +138,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserLimits_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserLimits(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -152,7 +152,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserStorageUsage_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserStorageUsage(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -166,7 +166,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserUsage_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUserUsage(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -180,7 +180,21 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var managerId string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId_0(context.Background(), managerId).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId(context.Background(), managerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ManagedUsersAPIService ListManagedUserEntries", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.ManagedUsersAPI.ListManagedUserEntries(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -195,7 +209,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 		var id string
 		var sessionId string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSession_0(context.Background(), id, sessionId).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSession(context.Background(), id, sessionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -209,7 +223,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSessions_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSessions(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -223,7 +237,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.SetManagedUserDesignDefaults_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.SetManagedUserDesignDefaults(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -237,7 +251,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.SetManagedUserLimits_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.SetManagedUserLimits(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -251,7 +265,7 @@ func Test_widgetic_ManagedUsersAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.ManagedUsersAPI.UpdateManagedUser_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.ManagedUsersAPI.UpdateManagedUser(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

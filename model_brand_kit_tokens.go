@@ -19,10 +19,12 @@ import (
 // checks if the BrandKitTokens type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BrandKitTokens{}
 
-// BrandKitTokens Colors, fonts by role, spacing and corner radii of a Brand Kit.
+// BrandKitTokens Colors, fonts by role, text styles, spacing and corner radii of a Brand Kit.
 type BrandKitTokens struct {
 	Colors []BrandColor `json:"colors"`
 	Fonts BrandKitTokensFonts `json:"fonts"`
+	// The owner's text styles (family, weight and size). When there are some, they are what every widget made with the kit is told about type and the fonts by role are not used; with none, the fonts by role apply. A font file that is deleted takes the text styles made from it with it. Left out when the kit has none.
+	TextStyles []BrandTextStyle `json:"textStyles,omitempty"`
 	Spacing BrandSpacing `json:"spacing"`
 	// The kit owner's own style notes, taken into account in every widget made with the kit, for example \"Use the dark color as the background always and the light color for titles\". They are about how a widget looks and never about what it holds, and what a request names itself wins over them. Left out, Widgetic's default note applies (\"Widget backgrounds to be white whenever possible.\"); an empty string means none.
 	Instructions *string `json:"instructions,omitempty"`
@@ -98,6 +100,38 @@ func (o *BrandKitTokens) SetFonts(v BrandKitTokensFonts) {
 	o.Fonts = v
 }
 
+// GetTextStyles returns the TextStyles field value if set, zero value otherwise.
+func (o *BrandKitTokens) GetTextStyles() []BrandTextStyle {
+	if o == nil || IsNil(o.TextStyles) {
+		var ret []BrandTextStyle
+		return ret
+	}
+	return o.TextStyles
+}
+
+// GetTextStylesOk returns a tuple with the TextStyles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BrandKitTokens) GetTextStylesOk() ([]BrandTextStyle, bool) {
+	if o == nil || IsNil(o.TextStyles) {
+		return nil, false
+	}
+	return o.TextStyles, true
+}
+
+// HasTextStyles returns a boolean if a field has been set.
+func (o *BrandKitTokens) HasTextStyles() bool {
+	if o != nil && !IsNil(o.TextStyles) {
+		return true
+	}
+
+	return false
+}
+
+// SetTextStyles gets a reference to the given []BrandTextStyle and assigns it to the TextStyles field.
+func (o *BrandKitTokens) SetTextStyles(v []BrandTextStyle) {
+	o.TextStyles = v
+}
+
 // GetSpacing returns the Spacing field value
 func (o *BrandKitTokens) GetSpacing() BrandSpacing {
 	if o == nil {
@@ -166,6 +200,9 @@ func (o BrandKitTokens) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["colors"] = o.Colors
 	toSerialize["fonts"] = o.Fonts
+	if !IsNil(o.TextStyles) {
+		toSerialize["textStyles"] = o.TextStyles
+	}
 	toSerialize["spacing"] = o.Spacing
 	if !IsNil(o.Instructions) {
 		toSerialize["instructions"] = o.Instructions

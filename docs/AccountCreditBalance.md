@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **UserId** | Pointer to **string** |  | [optional] 
-**Balance** | Pointer to **float32** | Credits the account holds | [optional] 
+**Balance** | Pointer to **float32** | Credits the account holds in the workspace the request acts in | [optional] 
 **ReservedBalance** | Pointer to **float32** | Credits committed to an operation that is still running. They cannot be spent, so what a new operation can use is &#x60;balance - reservedBalance&#x60;.  | [optional] 
 **LastUpdated** | Pointer to **time.Time** |  | [optional] 
 

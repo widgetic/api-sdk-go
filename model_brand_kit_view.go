@@ -31,7 +31,7 @@ type BrandKitView struct {
 	FigmaSource *BrandKitFigmaSource `json:"figmaSource,omitempty"`
 	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
 	UpdatedBy NullableString `json:"updatedBy,omitempty"`
-	// Things worth fixing in the saved colors, such as a text color that is hard to read on the background. The kit is saved either way.
+	// Things worth fixing in the saved kit, such as a text color that is hard to read on the background, or fonts by role that are not used because the kit has text styles. The kit is saved either way.
 	Warnings []string `json:"warnings,omitempty"`
 }
 

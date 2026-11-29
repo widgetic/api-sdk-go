@@ -29,21 +29,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ArchiveWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WorkflowsAPIService CreateWorkspaceWorkflowFromPreset", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var workspaceId string
-
-		resp, httpRes, err := apiClient.WorkflowsAPI.CreateWorkspaceWorkflowFromPreset_0(context.Background(), workspaceId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ArchiveWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -57,7 +43,21 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 
 		var workspaceId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.CreateWorkspaceWorkflow_0(context.Background(), workspaceId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.CreateWorkspaceWorkflow(context.Background(), workspaceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WorkflowsAPIService CreateWorkspaceWorkflowFromPreset", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var workspaceId string
+
+		resp, httpRes, err := apiClient.WorkflowsAPI.CreateWorkspaceWorkflowFromPreset(context.Background(), workspaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -72,7 +72,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.DeleteWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.DeleteWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -87,7 +87,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.DiscardWorkspaceWorkflowChanges_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.DiscardWorkspaceWorkflowChanges(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -102,7 +102,22 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.DuplicateWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.DuplicateWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WorkflowsAPIService GetWorkspaceWorkflow", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var workspaceId string
+		var workflowId string
+
+		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -117,7 +132,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflowStats_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflowStats(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -133,36 +148,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workflowId string
 		var versionId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflowVersion_0(context.Background(), workspaceId, workflowId, versionId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WorkflowsAPIService GetWorkspaceWorkflow", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var workspaceId string
-		var workflowId string
-
-		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WorkflowsAPIService ListPartnerWorkflowPresets", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var partnerId string
-
-		resp, httpRes, err := apiClient.WorkflowsAPI.ListPartnerWorkflowPresets_1(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.GetWorkspaceWorkflowVersion(context.Background(), workspaceId, workflowId, versionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -176,7 +162,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 
 		var workspaceId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowCompositionOptions_0(context.Background(), workspaceId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowCompositionOptions(context.Background(), workspaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -190,7 +176,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 
 		var workspaceId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowPresets_0(context.Background(), workspaceId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowPresets(context.Background(), workspaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -205,7 +191,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowVersions_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflowVersions(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -219,7 +205,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 
 		var workspaceId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflows_0(context.Background(), workspaceId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ListWorkspaceWorkflows(context.Background(), workspaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -234,7 +220,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.PauseWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.PauseWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -249,22 +235,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.PublishWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WorkflowsAPIService RemovePartnerWorkflowPreset", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var partnerId string
-		var key string
-
-		resp, httpRes, err := apiClient.WorkflowsAPI.RemovePartnerWorkflowPreset_1(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.PublishWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -280,7 +251,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workflowId string
 		var versionId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.RestoreWorkspaceWorkflowVersion_0(context.Background(), workspaceId, workflowId, versionId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.RestoreWorkspaceWorkflowVersion(context.Background(), workspaceId, workflowId, versionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -295,7 +266,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.ResumeWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.ResumeWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -310,22 +281,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.SaveWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WorkflowsAPIService SetPartnerWorkflowPreset", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var partnerId string
-		var key string
-
-		resp, httpRes, err := apiClient.WorkflowsAPI.SetPartnerWorkflowPreset_1(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.SaveWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -340,7 +296,7 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workspaceId string
 		var workflowId string
 
-		resp, httpRes, err := apiClient.WorkflowsAPI.UnarchiveWorkspaceWorkflow_0(context.Background(), workspaceId, workflowId).Execute()
+		resp, httpRes, err := apiClient.WorkflowsAPI.UnarchiveWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

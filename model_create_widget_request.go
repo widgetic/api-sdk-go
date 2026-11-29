@@ -35,9 +35,9 @@ type CreateWidgetRequest struct {
 	CanvasId *string `json:"canvasId,omitempty"`
 	// Project to file the widget in. You must be able to edit the project.
 	ProjectId *string `json:"projectId,omitempty"`
-	// Organization the widget belongs to. You must be a member who may create widgets there.
+	// The workspace the widget belongs to. You must be a member who may create widgets there. Leave it out and the widget goes where its project is, or, when it names no project, in the workspace your key, your connection or your workspace switcher is working in. Naming a project of one workspace and the id of another is refused (400).
 	OrganizationId *string `json:"organizationId,omitempty"`
-	// Whether the widget lives in your personal workspace or in an organization's.
+	// Always `organization`: every widget lives in a workspace, and there is no personal workspace any more. May be left out.
 	WorkspaceType *string `json:"workspaceType,omitempty"`
 	// Make the widget for one of your managed users, by Widgetic's id for the user. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The widget stays in your account; the tag lets you list one user's widgets and keeps it out of the others' lists. It is set here and does not change afterwards.
 	ManagedUserId *string `json:"managedUserId,omitempty"`

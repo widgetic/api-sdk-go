@@ -28,7 +28,7 @@ func Test_widgetic_EntitlementsAPIService(t *testing.T) {
 
 		var managedUserId string
 
-		resp, httpRes, err := apiClient.EntitlementsAPI.GetManagedUserEntitlements_0(context.Background(), managedUserId).Execute()
+		resp, httpRes, err := apiClient.EntitlementsAPI.GetManagedUserEntitlements(context.Background(), managedUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -42,7 +42,7 @@ func Test_widgetic_EntitlementsAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.EntitlementsAPI.GetPartnerEntitlements_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.EntitlementsAPI.GetPartnerEntitlements(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

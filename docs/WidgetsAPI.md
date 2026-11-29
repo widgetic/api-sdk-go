@@ -4,16 +4,16 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateCompositionFromWidget_0**](WidgetsAPI.md#CreateCompositionFromWidget_0) | **Post** /widgets/{id}/composition | Create a composition for a widget in one call
-[**CreateWidget_0**](WidgetsAPI.md#CreateWidget_0) | **Post** /widgets | Create Widget
-[**GetWidgetsBatch_0**](WidgetsAPI.md#GetWidgetsBatch_0) | **Post** /widgets/batch | Get Widgets Batch
-[**GetWidgets_0**](WidgetsAPI.md#GetWidgets_0) | **Get** /widgets | List Widgets
+[**CreateCompositionFromWidget**](WidgetsAPI.md#CreateCompositionFromWidget) | **Post** /widgets/{id}/composition | Create a composition for a widget in one call
+[**CreateWidget**](WidgetsAPI.md#CreateWidget) | **Post** /widgets | Create Widget
+[**GetWidgets**](WidgetsAPI.md#GetWidgets) | **Get** /widgets | List Widgets
+[**GetWidgetsBatch**](WidgetsAPI.md#GetWidgetsBatch) | **Post** /widgets/batch | Get Widgets Batch
 
 
 
-## CreateCompositionFromWidget_0
+## CreateCompositionFromWidget
 
-> CreateCompositionFromWidget201Response CreateCompositionFromWidget_0(ctx, id).IdempotencyKey(idempotencyKey).CreateCompositionFromWidgetRequest(createCompositionFromWidgetRequest).Execute()
+> CompositionResponse CreateCompositionFromWidget(ctx, id).IdempotencyKey(idempotencyKey).CreateCompositionFromWidgetRequest(createCompositionFromWidgetRequest).Execute()
 
 Create a composition for a widget in one call
 
@@ -38,13 +38,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WidgetsAPI.CreateCompositionFromWidget_0(context.Background(), id).IdempotencyKey(idempotencyKey).CreateCompositionFromWidgetRequest(createCompositionFromWidgetRequest).Execute()
+	resp, r, err := apiClient.WidgetsAPI.CreateCompositionFromWidget(context.Background(), id).IdempotencyKey(idempotencyKey).CreateCompositionFromWidgetRequest(createCompositionFromWidgetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.CreateCompositionFromWidget_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.CreateCompositionFromWidget``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateCompositionFromWidget_0`: CreateCompositionFromWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.CreateCompositionFromWidget_0`: %v\n", resp)
+	// response from `CreateCompositionFromWidget`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.CreateCompositionFromWidget`: %v\n", resp)
 }
 ```
 
@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionFromWidget201Response**](CreateCompositionFromWidget201Response.md)
+[**CompositionResponse**](CompositionResponse.md)
 
 ### Authorization
 
@@ -85,9 +85,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateWidget_0
+## CreateWidget
 
-> CreateWidget201Response CreateWidget_0(ctx).IdempotencyKey(idempotencyKey).CreateWidgetRequest(createWidgetRequest).Execute()
+> CreateWidget201Response CreateWidget(ctx).IdempotencyKey(idempotencyKey).CreateWidgetRequest(createWidgetRequest).Execute()
 
 Create Widget
 
@@ -111,13 +111,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WidgetsAPI.CreateWidget_0(context.Background()).IdempotencyKey(idempotencyKey).CreateWidgetRequest(createWidgetRequest).Execute()
+	resp, r, err := apiClient.WidgetsAPI.CreateWidget(context.Background()).IdempotencyKey(idempotencyKey).CreateWidgetRequest(createWidgetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.CreateWidget_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.CreateWidget``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateWidget_0`: CreateWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.CreateWidget_0`: %v\n", resp)
+	// response from `CreateWidget`: CreateWidget201Response
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.CreateWidget`: %v\n", resp)
 }
 ```
 
@@ -153,75 +153,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetWidgetsBatch_0
+## GetWidgets
 
-> GetWidgetsBatchResponse GetWidgetsBatch_0(ctx).GetWidgetsBatchRequest(getWidgetsBatchRequest).Execute()
-
-Get Widgets Batch
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	getWidgetsBatchRequest := *openapiclient.NewGetWidgetsBatchRequest([]string{"WidgetIds_example"}) // GetWidgetsBatchRequest | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WidgetsAPI.GetWidgetsBatch_0(context.Background()).GetWidgetsBatchRequest(getWidgetsBatchRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.GetWidgetsBatch_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetWidgetsBatch_0`: GetWidgetsBatchResponse
-	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.GetWidgetsBatch_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetWidgetsBatchRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **getWidgetsBatchRequest** | [**GetWidgetsBatchRequest**](GetWidgetsBatchRequest.md) |  | 
-
-### Return type
-
-[**GetWidgetsBatchResponse**](GetWidgetsBatchResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetWidgets_0
-
-> GetWidgets200Response GetWidgets_0(ctx).Page(page).Size(size).CanvasId(canvasId).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+> GetWidgets200Response GetWidgets(ctx).Page(page).Size(size).CanvasId(canvasId).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 
 List Widgets
 
@@ -248,13 +182,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WidgetsAPI.GetWidgets_0(context.Background()).Page(page).Size(size).CanvasId(canvasId).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+	resp, r, err := apiClient.WidgetsAPI.GetWidgets(context.Background()).Page(page).Size(size).CanvasId(canvasId).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.GetWidgets_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.GetWidgets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetWidgets_0`: GetWidgets200Response
-	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.GetWidgets_0`: %v\n", resp)
+	// response from `GetWidgets`: GetWidgets200Response
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.GetWidgets`: %v\n", resp)
 }
 ```
 
@@ -286,6 +220,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetWidgetsBatch
+
+> GetWidgetsBatchResponse GetWidgetsBatch(ctx).GetWidgetsBatchRequest(getWidgetsBatchRequest).Execute()
+
+Get Widgets Batch
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	getWidgetsBatchRequest := *openapiclient.NewGetWidgetsBatchRequest([]string{"WidgetIds_example"}) // GetWidgetsBatchRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WidgetsAPI.GetWidgetsBatch(context.Background()).GetWidgetsBatchRequest(getWidgetsBatchRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.GetWidgetsBatch``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetWidgetsBatch`: GetWidgetsBatchResponse
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.GetWidgetsBatch`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWidgetsBatchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **getWidgetsBatchRequest** | [**GetWidgetsBatchRequest**](GetWidgetsBatchRequest.md) |  | 
+
+### Return type
+
+[**GetWidgetsBatchResponse**](GetWidgetsBatchResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -4,97 +4,21 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AddPersonalWorkspaceDomain_0**](UsersAPI.md#AddPersonalWorkspaceDomain_0) | **Post** /users/{id}/workspace/domains | Allow a website to show your widgets
-[**ConfirmUserAdapterConnection_0**](UsersAPI.md#ConfirmUserAdapterConnection_0) | **Post** /users/{userId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm an adapter address with the code that was emailed to it
-[**CreateUserApiKey_0**](UsersAPI.md#CreateUserApiKey_0) | **Post** /users/{id}/keys | Create an API key
-[**DeletePersonalWorkspaceDomain_0**](UsersAPI.md#DeletePersonalWorkspaceDomain_0) | **Delete** /users/{id}/workspace/domains/{domainId} | Stop allowing a website to show your widgets
-[**DeleteUserApiKey_0**](UsersAPI.md#DeleteUserApiKey_0) | **Delete** /users/{id}/keys/{keyId} | Delete an API key
-[**GetPersonalWorkspaceDomains_0**](UsersAPI.md#GetPersonalWorkspaceDomains_0) | **Get** /users/{id}/workspace/domains | List the websites allowed to show your widgets
-[**GetUserAdapterConnections_0**](UsersAPI.md#GetUserAdapterConnections_0) | **Get** /users/{userId}/adapter-connections | See which adapter keys an account has connected
-[**GetUserApiKeyUsageLogs_0**](UsersAPI.md#GetUserApiKeyUsageLogs_0) | **Get** /users/{id}/api-keys/{keyId}/logs | Read what an API key was used for
-[**GetUserApiKeys_0**](UsersAPI.md#GetUserApiKeys_0) | **Get** /users/{id}/keys | List the API keys of an account
-[**RemoveUserAdapterConnection_0**](UsersAPI.md#RemoveUserAdapterConnection_0) | **Delete** /users/{userId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from an account
-[**SetUserAdapterConnection_0**](UsersAPI.md#SetUserAdapterConnection_0) | **Put** /users/{userId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to an account
-[**UpdatePersonalWorkspaceDomain_0**](UsersAPI.md#UpdatePersonalWorkspaceDomain_0) | **Put** /users/{id}/workspace/domains/{domainId} | Change a website on your list
-[**UpdateUserApiKey_0**](UsersAPI.md#UpdateUserApiKey_0) | **Put** /users/{id}/keys/{keyId} | Rename an API key, or switch it off or on
+[**ConfirmUserAdapterConnection**](UsersAPI.md#ConfirmUserAdapterConnection) | **Post** /users/{userId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm an adapter address with the code that was emailed to it
+[**CreateUserApiKey**](UsersAPI.md#CreateUserApiKey) | **Post** /users/{id}/keys | Create an API key
+[**DeleteUserApiKey**](UsersAPI.md#DeleteUserApiKey) | **Delete** /users/{id}/keys/{keyId} | Delete an API key
+[**GetUserAdapterConnections**](UsersAPI.md#GetUserAdapterConnections) | **Get** /users/{userId}/adapter-connections | See which adapter keys an account has connected
+[**GetUserApiKeyUsageLogs**](UsersAPI.md#GetUserApiKeyUsageLogs) | **Get** /users/{id}/api-keys/{keyId}/logs | Read what an API key was used for
+[**GetUserApiKeys**](UsersAPI.md#GetUserApiKeys) | **Get** /users/{id}/keys | List the API keys of an account
+[**RemoveUserAdapterConnection**](UsersAPI.md#RemoveUserAdapterConnection) | **Delete** /users/{userId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from an account
+[**SetUserAdapterConnection**](UsersAPI.md#SetUserAdapterConnection) | **Put** /users/{userId}/adapter-connections/{adapterId}/{credentialKey} | Connect an adapter key to an account
+[**UpdateUserApiKey**](UsersAPI.md#UpdateUserApiKey) | **Put** /users/{id}/keys/{keyId} | Rename an API key, or switch it off or on
 
 
 
-## AddPersonalWorkspaceDomain_0
+## ConfirmUserAdapterConnection
 
-> PersonalWorkspaceDomainResultResponse AddPersonalWorkspaceDomain_0(ctx, id).AddDomainRequest(addDomainRequest).Execute()
-
-Allow a website to show your widgets
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The account the list belongs to. For your own, your own user id
-	addDomainRequest := *openapiclient.NewAddDomainRequest("example.com") // AddDomainRequest | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.AddPersonalWorkspaceDomain_0(context.Background(), id).AddDomainRequest(addDomainRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.AddPersonalWorkspaceDomain_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `AddPersonalWorkspaceDomain_0`: PersonalWorkspaceDomainResultResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.AddPersonalWorkspaceDomain_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The account the list belongs to. For your own, your own user id | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiAddPersonalWorkspaceDomainRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **addDomainRequest** | [**AddDomainRequest**](AddDomainRequest.md) |  | 
-
-### Return type
-
-[**PersonalWorkspaceDomainResultResponse**](PersonalWorkspaceDomainResultResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ConfirmUserAdapterConnection_0
-
-> SetUserAdapterConnection200Response ConfirmUserAdapterConnection_0(ctx, userId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
+> AdapterConnectionResponse ConfirmUserAdapterConnection(ctx, userId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
 
 Confirm an adapter address with the code that was emailed to it
 
@@ -120,13 +44,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.ConfirmUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
+	resp, r, err := apiClient.UsersAPI.ConfirmUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.ConfirmUserAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.ConfirmUserAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ConfirmUserAdapterConnection_0`: SetUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.ConfirmUserAdapterConnection_0`: %v\n", resp)
+	// response from `ConfirmUserAdapterConnection`: AdapterConnectionResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.ConfirmUserAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -154,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SetUserAdapterConnection200Response**](SetUserAdapterConnection200Response.md)
+[**AdapterConnectionResponse**](AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -170,9 +94,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateUserApiKey_0
+## CreateUserApiKey
 
-> CreatedUserApiKeyResponse CreateUserApiKey_0(ctx, id).IdempotencyKey(idempotencyKey).CreateUserApiKeyRequest(createUserApiKeyRequest).Execute()
+> CreatedUserApiKeyResponse CreateUserApiKey(ctx, id).IdempotencyKey(idempotencyKey).CreateUserApiKeyRequest(createUserApiKeyRequest).Execute()
 
 Create an API key
 
@@ -197,13 +121,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.CreateUserApiKey_0(context.Background(), id).IdempotencyKey(idempotencyKey).CreateUserApiKeyRequest(createUserApiKeyRequest).Execute()
+	resp, r, err := apiClient.UsersAPI.CreateUserApiKey(context.Background(), id).IdempotencyKey(idempotencyKey).CreateUserApiKeyRequest(createUserApiKeyRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.CreateUserApiKey_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.CreateUserApiKey``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateUserApiKey_0`: CreatedUserApiKeyResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.CreateUserApiKey_0`: %v\n", resp)
+	// response from `CreateUserApiKey`: CreatedUserApiKeyResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.CreateUserApiKey`: %v\n", resp)
 }
 ```
 
@@ -244,82 +168,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeletePersonalWorkspaceDomain_0
+## DeleteUserApiKey
 
-> DeletePersonalWorkspaceDomainResponse DeletePersonalWorkspaceDomain_0(ctx, id, domainId).Execute()
-
-Stop allowing a website to show your widgets
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The account the list belongs to. For your own, your own user id
-	domainId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The `id` of the entry, as the list shows it
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.DeletePersonalWorkspaceDomain_0(context.Background(), id, domainId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.DeletePersonalWorkspaceDomain_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeletePersonalWorkspaceDomain_0`: DeletePersonalWorkspaceDomainResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.DeletePersonalWorkspaceDomain_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The account the list belongs to. For your own, your own user id | 
-**domainId** | **string** | The &#x60;id&#x60; of the entry, as the list shows it | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeletePersonalWorkspaceDomainRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**DeletePersonalWorkspaceDomainResponse**](DeletePersonalWorkspaceDomainResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## DeleteUserApiKey_0
-
-> DeleteUserApiKeyResponse DeleteUserApiKey_0(ctx, id, keyId).Execute()
+> DeleteUserApiKeyResponse DeleteUserApiKey(ctx, id, keyId).Execute()
 
 Delete an API key
 
@@ -343,13 +194,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.DeleteUserApiKey_0(context.Background(), id, keyId).Execute()
+	resp, r, err := apiClient.UsersAPI.DeleteUserApiKey(context.Background(), id, keyId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.DeleteUserApiKey_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.DeleteUserApiKey``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteUserApiKey_0`: DeleteUserApiKeyResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.DeleteUserApiKey_0`: %v\n", resp)
+	// response from `DeleteUserApiKey`: DeleteUserApiKeyResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.DeleteUserApiKey`: %v\n", resp)
 }
 ```
 
@@ -390,79 +241,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPersonalWorkspaceDomains_0
+## GetUserAdapterConnections
 
-> GetPersonalWorkspaceDomains200Response GetPersonalWorkspaceDomains_0(ctx, id).Execute()
-
-List the websites allowed to show your widgets
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The account the list belongs to. For your own, your own user id
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.GetPersonalWorkspaceDomains_0(context.Background(), id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetPersonalWorkspaceDomains_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetPersonalWorkspaceDomains_0`: GetPersonalWorkspaceDomains200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetPersonalWorkspaceDomains_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The account the list belongs to. For your own, your own user id | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetPersonalWorkspaceDomainsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**GetPersonalWorkspaceDomains200Response**](GetPersonalWorkspaceDomains200Response.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetUserAdapterConnections_0
-
-> GetUserAdapterConnections200Response GetUserAdapterConnections_0(ctx, userId).Execute()
+> AdapterConnectionListResponse GetUserAdapterConnections(ctx, userId).Execute()
 
 See which adapter keys an account has connected
 
@@ -485,13 +266,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.GetUserAdapterConnections_0(context.Background(), userId).Execute()
+	resp, r, err := apiClient.UsersAPI.GetUserAdapterConnections(context.Background(), userId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserAdapterConnections_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserAdapterConnections``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetUserAdapterConnections_0`: GetUserAdapterConnections200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserAdapterConnections_0`: %v\n", resp)
+	// response from `GetUserAdapterConnections`: AdapterConnectionListResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserAdapterConnections`: %v\n", resp)
 }
 ```
 
@@ -514,7 +295,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetUserAdapterConnections200Response**](GetUserAdapterConnections200Response.md)
+[**AdapterConnectionListResponse**](AdapterConnectionListResponse.md)
 
 ### Authorization
 
@@ -530,9 +311,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetUserApiKeyUsageLogs_0
+## GetUserApiKeyUsageLogs
 
-> GetUserApiKeyUsageLogsResponse GetUserApiKeyUsageLogs_0(ctx, id, keyId).Limit(limit).Execute()
+> GetUserApiKeyUsageLogsResponse GetUserApiKeyUsageLogs(ctx, id, keyId).Limit(limit).Execute()
 
 Read what an API key was used for
 
@@ -557,13 +338,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.GetUserApiKeyUsageLogs_0(context.Background(), id, keyId).Limit(limit).Execute()
+	resp, r, err := apiClient.UsersAPI.GetUserApiKeyUsageLogs(context.Background(), id, keyId).Limit(limit).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserApiKeyUsageLogs_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserApiKeyUsageLogs``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetUserApiKeyUsageLogs_0`: GetUserApiKeyUsageLogsResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserApiKeyUsageLogs_0`: %v\n", resp)
+	// response from `GetUserApiKeyUsageLogs`: GetUserApiKeyUsageLogsResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserApiKeyUsageLogs`: %v\n", resp)
 }
 ```
 
@@ -605,9 +386,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetUserApiKeys_0
+## GetUserApiKeys
 
-> GetUserApiKeys200Response GetUserApiKeys_0(ctx, id).Execute()
+> GetUserApiKeys200Response GetUserApiKeys(ctx, id).Execute()
 
 List the API keys of an account
 
@@ -630,13 +411,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.GetUserApiKeys_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.UsersAPI.GetUserApiKeys(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserApiKeys_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetUserApiKeys``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetUserApiKeys_0`: GetUserApiKeys200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserApiKeys_0`: %v\n", resp)
+	// response from `GetUserApiKeys`: GetUserApiKeys200Response
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetUserApiKeys`: %v\n", resp)
 }
 ```
 
@@ -675,9 +456,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemoveUserAdapterConnection_0
+## RemoveUserAdapterConnection
 
-> RemoveUserAdapterConnection200Response RemoveUserAdapterConnection_0(ctx, userId, adapterId, credentialKey).Execute()
+> AdapterConnectionRemovalResponse RemoveUserAdapterConnection(ctx, userId, adapterId, credentialKey).Execute()
 
 Remove an adapter key from an account
 
@@ -702,13 +483,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.RemoveUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).Execute()
+	resp, r, err := apiClient.UsersAPI.RemoveUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.RemoveUserAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.RemoveUserAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemoveUserAdapterConnection_0`: RemoveUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.RemoveUserAdapterConnection_0`: %v\n", resp)
+	// response from `RemoveUserAdapterConnection`: AdapterConnectionRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.RemoveUserAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -735,7 +516,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**RemoveUserAdapterConnection200Response**](RemoveUserAdapterConnection200Response.md)
+[**AdapterConnectionRemovalResponse**](AdapterConnectionRemovalResponse.md)
 
 ### Authorization
 
@@ -751,9 +532,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetUserAdapterConnection_0
+## SetUserAdapterConnection
 
-> SetUserAdapterConnection200Response SetUserAdapterConnection_0(ctx, userId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
+> AdapterConnectionResponse SetUserAdapterConnection(ctx, userId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
 
 Connect an adapter key to an account
 
@@ -779,13 +560,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.SetUserAdapterConnection_0(context.Background(), userId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
+	resp, r, err := apiClient.UsersAPI.SetUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).SetAdapterConnectionRequest(setAdapterConnectionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.SetUserAdapterConnection_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.SetUserAdapterConnection``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetUserAdapterConnection_0`: SetUserAdapterConnection200Response
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.SetUserAdapterConnection_0`: %v\n", resp)
+	// response from `SetUserAdapterConnection`: AdapterConnectionResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.SetUserAdapterConnection`: %v\n", resp)
 }
 ```
 
@@ -813,7 +594,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SetUserAdapterConnection200Response**](SetUserAdapterConnection200Response.md)
+[**AdapterConnectionResponse**](AdapterConnectionResponse.md)
 
 ### Authorization
 
@@ -829,84 +610,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdatePersonalWorkspaceDomain_0
+## UpdateUserApiKey
 
-> PersonalWorkspaceDomainResultResponse UpdatePersonalWorkspaceDomain_0(ctx, id, domainId).UpdateDomainRequest(updateDomainRequest).Execute()
-
-Change a website on your list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The account the list belongs to. For your own, your own user id
-	domainId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The `id` of the entry, as the list shows it
-	updateDomainRequest := *openapiclient.NewUpdateDomainRequest("example.com") // UpdateDomainRequest | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.UpdatePersonalWorkspaceDomain_0(context.Background(), id, domainId).UpdateDomainRequest(updateDomainRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.UpdatePersonalWorkspaceDomain_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `UpdatePersonalWorkspaceDomain_0`: PersonalWorkspaceDomainResultResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.UpdatePersonalWorkspaceDomain_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The account the list belongs to. For your own, your own user id | 
-**domainId** | **string** | The &#x60;id&#x60; of the entry, as the list shows it | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiUpdatePersonalWorkspaceDomainRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **updateDomainRequest** | [**UpdateDomainRequest**](UpdateDomainRequest.md) |  | 
-
-### Return type
-
-[**PersonalWorkspaceDomainResultResponse**](PersonalWorkspaceDomainResultResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## UpdateUserApiKey_0
-
-> UserApiKeyResponse UpdateUserApiKey_0(ctx, id, keyId).UpdateUserApiKeyRequest(updateUserApiKeyRequest).Execute()
+> UserApiKeyResponse UpdateUserApiKey(ctx, id, keyId).UpdateUserApiKeyRequest(updateUserApiKeyRequest).Execute()
 
 Rename an API key, or switch it off or on
 
@@ -931,13 +637,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UsersAPI.UpdateUserApiKey_0(context.Background(), id, keyId).UpdateUserApiKeyRequest(updateUserApiKeyRequest).Execute()
+	resp, r, err := apiClient.UsersAPI.UpdateUserApiKey(context.Background(), id, keyId).UpdateUserApiKeyRequest(updateUserApiKeyRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.UpdateUserApiKey_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.UpdateUserApiKey``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateUserApiKey_0`: UserApiKeyResponse
-	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.UpdateUserApiKey_0`: %v\n", resp)
+	// response from `UpdateUserApiKey`: UserApiKeyResponse
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.UpdateUserApiKey`: %v\n", resp)
 }
 ```
 

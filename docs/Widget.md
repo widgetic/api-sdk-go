@@ -16,11 +16,14 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **time.Time** | When the widget was created. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | When the widget was last updated. | [optional] 
 **JsPath** | Pointer to **NullableString** | Path to the JavaScript file for this widget. | [optional] 
+**ThumbnailSvg** | Pointer to **NullableString** | A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn. | [optional] 
 **CanvasId** | Pointer to **NullableString** | ID of the canvas associated with this widget. | [optional] 
 **RepoId** | Pointer to **NullableString** | Repository identifier for source code. | [optional] 
 **DatabaseId** | Pointer to **NullableString** | Legacy. The name of a Neon database that an earlier version made for this widget. A widget has no database now (what the visitors of a composition leave is kept in the tables of that composition), so widgets made now have none. | [optional] 
 **Version** | Pointer to **NullableFloat32** | Version number of the widget. | [optional] 
 **LastCommitSha** | Pointer to **NullableString** | Latest Git commit SHA of the widget&#39;s code repository. | [optional] 
+**HasUnpublishedChanges** | Pointer to **bool** | True when the widget was published at least once and the latest saved commit differs from the published commit. Never-published drafts are false. | [optional] 
+**PublishedAt** | Pointer to **NullableTime** | ISO timestamp of the last publish, or null when the widget was never published. | [optional] 
 **OrganizationId** | Pointer to **NullableString** | Organization ID if created in an organization workspace. | [optional] 
 **ProjectFolder** | Pointer to **NullableString** | Project folder reference for organization widgets. | [optional] 
 **WorkspaceType** | Pointer to **NullableString** | Workspace type when created. | [optional] 
@@ -375,6 +378,41 @@ HasJsPath returns a boolean if a field has been set.
 `func (o *Widget) UnsetJsPath()`
 
 UnsetJsPath ensures that no value is present for JsPath, not even an explicit nil
+### GetThumbnailSvg
+
+`func (o *Widget) GetThumbnailSvg() string`
+
+GetThumbnailSvg returns the ThumbnailSvg field if non-nil, zero value otherwise.
+
+### GetThumbnailSvgOk
+
+`func (o *Widget) GetThumbnailSvgOk() (*string, bool)`
+
+GetThumbnailSvgOk returns a tuple with the ThumbnailSvg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetThumbnailSvg
+
+`func (o *Widget) SetThumbnailSvg(v string)`
+
+SetThumbnailSvg sets ThumbnailSvg field to given value.
+
+### HasThumbnailSvg
+
+`func (o *Widget) HasThumbnailSvg() bool`
+
+HasThumbnailSvg returns a boolean if a field has been set.
+
+### SetThumbnailSvgNil
+
+`func (o *Widget) SetThumbnailSvgNil(b bool)`
+
+ SetThumbnailSvgNil sets the value for ThumbnailSvg to be an explicit nil
+
+### UnsetThumbnailSvg
+`func (o *Widget) UnsetThumbnailSvg()`
+
+UnsetThumbnailSvg ensures that no value is present for ThumbnailSvg, not even an explicit nil
 ### GetCanvasId
 
 `func (o *Widget) GetCanvasId() string`
@@ -550,6 +588,66 @@ HasLastCommitSha returns a boolean if a field has been set.
 `func (o *Widget) UnsetLastCommitSha()`
 
 UnsetLastCommitSha ensures that no value is present for LastCommitSha, not even an explicit nil
+### GetHasUnpublishedChanges
+
+`func (o *Widget) GetHasUnpublishedChanges() bool`
+
+GetHasUnpublishedChanges returns the HasUnpublishedChanges field if non-nil, zero value otherwise.
+
+### GetHasUnpublishedChangesOk
+
+`func (o *Widget) GetHasUnpublishedChangesOk() (*bool, bool)`
+
+GetHasUnpublishedChangesOk returns a tuple with the HasUnpublishedChanges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasUnpublishedChanges
+
+`func (o *Widget) SetHasUnpublishedChanges(v bool)`
+
+SetHasUnpublishedChanges sets HasUnpublishedChanges field to given value.
+
+### HasHasUnpublishedChanges
+
+`func (o *Widget) HasHasUnpublishedChanges() bool`
+
+HasHasUnpublishedChanges returns a boolean if a field has been set.
+
+### GetPublishedAt
+
+`func (o *Widget) GetPublishedAt() time.Time`
+
+GetPublishedAt returns the PublishedAt field if non-nil, zero value otherwise.
+
+### GetPublishedAtOk
+
+`func (o *Widget) GetPublishedAtOk() (*time.Time, bool)`
+
+GetPublishedAtOk returns a tuple with the PublishedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPublishedAt
+
+`func (o *Widget) SetPublishedAt(v time.Time)`
+
+SetPublishedAt sets PublishedAt field to given value.
+
+### HasPublishedAt
+
+`func (o *Widget) HasPublishedAt() bool`
+
+HasPublishedAt returns a boolean if a field has been set.
+
+### SetPublishedAtNil
+
+`func (o *Widget) SetPublishedAtNil(b bool)`
+
+ SetPublishedAtNil sets the value for PublishedAt to be an explicit nil
+
+### UnsetPublishedAt
+`func (o *Widget) UnsetPublishedAt()`
+
+UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
 ### GetOrganizationId
 
 `func (o *Widget) GetOrganizationId() string`

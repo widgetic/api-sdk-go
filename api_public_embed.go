@@ -24,7 +24,7 @@ import (
 // PublicEmbedAPIService PublicEmbedAPI service
 type PublicEmbedAPIService service
 
-type ApiCallPublicCompositionAdapter_0Request struct {
+type ApiCallPublicCompositionAdapterRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	compositionId string
@@ -33,17 +33,17 @@ type ApiCallPublicCompositionAdapter_0Request struct {
 	publicAdapterCallRequest *PublicAdapterCallRequest
 }
 
-func (r ApiCallPublicCompositionAdapter_0Request) PublicAdapterCallRequest(publicAdapterCallRequest PublicAdapterCallRequest) ApiCallPublicCompositionAdapter_0Request {
+func (r ApiCallPublicCompositionAdapterRequest) PublicAdapterCallRequest(publicAdapterCallRequest PublicAdapterCallRequest) ApiCallPublicCompositionAdapterRequest {
 	r.publicAdapterCallRequest = &publicAdapterCallRequest
 	return r
 }
 
-func (r ApiCallPublicCompositionAdapter_0Request) Execute() (*PublicAdapterCallResult, *http.Response, error) {
+func (r ApiCallPublicCompositionAdapterRequest) Execute() (*PublicAdapterCallResult, *http.Response, error) {
 	return r.ApiService.CallPublicCompositionAdapterExecute(r)
 }
 
 /*
-CallPublicCompositionAdapter_0 Call a gateway operation of an adapter a published widget uses
+CallPublicCompositionAdapter Call a gateway operation of an adapter a published widget uses
 
 The door a widget's adapter module calls, from the visitor's browser, for the operations that cannot run in the browser: anything with a secret, a charge in credits or the owner's storage behind it. A widget that uses such an adapter is handed the address of this route as `adapters.url` in its `widgetic:host` message (see the host bridge contract) and calls `{adapters.url}/{adapterId}/{operation}`. It is not meant to be called by hand, and it takes no API key.
 **Address.** `https://api.widgetic.com/embed/compositions/{compositionId}/adapters/{adapterId}/{operation}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
@@ -56,10 +56,10 @@ The door a widget's adapter module calls, from the visitor's browser, for the op
  @param compositionId
  @param adapterId The id of the adapter, the name its module is known by, for example `upload`.
  @param operation The name of one operation of the adapter, as its documentation gives it.
- @return ApiCallPublicCompositionAdapter_0Request
+ @return ApiCallPublicCompositionAdapterRequest
 */
-func (a *PublicEmbedAPIService) CallPublicCompositionAdapter(ctx context.Context, compositionId string, adapterId string, operation string) ApiCallPublicCompositionAdapter_0Request {
-	return ApiCallPublicCompositionAdapter_0Request{
+func (a *PublicEmbedAPIService) CallPublicCompositionAdapter(ctx context.Context, compositionId string, adapterId string, operation string) ApiCallPublicCompositionAdapterRequest {
+	return ApiCallPublicCompositionAdapterRequest{
 		ApiService: a,
 		ctx: ctx,
 		compositionId: compositionId,
@@ -70,7 +70,7 @@ func (a *PublicEmbedAPIService) CallPublicCompositionAdapter(ctx context.Context
 
 // Execute executes the request
 //  @return PublicAdapterCallResult
-func (a *PublicEmbedAPIService) CallPublicCompositionAdapterExecute(r ApiCallPublicCompositionAdapter_0Request) (*PublicAdapterCallResult, *http.Response, error) {
+func (a *PublicEmbedAPIService) CallPublicCompositionAdapterExecute(r ApiCallPublicCompositionAdapterRequest) (*PublicAdapterCallResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -277,7 +277,145 @@ func (a *PublicEmbedAPIService) CallPublicCompositionAdapterExecute(r ApiCallPub
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreatePublicCompositionEntry_0Request struct {
+type ApiClearPublicCompositionEntriesRequest struct {
+	ctx context.Context
+	ApiService *PublicEmbedAPIService
+	compositionId string
+	table string
+	xWidgeticWriteToken *string
+}
+
+func (r ApiClearPublicCompositionEntriesRequest) XWidgeticWriteToken(xWidgeticWriteToken string) ApiClearPublicCompositionEntriesRequest {
+	r.xWidgeticWriteToken = &xWidgeticWriteToken
+	return r
+}
+
+func (r ApiClearPublicCompositionEntriesRequest) Execute() (*SuccessResponse, *http.Response, error) {
+	return r.ApiService.ClearPublicCompositionEntriesExecute(r)
+}
+
+/*
+ClearPublicCompositionEntries Reset one table of a composition
+
+Removes every row of one table. The caller must send the composition write token (`X-Widgetic-Write-Token`), the same token a widget receives as `entries.writeToken`. No owner session. A permitted Origin is required, the same rule as appending a row.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param compositionId
+ @param table
+ @return ApiClearPublicCompositionEntriesRequest
+*/
+func (a *PublicEmbedAPIService) ClearPublicCompositionEntries(ctx context.Context, compositionId string, table string) ApiClearPublicCompositionEntriesRequest {
+	return ApiClearPublicCompositionEntriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		compositionId: compositionId,
+		table: table,
+	}
+}
+
+// Execute executes the request
+//  @return SuccessResponse
+func (a *PublicEmbedAPIService) ClearPublicCompositionEntriesExecute(r ApiClearPublicCompositionEntriesRequest) (*SuccessResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *SuccessResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicEmbedAPIService.ClearPublicCompositionEntries")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/embed/compositions/{compositionId}/entries/{table}"
+	localVarPath = strings.Replace(localVarPath, "{"+"compositionId"+"}", url.PathEscape(parameterValueToString(r.compositionId, "compositionId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"table"+"}", url.PathEscape(parameterValueToString(r.table, "table")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.xWidgeticWriteToken == nil {
+		return localVarReturnValue, nil, reportError("xWidgeticWriteToken is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Widgetic-Write-Token", r.xWidgeticWriteToken, "simple", "")
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreatePublicCompositionEntryRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	compositionId string
@@ -287,29 +425,29 @@ type ApiCreatePublicCompositionEntry_0Request struct {
 	xWidgeticVisitorId *string
 }
 
-func (r ApiCreatePublicCompositionEntry_0Request) PublicCompositionEntryRequest(publicCompositionEntryRequest PublicCompositionEntryRequest) ApiCreatePublicCompositionEntry_0Request {
+func (r ApiCreatePublicCompositionEntryRequest) PublicCompositionEntryRequest(publicCompositionEntryRequest PublicCompositionEntryRequest) ApiCreatePublicCompositionEntryRequest {
 	r.publicCompositionEntryRequest = &publicCompositionEntryRequest
 	return r
 }
 
 // Signed per-composition write token handed to the widget in &#x60;widgetic:host&#x60; as &#x60;entries.writeToken&#x60; (and returned by &#x60;GET /embed/compositions/{compositionId}&#x60; as &#x60;entryWriteToken&#x60;). Required when the request comes from the shared Widgetic artifact origin; verified whenever present.
-func (r ApiCreatePublicCompositionEntry_0Request) XWidgeticWriteToken(xWidgeticWriteToken string) ApiCreatePublicCompositionEntry_0Request {
+func (r ApiCreatePublicCompositionEntryRequest) XWidgeticWriteToken(xWidgeticWriteToken string) ApiCreatePublicCompositionEntryRequest {
 	r.xWidgeticWriteToken = &xWidgeticWriteToken
 	return r
 }
 
 // A random id the widget&#39;s browser makes once and keeps (16 to 64 characters of &#x60;A-Za-z0-9_-&#x60;), sent so a table&#39;s per-visitor &#x60;limit&#x60; (declared in the widget database file) can count this browser. Not an identity and not a secret. Without it, or with a malformed value, the limit counts only by network address.
-func (r ApiCreatePublicCompositionEntry_0Request) XWidgeticVisitorId(xWidgeticVisitorId string) ApiCreatePublicCompositionEntry_0Request {
+func (r ApiCreatePublicCompositionEntryRequest) XWidgeticVisitorId(xWidgeticVisitorId string) ApiCreatePublicCompositionEntryRequest {
 	r.xWidgeticVisitorId = &xWidgeticVisitorId
 	return r
 }
 
-func (r ApiCreatePublicCompositionEntry_0Request) Execute() (*PublicCompositionEntryCreated, *http.Response, error) {
+func (r ApiCreatePublicCompositionEntryRequest) Execute() (*PublicCompositionEntryCreated, *http.Response, error) {
 	return r.ApiService.CreatePublicCompositionEntryExecute(r)
 }
 
 /*
-CreatePublicCompositionEntry_0 Append a visitor entry through the gateway
+CreatePublicCompositionEntry Append a visitor entry through the gateway
 
 Public append-only write into a published composition database. No API key. The browser must send a permitted `Origin` header: the artifact iframe origin, or any website when the owner has not restricted the allowed websites (when the owner has, one of the websites the owner listed, Widgetic's own sites, the visitor's own machine or the owner's own platform). When the request comes from the shared artifact origin, it must also carry the per-composition write token (`X-Widgetic-Write-Token` header or `writeToken` body field, handed to the widget in `widgetic:host` as `entries.writeToken` and returned as `entryWriteToken` on `getPublicCompositionEmbed`). Host `context` is stored for partner attribution; it is not authenticated unless the partner signs it (see **Signed context**). Request bodies are limited to 16 KB before parsing.
 **Address.** `https://api.widgetic.com/embed/compositions/{compositionId}/entries/{table}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
@@ -318,10 +456,10 @@ Public append-only write into a published composition database. No API key. The 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param compositionId
  @param table
- @return ApiCreatePublicCompositionEntry_0Request
+ @return ApiCreatePublicCompositionEntryRequest
 */
-func (a *PublicEmbedAPIService) CreatePublicCompositionEntry(ctx context.Context, compositionId string, table string) ApiCreatePublicCompositionEntry_0Request {
-	return ApiCreatePublicCompositionEntry_0Request{
+func (a *PublicEmbedAPIService) CreatePublicCompositionEntry(ctx context.Context, compositionId string, table string) ApiCreatePublicCompositionEntryRequest {
+	return ApiCreatePublicCompositionEntryRequest{
 		ApiService: a,
 		ctx: ctx,
 		compositionId: compositionId,
@@ -331,7 +469,7 @@ func (a *PublicEmbedAPIService) CreatePublicCompositionEntry(ctx context.Context
 
 // Execute executes the request
 //  @return PublicCompositionEntryCreated
-func (a *PublicEmbedAPIService) CreatePublicCompositionEntryExecute(r ApiCreatePublicCompositionEntry_0Request) (*PublicCompositionEntryCreated, *http.Response, error) {
+func (a *PublicEmbedAPIService) CreatePublicCompositionEntryExecute(r ApiCreatePublicCompositionEntryRequest) (*PublicCompositionEntryCreated, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -504,18 +642,18 @@ func (a *PublicEmbedAPIService) CreatePublicCompositionEntryExecute(r ApiCreateP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPublicCompositionEmbed_0Request struct {
+type ApiGetPublicCompositionEmbedRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	compositionId string
 }
 
-func (r ApiGetPublicCompositionEmbed_0Request) Execute() (*GetPublicCompositionEmbed200Response, *http.Response, error) {
+func (r ApiGetPublicCompositionEmbedRequest) Execute() (*GetPublicCompositionEmbed200Response, *http.Response, error) {
 	return r.ApiService.GetPublicCompositionEmbedExecute(r)
 }
 
 /*
-GetPublicCompositionEmbed_0 Resolve a composition UUID to a published widget URL
+GetPublicCompositionEmbed Resolve a composition UUID to a published widget URL
 
 Public customer embed lookup. No API key. Used by embed-sdk.js on third-party sites.
 If the composition's owner listed the websites it may appear on (the workspace's domain list, or the `allowedDomains` of a partner the owner administers), a request from any other website is refused with 403 `DOMAIN_NOT_ALLOWED`. The website is read from the `Origin` header, or the host of `Referer` when there is no `Origin`; a request that names neither (a server, a tool) is not refused. An owner who listed nothing is not restricted, and a page on the visitor's own machine (`localhost`, `127.0.0.1` or `[::1]`, on any port) is always allowed. So is the website where a partner integrates Widgetic, with every subdomain of it (`platformDomain` in the answer of `GET /partners/mine`), for the widgets of that partner: a partner's list never has to name it. The list stops other websites from showing the embed in a visitor's browser; it does not hide the published content from someone who holds the composition ID.
@@ -525,10 +663,10 @@ If the composition's owner listed the websites it may appear on (the workspace's
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param compositionId
- @return ApiGetPublicCompositionEmbed_0Request
+ @return ApiGetPublicCompositionEmbedRequest
 */
-func (a *PublicEmbedAPIService) GetPublicCompositionEmbed(ctx context.Context, compositionId string) ApiGetPublicCompositionEmbed_0Request {
-	return ApiGetPublicCompositionEmbed_0Request{
+func (a *PublicEmbedAPIService) GetPublicCompositionEmbed(ctx context.Context, compositionId string) ApiGetPublicCompositionEmbedRequest {
+	return ApiGetPublicCompositionEmbedRequest{
 		ApiService: a,
 		ctx: ctx,
 		compositionId: compositionId,
@@ -537,7 +675,7 @@ func (a *PublicEmbedAPIService) GetPublicCompositionEmbed(ctx context.Context, c
 
 // Execute executes the request
 //  @return GetPublicCompositionEmbed200Response
-func (a *PublicEmbedAPIService) GetPublicCompositionEmbedExecute(r ApiGetPublicCompositionEmbed_0Request) (*GetPublicCompositionEmbed200Response, *http.Response, error) {
+func (a *PublicEmbedAPIService) GetPublicCompositionEmbedExecute(r ApiGetPublicCompositionEmbedRequest) (*GetPublicCompositionEmbed200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -643,18 +781,18 @@ func (a *PublicEmbedAPIService) GetPublicCompositionEmbedExecute(r ApiGetPublicC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPublicCompositionIframe_0Request struct {
+type ApiGetPublicCompositionIframeRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	compositionId string
 }
 
-func (r ApiGetPublicCompositionIframe_0Request) Execute() (string, *http.Response, error) {
+func (r ApiGetPublicCompositionIframeRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.GetPublicCompositionIframeExecute(r)
 }
 
 /*
-GetPublicCompositionIframe_0 Embed a published composition with its saved values
+GetPublicCompositionIframe Embed a published composition with its saved values
 
 Public HTML wrapper with an inner published artifact iframe. No API key or SDK required.
 If the composition's owner listed the websites it may appear on, the page is sent with `Content-Security-Policy: frame-ancestors` naming those websites (and Widgetic's own, and the website where the partner the owner administers integrates Widgetic, with its subdomains), so a browser refuses to show it inside any other website whatever `Referer` policy that website uses. Opening the address directly still works. An owner who listed nothing is not restricted.
@@ -663,10 +801,10 @@ If the composition's owner listed the websites it may appear on, the page is sen
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param compositionId
- @return ApiGetPublicCompositionIframe_0Request
+ @return ApiGetPublicCompositionIframeRequest
 */
-func (a *PublicEmbedAPIService) GetPublicCompositionIframe(ctx context.Context, compositionId string) ApiGetPublicCompositionIframe_0Request {
-	return ApiGetPublicCompositionIframe_0Request{
+func (a *PublicEmbedAPIService) GetPublicCompositionIframe(ctx context.Context, compositionId string) ApiGetPublicCompositionIframeRequest {
+	return ApiGetPublicCompositionIframeRequest{
 		ApiService: a,
 		ctx: ctx,
 		compositionId: compositionId,
@@ -675,7 +813,7 @@ func (a *PublicEmbedAPIService) GetPublicCompositionIframe(ctx context.Context, 
 
 // Execute executes the request
 //  @return string
-func (a *PublicEmbedAPIService) GetPublicCompositionIframeExecute(r ApiGetPublicCompositionIframe_0Request) (string, *http.Response, error) {
+func (a *PublicEmbedAPIService) GetPublicCompositionIframeExecute(r ApiGetPublicCompositionIframeRequest) (string, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -781,31 +919,179 @@ func (a *PublicEmbedAPIService) GetPublicCompositionIframeExecute(r ApiGetPublic
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPublicWorkflowFrame_0Request struct {
+type ApiGetPublicWorkflowRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	workflowId string
 }
 
-func (r ApiGetPublicWorkflowFrame_0Request) Execute() (string, *http.Response, error) {
+func (r ApiGetPublicWorkflowRequest) Execute() (*PublicWorkflowResponse, *http.Response, error) {
+	return r.ApiService.GetPublicWorkflowExecute(r)
+}
+
+/*
+GetPublicWorkflow Read the published Workflow of an embed
+
+Public read of a workflow for the embed that carries `workflow-id`. No API key. The answer is the live version (its graph, the composition a new visitor starts on, the time zone, the languages its compositions can be shown in, and the token that lets the browser report counts), or `status: paused` with nothing else, in which case the embed shows only its first composition. A workflow that is a draft, archived or unknown answers 404, and the embed then behaves as a plain embed of its `composition-id`. So does a workflow whose owner is not being served (a plan that lapsed, a partner whose agreement is not in force): the answer is the one the compositions of that owner give.
+**Address.** `https://api.widgetic.com/embed/workflows/{workflowId}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
+The answer may be reused for a few seconds (`Cache-Control: public, max-age=15`), so a publish or a pause reaches visitors within moments. The graph is readable by anyone who has the workflow's id: its rules run in the visitor's browser, so a rule must never hold a secret.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param workflowId
+ @return ApiGetPublicWorkflowRequest
+*/
+func (a *PublicEmbedAPIService) GetPublicWorkflow(ctx context.Context, workflowId string) ApiGetPublicWorkflowRequest {
+	return ApiGetPublicWorkflowRequest{
+		ApiService: a,
+		ctx: ctx,
+		workflowId: workflowId,
+	}
+}
+
+// Execute executes the request
+//  @return PublicWorkflowResponse
+func (a *PublicEmbedAPIService) GetPublicWorkflowExecute(r ApiGetPublicWorkflowRequest) (*PublicWorkflowResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *PublicWorkflowResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicEmbedAPIService.GetPublicWorkflow")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/embed/workflows/{workflowId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"workflowId"+"}", url.PathEscape(parameterValueToString(r.workflowId, "workflowId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v PublicEmbedFailure
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v PublicEmbedFailure
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v PublicEmbedFailure
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v PublicEmbedFailure
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetPublicWorkflowFrameRequest struct {
+	ctx context.Context
+	ApiService *PublicEmbedAPIService
+	workflowId string
+}
+
+func (r ApiGetPublicWorkflowFrameRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.GetPublicWorkflowFrameExecute(r)
 }
 
 /*
-GetPublicWorkflowFrame_0 Show a published Workflow in a page of its own
+GetPublicWorkflowFrame Show a published Workflow in a page of its own
 
 A page that runs a published workflow, for a place that can only be given an address or an iframe: a chat messenger, a link page, a site builder, a blog that follows oEmbed. No API key, no SDK to add. The page holds the Embed SDK and the same tag a website carries (`<widgetic workflow-id composition-id>`), so a visitor moves from one composition to the next in place, by the same rules, exactly as on a website. A paused workflow shows its first composition alone, as its embeds do.
 **What the frame can count.** Only what happens inside it: entries, a widget's goals and actions, and waits. The page events a website can send to a workflow (`widgetic:workflow-event`) are events of the page around the embed, and they do not cross an iframe, so a connection that waits for one never fires from a frame.
-A workflow that is a draft, is archived, or does not exist, and one whose owner is not being served, answers 404 with a short page that gives no reason. If the owner of the workflow's first composition listed the websites it may appear on, the page is sent with `Content-Security-Policy: frame-ancestors` naming those websites (and Widgetic's own), so a browser refuses to show it inside any other website. Opening the address directly still works. An owner who listed nothing is not restricted.
+A workflow that is a draft, is archived, or does not exist, and one whose owner is not being served, answers 404 with a short page that gives no reason. If the owner of the workflow's first composition listed the websites it may appear on, the page is sent with `Content-Security-Policy: frame-ancestors` naming those websites (and Widgetic's own, and the website where the partner the owner administers integrates Widgetic, with its subdomains), so a browser refuses to show it inside any other website. Opening the address directly still works. An owner who listed nothing is not restricted.
 The page links its oEmbed card, so a site that follows oEmbed turns the address of the frame into an embed.
 **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}/frame`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param workflowId
- @return ApiGetPublicWorkflowFrame_0Request
+ @return ApiGetPublicWorkflowFrameRequest
 */
-func (a *PublicEmbedAPIService) GetPublicWorkflowFrame(ctx context.Context, workflowId string) ApiGetPublicWorkflowFrame_0Request {
-	return ApiGetPublicWorkflowFrame_0Request{
+func (a *PublicEmbedAPIService) GetPublicWorkflowFrame(ctx context.Context, workflowId string) ApiGetPublicWorkflowFrameRequest {
+	return ApiGetPublicWorkflowFrameRequest{
 		ApiService: a,
 		ctx: ctx,
 		workflowId: workflowId,
@@ -814,7 +1100,7 @@ func (a *PublicEmbedAPIService) GetPublicWorkflowFrame(ctx context.Context, work
 
 // Execute executes the request
 //  @return string
-func (a *PublicEmbedAPIService) GetPublicWorkflowFrameExecute(r ApiGetPublicWorkflowFrame_0Request) (string, *http.Response, error) {
+func (a *PublicEmbedAPIService) GetPublicWorkflowFrameExecute(r ApiGetPublicWorkflowFrameRequest) (string, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -931,19 +1217,19 @@ func (a *PublicEmbedAPIService) GetPublicWorkflowFrameExecute(r ApiGetPublicWork
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPublicWorkflowVersion_0Request struct {
+type ApiGetPublicWorkflowVersionRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	workflowId string
 	versionId string
 }
 
-func (r ApiGetPublicWorkflowVersion_0Request) Execute() (*GetPublicWorkflow200Response, *http.Response, error) {
+func (r ApiGetPublicWorkflowVersionRequest) Execute() (*PublicWorkflowResponse, *http.Response, error) {
 	return r.ApiService.GetPublicWorkflowVersionExecute(r)
 }
 
 /*
-GetPublicWorkflowVersion_0 Read one published version of a Workflow
+GetPublicWorkflowVersion Read one published version of a Workflow
 
 Public read of one version of a workflow, for a visitor who started on it before a newer one was published: they finish on the version they started on (for up to 30 days; after that they get the latest). The graph of a version never changes once published; the languages its compositions can be shown in (`translations`) are read each time, as for the live version. Like the read of the live version, it answers `status: paused` with nothing else while the workflow is paused, and 404 when the workflow is a draft or archived, or has no such version.
 **Address.** `https://api.widgetic.com/embed/workflows/{workflowId}/versions/{versionId}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
@@ -951,10 +1237,10 @@ Public read of one version of a workflow, for a visitor who started on it before
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param workflowId
  @param versionId
- @return ApiGetPublicWorkflowVersion_0Request
+ @return ApiGetPublicWorkflowVersionRequest
 */
-func (a *PublicEmbedAPIService) GetPublicWorkflowVersion(ctx context.Context, workflowId string, versionId string) ApiGetPublicWorkflowVersion_0Request {
-	return ApiGetPublicWorkflowVersion_0Request{
+func (a *PublicEmbedAPIService) GetPublicWorkflowVersion(ctx context.Context, workflowId string, versionId string) ApiGetPublicWorkflowVersionRequest {
+	return ApiGetPublicWorkflowVersionRequest{
 		ApiService: a,
 		ctx: ctx,
 		workflowId: workflowId,
@@ -963,13 +1249,13 @@ func (a *PublicEmbedAPIService) GetPublicWorkflowVersion(ctx context.Context, wo
 }
 
 // Execute executes the request
-//  @return GetPublicWorkflow200Response
-func (a *PublicEmbedAPIService) GetPublicWorkflowVersionExecute(r ApiGetPublicWorkflowVersion_0Request) (*GetPublicWorkflow200Response, *http.Response, error) {
+//  @return PublicWorkflowResponse
+func (a *PublicEmbedAPIService) GetPublicWorkflowVersionExecute(r ApiGetPublicWorkflowVersionRequest) (*PublicWorkflowResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPublicWorkflow200Response
+		localVarReturnValue  *PublicWorkflowResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicEmbedAPIService.GetPublicWorkflowVersion")
@@ -1082,181 +1368,33 @@ func (a *PublicEmbedAPIService) GetPublicWorkflowVersionExecute(r ApiGetPublicWo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPublicWorkflow_0Request struct {
-	ctx context.Context
-	ApiService *PublicEmbedAPIService
-	workflowId string
-}
-
-func (r ApiGetPublicWorkflow_0Request) Execute() (*GetPublicWorkflow200Response, *http.Response, error) {
-	return r.ApiService.GetPublicWorkflowExecute(r)
-}
-
-/*
-GetPublicWorkflow_0 Read the published Workflow of an embed
-
-Public read of a workflow for the embed that carries `workflow-id`. No API key. The answer is the live version (its graph, the composition a new visitor starts on, the time zone, the languages its compositions can be shown in, and the token that lets the browser report counts), or `status: paused` with nothing else, in which case the embed shows only its first composition. A workflow that is a draft, archived or unknown answers 404, and the embed then behaves as a plain embed of its `composition-id`. So does a workflow whose owner is not being served (a plan that lapsed, a partner whose agreement is not in force): the answer is the one the compositions of that owner give.
-**Address.** `https://api.widgetic.com/embed/workflows/{workflowId}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
-The answer may be reused for a few seconds (`Cache-Control: public, max-age=15`), so a publish or a pause reaches visitors within moments. The graph is readable by anyone who has the workflow's id: its rules run in the visitor's browser, so a rule must never hold a secret.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workflowId
- @return ApiGetPublicWorkflow_0Request
-*/
-func (a *PublicEmbedAPIService) GetPublicWorkflow(ctx context.Context, workflowId string) ApiGetPublicWorkflow_0Request {
-	return ApiGetPublicWorkflow_0Request{
-		ApiService: a,
-		ctx: ctx,
-		workflowId: workflowId,
-	}
-}
-
-// Execute executes the request
-//  @return GetPublicWorkflow200Response
-func (a *PublicEmbedAPIService) GetPublicWorkflowExecute(r ApiGetPublicWorkflow_0Request) (*GetPublicWorkflow200Response, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetPublicWorkflow200Response
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicEmbedAPIService.GetPublicWorkflow")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/embed/workflows/{workflowId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"workflowId"+"}", url.PathEscape(parameterValueToString(r.workflowId, "workflowId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v PublicEmbedFailure
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v PublicEmbedFailure
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v PublicEmbedFailure
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 503 {
-			var v PublicEmbedFailure
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiPostPublicCompositionEmbedStatus_0Request struct {
+type ApiPostPublicCompositionEmbedStatusRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	postPublicCompositionEmbedStatusRequest *PostPublicCompositionEmbedStatusRequest
 }
 
-func (r ApiPostPublicCompositionEmbedStatus_0Request) PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest PostPublicCompositionEmbedStatusRequest) ApiPostPublicCompositionEmbedStatus_0Request {
+func (r ApiPostPublicCompositionEmbedStatusRequest) PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest PostPublicCompositionEmbedStatusRequest) ApiPostPublicCompositionEmbedStatusRequest {
 	r.postPublicCompositionEmbedStatusRequest = &postPublicCompositionEmbedStatusRequest
 	return r
 }
 
-func (r ApiPostPublicCompositionEmbedStatus_0Request) Execute() (*PostPublicCompositionEmbedStatus200Response, *http.Response, error) {
+func (r ApiPostPublicCompositionEmbedStatusRequest) Execute() (*PostPublicCompositionEmbedStatus200Response, *http.Response, error) {
 	return r.ApiService.PostPublicCompositionEmbedStatusExecute(r)
 }
 
 /*
-PostPublicCompositionEmbedStatus_0 Batch-check whether compositions are currently served for embed
+PostPublicCompositionEmbedStatus Batch-check whether compositions are currently served for embed
 
 Public batch health check for embed-sdk.js. No API key. Uses the same serving gate and domain policy as `GET /embed/compositions/{compositionId}`: the caller's website is read from `Origin`, or the host of `Referer` when there is no `Origin`. A request that names neither (a server or tool) is not refused for domain reasons.
 **Address.** `https://api.widgetic.com/embed/compositions/status`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
 **Limit.** The route counts against the same limit as the lookup and the frame routes: 500 calls for each visitor address and browser in one counting window. A call is ONE hit whatever the number of `ids` it carries (up to 100), so a server that checks many compositions spends one call for each hundred of them. A visitor who is over the limit gets 429 `RATE_LIMITED` for the WHOLE call, with a `Retry-After` header and no state for any id: there is no per-composition rate-limit state in the answer.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostPublicCompositionEmbedStatus_0Request
+ @return ApiPostPublicCompositionEmbedStatusRequest
 */
-func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatus(ctx context.Context) ApiPostPublicCompositionEmbedStatus_0Request {
-	return ApiPostPublicCompositionEmbedStatus_0Request{
+func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatus(ctx context.Context) ApiPostPublicCompositionEmbedStatusRequest {
+	return ApiPostPublicCompositionEmbedStatusRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -1264,7 +1402,7 @@ func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatus(ctx context.Con
 
 // Execute executes the request
 //  @return PostPublicCompositionEmbedStatus200Response
-func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatusExecute(r ApiPostPublicCompositionEmbedStatus_0Request) (*PostPublicCompositionEmbedStatus200Response, *http.Response, error) {
+func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatusExecute(r ApiPostPublicCompositionEmbedStatusRequest) (*PostPublicCompositionEmbedStatus200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1363,24 +1501,24 @@ func (a *PublicEmbedAPIService) PostPublicCompositionEmbedStatusExecute(r ApiPos
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiReportPublicWorkflowEvents_0Request struct {
+type ApiReportPublicWorkflowEventsRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	workflowId string
 	publicWorkflowEventsRequest *PublicWorkflowEventsRequest
 }
 
-func (r ApiReportPublicWorkflowEvents_0Request) PublicWorkflowEventsRequest(publicWorkflowEventsRequest PublicWorkflowEventsRequest) ApiReportPublicWorkflowEvents_0Request {
+func (r ApiReportPublicWorkflowEventsRequest) PublicWorkflowEventsRequest(publicWorkflowEventsRequest PublicWorkflowEventsRequest) ApiReportPublicWorkflowEventsRequest {
 	r.publicWorkflowEventsRequest = &publicWorkflowEventsRequest
 	return r
 }
 
-func (r ApiReportPublicWorkflowEvents_0Request) Execute() (*ReportPublicWorkflowEvents200Response, *http.Response, error) {
+func (r ApiReportPublicWorkflowEventsRequest) Execute() (*ReportPublicWorkflowEvents200Response, *http.Response, error) {
 	return r.ApiService.ReportPublicWorkflowEventsExecute(r)
 }
 
 /*
-ReportPublicWorkflowEvents_0 Report what visitors did in a Workflow, as counts
+ReportPublicWorkflowEvents Report what visitors did in a Workflow, as counts
 
 Public report of counts for a workflow, sent by the embed. No API key. Each event is one id and a number: a visitor reached a block (`n`), took a connection (`e`), or could not be moved on (`f`). Nothing else is kept: no visitor, no value a visitor typed, no address. A batch carries at most 100 events and 16 KB. The same report may carry `heights`: how tall a step settled at in the browser, which the embed code of the workflow uses to start its box at a real height (a composition, a whole number of pixels, nothing about the visitor).
 A report is accepted only with the `token` the workflow's own read handed out for that `versionId`, so a page that never read the workflow cannot raise its numbers. An expired token (`EVENT_TOKEN_EXPIRED`) is refused with 401: read the workflow again for a new one. Counts for ids that are not in that version, or for a workflow that is not live, are not recorded and the answer says so (`recorded: false`) with 200: the visitor's page has nothing to fix.
@@ -1389,10 +1527,10 @@ The body is JSON, sent as `application/json` or as `text/plain` (a "simple" cros
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param workflowId
- @return ApiReportPublicWorkflowEvents_0Request
+ @return ApiReportPublicWorkflowEventsRequest
 */
-func (a *PublicEmbedAPIService) ReportPublicWorkflowEvents(ctx context.Context, workflowId string) ApiReportPublicWorkflowEvents_0Request {
-	return ApiReportPublicWorkflowEvents_0Request{
+func (a *PublicEmbedAPIService) ReportPublicWorkflowEvents(ctx context.Context, workflowId string) ApiReportPublicWorkflowEventsRequest {
+	return ApiReportPublicWorkflowEventsRequest{
 		ApiService: a,
 		ctx: ctx,
 		workflowId: workflowId,
@@ -1401,7 +1539,7 @@ func (a *PublicEmbedAPIService) ReportPublicWorkflowEvents(ctx context.Context, 
 
 // Execute executes the request
 //  @return ReportPublicWorkflowEvents200Response
-func (a *PublicEmbedAPIService) ReportPublicWorkflowEventsExecute(r ApiReportPublicWorkflowEvents_0Request) (*ReportPublicWorkflowEvents200Response, *http.Response, error) {
+func (a *PublicEmbedAPIService) ReportPublicWorkflowEventsExecute(r ApiReportPublicWorkflowEventsRequest) (*ReportPublicWorkflowEvents200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1556,7 +1694,7 @@ func (a *PublicEmbedAPIService) ReportPublicWorkflowEventsExecute(r ApiReportPub
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUploadPublicCompositionAdapterFile_0Request struct {
+type ApiUploadPublicCompositionAdapterFileRequest struct {
 	ctx context.Context
 	ApiService *PublicEmbedAPIService
 	compositionId string
@@ -1564,17 +1702,17 @@ type ApiUploadPublicCompositionAdapterFile_0Request struct {
 	body *os.File
 }
 
-func (r ApiUploadPublicCompositionAdapterFile_0Request) Body(body *os.File) ApiUploadPublicCompositionAdapterFile_0Request {
+func (r ApiUploadPublicCompositionAdapterFileRequest) Body(body *os.File) ApiUploadPublicCompositionAdapterFileRequest {
 	r.body = body
 	return r
 }
 
-func (r ApiUploadPublicCompositionAdapterFile_0Request) Execute() (*PublicAdapterFileResult, *http.Response, error) {
+func (r ApiUploadPublicCompositionAdapterFileRequest) Execute() (*PublicAdapterFileResult, *http.Response, error) {
 	return r.ApiService.UploadPublicCompositionAdapterFileExecute(r)
 }
 
 /*
-UploadPublicCompositionAdapterFile_0 Send the file a visitor chose through the upload adapter of a published widget
+UploadPublicCompositionAdapterFile Send the file a visitor chose through the upload adapter of a published widget
 
 The second of the two calls the `upload` adapter's module makes from the visitor's browser (the first, the `begin-upload` operation of `callPublicCompositionAdapter`, answers with the ticket this route takes). The module sends the file itself, as the body, with its media type as the `Content-Type`. It is not meant to be called by hand, and it takes no API key.
 **Address.** `https://api.widgetic.com/embed/compositions/{compositionId}/adapters/upload/files/{ticket}`: the root of the API host, NOT under `/v1`. A client generated from this description for `https://api.widgetic.com/v1` must be given the base address `https://api.widgetic.com` for the calls of the `Public Embed` tag.
@@ -1587,10 +1725,10 @@ The second of the two calls the `upload` adapter's module makes from the visitor
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param compositionId
  @param ticket The ticket the `begin-upload` operation answered with.
- @return ApiUploadPublicCompositionAdapterFile_0Request
+ @return ApiUploadPublicCompositionAdapterFileRequest
 */
-func (a *PublicEmbedAPIService) UploadPublicCompositionAdapterFile(ctx context.Context, compositionId string, ticket string) ApiUploadPublicCompositionAdapterFile_0Request {
-	return ApiUploadPublicCompositionAdapterFile_0Request{
+func (a *PublicEmbedAPIService) UploadPublicCompositionAdapterFile(ctx context.Context, compositionId string, ticket string) ApiUploadPublicCompositionAdapterFileRequest {
+	return ApiUploadPublicCompositionAdapterFileRequest{
 		ApiService: a,
 		ctx: ctx,
 		compositionId: compositionId,
@@ -1600,7 +1738,7 @@ func (a *PublicEmbedAPIService) UploadPublicCompositionAdapterFile(ctx context.C
 
 // Execute executes the request
 //  @return PublicAdapterFileResult
-func (a *PublicEmbedAPIService) UploadPublicCompositionAdapterFileExecute(r ApiUploadPublicCompositionAdapterFile_0Request) (*PublicAdapterFileResult, *http.Response, error) {
+func (a *PublicEmbedAPIService) UploadPublicCompositionAdapterFileExecute(r ApiUploadPublicCompositionAdapterFileRequest) (*PublicAdapterFileResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}

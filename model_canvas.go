@@ -38,6 +38,7 @@ type Canvas struct {
 	CreatedAt time.Time `json:"createdAt"`
 	// Timestamp when the canvas was last updated
 	UpdatedAt time.Time `json:"updatedAt"`
+	ActiveOperation *CanvasActiveOperation `json:"activeOperation,omitempty"`
 }
 
 type _Canvas Canvas
@@ -307,6 +308,38 @@ func (o *Canvas) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
+// GetActiveOperation returns the ActiveOperation field value if set, zero value otherwise.
+func (o *Canvas) GetActiveOperation() CanvasActiveOperation {
+	if o == nil || IsNil(o.ActiveOperation) {
+		var ret CanvasActiveOperation
+		return ret
+	}
+	return *o.ActiveOperation
+}
+
+// GetActiveOperationOk returns a tuple with the ActiveOperation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Canvas) GetActiveOperationOk() (*CanvasActiveOperation, bool) {
+	if o == nil || IsNil(o.ActiveOperation) {
+		return nil, false
+	}
+	return o.ActiveOperation, true
+}
+
+// HasActiveOperation returns a boolean if a field has been set.
+func (o *Canvas) HasActiveOperation() bool {
+	if o != nil && !IsNil(o.ActiveOperation) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveOperation gets a reference to the given CanvasActiveOperation and assigns it to the ActiveOperation field.
+func (o *Canvas) SetActiveOperation(v CanvasActiveOperation) {
+	o.ActiveOperation = &v
+}
+
 func (o Canvas) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -333,6 +366,9 @@ func (o Canvas) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+	if !IsNil(o.ActiveOperation) {
+		toSerialize["activeOperation"] = o.ActiveOperation
+	}
 	return toSerialize, nil
 }
 

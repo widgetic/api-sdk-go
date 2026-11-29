@@ -4,29 +4,30 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CopyPresetForManagedUser_0**](ManagedUsersAPI.md#CopyPresetForManagedUser_0) | **Post** /managed-users/{id}/presets/{key}/copy | Give a managed user a copy of one of your presets
-[**CreateCompositionFromPreset_0**](ManagedUsersAPI.md#CreateCompositionFromPreset_0) | **Post** /managed-users/{id}/presets/{key}/composition | Create a composition from one of your presets in one call
-[**CreateManagedUserEditorSession_0**](ManagedUsersAPI.md#CreateManagedUserEditorSession_0) | **Post** /managed-users/{id}/editor-sessions | Create an editor session for a managed user
-[**CreateManagedUser_0**](ManagedUsersAPI.md#CreateManagedUser_0) | **Post** /managed-users | Create Managed User
-[**DeleteManagedUser_0**](ManagedUsersAPI.md#DeleteManagedUser_0) | **Delete** /managed-users/{id} | Delete Managed User
-[**GetAllManagedUsers_0**](ManagedUsersAPI.md#GetAllManagedUsers_0) | **Get** /managed-users | Get Managed Users
-[**GetManagedUserById_0**](ManagedUsersAPI.md#GetManagedUserById_0) | **Get** /managed-users/{id} | Get Managed User By ID
-[**GetManagedUserDesignDefaults_0**](ManagedUsersAPI.md#GetManagedUserDesignDefaults_0) | **Get** /managed-users/{id}/design-defaults | Read design defaults for one managed user
-[**GetManagedUserLimits_0**](ManagedUsersAPI.md#GetManagedUserLimits_0) | **Get** /managed-users/{id}/limits | Read monthly credit cap and usage for one managed user
-[**GetManagedUserStorageUsage_0**](ManagedUsersAPI.md#GetManagedUserStorageUsage_0) | **Get** /managed-users/{id}/storage-usage | Storage used by one managed user&#39;s uploads
-[**GetManagedUserUsage_0**](ManagedUsersAPI.md#GetManagedUserUsage_0) | **Get** /managed-users/{id}/usage | What a managed user&#39;s editor sessions spent
-[**GetManagedUsersByManagerId_0**](ManagedUsersAPI.md#GetManagedUsersByManagerId_0) | **Get** /users/{managerId}/managed-users | Get Managed Users By Manager
-[**RevokeManagedUserEditorSession_0**](ManagedUsersAPI.md#RevokeManagedUserEditorSession_0) | **Delete** /managed-users/{id}/editor-sessions/{sessionId} | End one editor session of a managed user
-[**RevokeManagedUserEditorSessions_0**](ManagedUsersAPI.md#RevokeManagedUserEditorSessions_0) | **Delete** /managed-users/{id}/editor-sessions | End every editor session of a managed user
-[**SetManagedUserDesignDefaults_0**](ManagedUsersAPI.md#SetManagedUserDesignDefaults_0) | **Put** /managed-users/{id}/design-defaults | Set or clear design defaults for one managed user
-[**SetManagedUserLimits_0**](ManagedUsersAPI.md#SetManagedUserLimits_0) | **Put** /managed-users/{id}/limits | Set or clear the monthly credit cap for one managed user
-[**UpdateManagedUser_0**](ManagedUsersAPI.md#UpdateManagedUser_0) | **Put** /managed-users/{id} | Update Managed User
+[**CopyPresetForManagedUser**](ManagedUsersAPI.md#CopyPresetForManagedUser) | **Post** /managed-users/{id}/presets/{key}/copy | Give a managed user a copy of one of your presets
+[**CreateCompositionFromPreset**](ManagedUsersAPI.md#CreateCompositionFromPreset) | **Post** /managed-users/{id}/presets/{key}/composition | Create a composition from one of your presets in one call
+[**CreateManagedUser**](ManagedUsersAPI.md#CreateManagedUser) | **Post** /managed-users | Create Managed User
+[**CreateManagedUserEditorSession**](ManagedUsersAPI.md#CreateManagedUserEditorSession) | **Post** /managed-users/{id}/editor-sessions | Create an editor session for a managed user
+[**DeleteManagedUser**](ManagedUsersAPI.md#DeleteManagedUser) | **Delete** /managed-users/{id} | Delete Managed User
+[**GetAllManagedUsers**](ManagedUsersAPI.md#GetAllManagedUsers) | **Get** /managed-users | Get Managed Users
+[**GetManagedUserById**](ManagedUsersAPI.md#GetManagedUserById) | **Get** /managed-users/{id} | Get Managed User By ID
+[**GetManagedUserDesignDefaults**](ManagedUsersAPI.md#GetManagedUserDesignDefaults) | **Get** /managed-users/{id}/design-defaults | Read design defaults for one managed user
+[**GetManagedUserLimits**](ManagedUsersAPI.md#GetManagedUserLimits) | **Get** /managed-users/{id}/limits | Read monthly credit cap and usage for one managed user
+[**GetManagedUserStorageUsage**](ManagedUsersAPI.md#GetManagedUserStorageUsage) | **Get** /managed-users/{id}/storage-usage | Storage used by one managed user&#39;s uploads
+[**GetManagedUserUsage**](ManagedUsersAPI.md#GetManagedUserUsage) | **Get** /managed-users/{id}/usage | What a managed user&#39;s editor sessions spent
+[**GetManagedUsersByManagerId**](ManagedUsersAPI.md#GetManagedUsersByManagerId) | **Get** /users/{managerId}/managed-users | Get Managed Users By Manager
+[**ListManagedUserEntries**](ManagedUsersAPI.md#ListManagedUserEntries) | **Get** /managed-users/{id}/entries | List entries across a managed user&#39;s compositions
+[**RevokeManagedUserEditorSession**](ManagedUsersAPI.md#RevokeManagedUserEditorSession) | **Delete** /managed-users/{id}/editor-sessions/{sessionId} | End one editor session of a managed user
+[**RevokeManagedUserEditorSessions**](ManagedUsersAPI.md#RevokeManagedUserEditorSessions) | **Delete** /managed-users/{id}/editor-sessions | End every editor session of a managed user
+[**SetManagedUserDesignDefaults**](ManagedUsersAPI.md#SetManagedUserDesignDefaults) | **Put** /managed-users/{id}/design-defaults | Set or clear design defaults for one managed user
+[**SetManagedUserLimits**](ManagedUsersAPI.md#SetManagedUserLimits) | **Put** /managed-users/{id}/limits | Set or clear the monthly credit cap for one managed user
+[**UpdateManagedUser**](ManagedUsersAPI.md#UpdateManagedUser) | **Put** /managed-users/{id} | Update Managed User
 
 
 
-## CopyPresetForManagedUser_0
+## CopyPresetForManagedUser
 
-> PartnerPresetCopyResponse CopyPresetForManagedUser_0(ctx, id, key).IdempotencyKey(idempotencyKey).CopyPartnerPresetRequest(copyPartnerPresetRequest).Execute()
+> PartnerPresetCopyResponse CopyPresetForManagedUser(ctx, id, key).IdempotencyKey(idempotencyKey).CopyPartnerPresetRequest(copyPartnerPresetRequest).Execute()
 
 Give a managed user a copy of one of your presets
 
@@ -52,13 +53,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.CopyPresetForManagedUser_0(context.Background(), id, key).IdempotencyKey(idempotencyKey).CopyPartnerPresetRequest(copyPartnerPresetRequest).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.CopyPresetForManagedUser(context.Background(), id, key).IdempotencyKey(idempotencyKey).CopyPartnerPresetRequest(copyPartnerPresetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CopyPresetForManagedUser_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CopyPresetForManagedUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CopyPresetForManagedUser_0`: PartnerPresetCopyResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CopyPresetForManagedUser_0`: %v\n", resp)
+	// response from `CopyPresetForManagedUser`: PartnerPresetCopyResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CopyPresetForManagedUser`: %v\n", resp)
 }
 ```
 
@@ -101,9 +102,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateCompositionFromPreset_0
+## CreateCompositionFromPreset
 
-> CreateCompositionFromWidget201Response CreateCompositionFromPreset_0(ctx, id, key).IdempotencyKey(idempotencyKey).CreateCompositionFromPresetRequest(createCompositionFromPresetRequest).Execute()
+> CompositionResponse CreateCompositionFromPreset(ctx, id, key).IdempotencyKey(idempotencyKey).CreateCompositionFromPresetRequest(createCompositionFromPresetRequest).Execute()
 
 Create a composition from one of your presets in one call
 
@@ -129,13 +130,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.CreateCompositionFromPreset_0(context.Background(), id, key).IdempotencyKey(idempotencyKey).CreateCompositionFromPresetRequest(createCompositionFromPresetRequest).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.CreateCompositionFromPreset(context.Background(), id, key).IdempotencyKey(idempotencyKey).CreateCompositionFromPresetRequest(createCompositionFromPresetRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateCompositionFromPreset_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateCompositionFromPreset``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateCompositionFromPreset_0`: CreateCompositionFromWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateCompositionFromPreset_0`: %v\n", resp)
+	// response from `CreateCompositionFromPreset`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateCompositionFromPreset`: %v\n", resp)
 }
 ```
 
@@ -162,7 +163,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionFromWidget201Response**](CreateCompositionFromWidget201Response.md)
+[**CompositionResponse**](CompositionResponse.md)
 
 ### Authorization
 
@@ -178,9 +179,77 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateManagedUserEditorSession_0
+## CreateManagedUser
 
-> EditorSessionResponse CreateManagedUserEditorSession_0(ctx, id).CreateEditorSessionRequest(createEditorSessionRequest).Execute()
+> ManagedUserResponse CreateManagedUser(ctx).IdempotencyKey(idempotencyKey).CreateManagedUserRequest(createManagedUserRequest).Execute()
+
+Create Managed User
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
+	createManagedUserRequest := *openapiclient.NewCreateManagedUserRequest("external-user-123") // CreateManagedUserRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ManagedUsersAPI.CreateManagedUser(context.Background()).IdempotencyKey(idempotencyKey).CreateManagedUserRequest(createManagedUserRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateManagedUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateManagedUser`: ManagedUserResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateManagedUser`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateManagedUserRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
+ **createManagedUserRequest** | [**CreateManagedUserRequest**](CreateManagedUserRequest.md) |  | 
+
+### Return type
+
+[**ManagedUserResponse**](ManagedUserResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateManagedUserEditorSession
+
+> EditorSessionResponse CreateManagedUserEditorSession(ctx, id).CreateEditorSessionRequest(createEditorSessionRequest).Execute()
 
 Create an editor session for a managed user
 
@@ -204,13 +273,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.CreateManagedUserEditorSession_0(context.Background(), id).CreateEditorSessionRequest(createEditorSessionRequest).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.CreateManagedUserEditorSession(context.Background(), id).CreateEditorSessionRequest(createEditorSessionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateManagedUserEditorSession_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateManagedUserEditorSession``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateManagedUserEditorSession_0`: EditorSessionResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateManagedUserEditorSession_0`: %v\n", resp)
+	// response from `CreateManagedUserEditorSession`: EditorSessionResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateManagedUserEditorSession`: %v\n", resp)
 }
 ```
 
@@ -250,77 +319,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateManagedUser_0
+## DeleteManagedUser
 
-> ManagedUserResponse CreateManagedUser_0(ctx).IdempotencyKey(idempotencyKey).CreateManagedUserRequest(createManagedUserRequest).Execute()
-
-Create Managed User
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
-	createManagedUserRequest := *openapiclient.NewCreateManagedUserRequest("external-user-123") // CreateManagedUserRequest | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.CreateManagedUser_0(context.Background()).IdempotencyKey(idempotencyKey).CreateManagedUserRequest(createManagedUserRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.CreateManagedUser_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreateManagedUser_0`: ManagedUserResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.CreateManagedUser_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreateManagedUserRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
- **createManagedUserRequest** | [**CreateManagedUserRequest**](CreateManagedUserRequest.md) |  | 
-
-### Return type
-
-[**ManagedUserResponse**](ManagedUserResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## DeleteManagedUser_0
-
-> DeleteManagedUser200Response DeleteManagedUser_0(ctx, id).Execute()
+> ManagedUserRemovalResponse DeleteManagedUser(ctx, id).Execute()
 
 Delete Managed User
 
@@ -343,13 +344,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.DeleteManagedUser_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.DeleteManagedUser(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.DeleteManagedUser_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.DeleteManagedUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteManagedUser_0`: DeleteManagedUser200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.DeleteManagedUser_0`: %v\n", resp)
+	// response from `DeleteManagedUser`: ManagedUserRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.DeleteManagedUser`: %v\n", resp)
 }
 ```
 
@@ -372,7 +373,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeleteManagedUser200Response**](DeleteManagedUser200Response.md)
+[**ManagedUserRemovalResponse**](ManagedUserRemovalResponse.md)
 
 ### Authorization
 
@@ -388,9 +389,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAllManagedUsers_0
+## GetAllManagedUsers
 
-> GetAllManagedUsers200Response GetAllManagedUsers_0(ctx).Page(page).Size(size).Sort(sort).Execute()
+> GetAllManagedUsers200Response GetAllManagedUsers(ctx).Page(page).Size(size).Sort(sort).Execute()
 
 Get Managed Users
 
@@ -415,13 +416,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetAllManagedUsers_0(context.Background()).Page(page).Size(size).Sort(sort).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetAllManagedUsers(context.Background()).Page(page).Size(size).Sort(sort).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetAllManagedUsers_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetAllManagedUsers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAllManagedUsers_0`: GetAllManagedUsers200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetAllManagedUsers_0`: %v\n", resp)
+	// response from `GetAllManagedUsers`: GetAllManagedUsers200Response
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetAllManagedUsers`: %v\n", resp)
 }
 ```
 
@@ -458,9 +459,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUserById_0
+## GetManagedUserById
 
-> ManagedUserResponse GetManagedUserById_0(ctx, id).Execute()
+> ManagedUserResponse GetManagedUserById(ctx, id).Execute()
 
 Get Managed User By ID
 
@@ -483,13 +484,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserById_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserById(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserById_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserById``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserById_0`: ManagedUserResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserById_0`: %v\n", resp)
+	// response from `GetManagedUserById`: ManagedUserResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserById`: %v\n", resp)
 }
 ```
 
@@ -528,9 +529,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUserDesignDefaults_0
+## GetManagedUserDesignDefaults
 
-> GetPartnerDesignDefaults200Response GetManagedUserDesignDefaults_0(ctx, id).Execute()
+> DesignDefaultsResponse GetManagedUserDesignDefaults(ctx, id).Execute()
 
 Read design defaults for one managed user
 
@@ -551,13 +552,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserDesignDefaults_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserDesignDefaults(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserDesignDefaults_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserDesignDefaults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserDesignDefaults_0`: GetPartnerDesignDefaults200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserDesignDefaults_0`: %v\n", resp)
+	// response from `GetManagedUserDesignDefaults`: DesignDefaultsResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserDesignDefaults`: %v\n", resp)
 }
 ```
 
@@ -580,7 +581,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerDesignDefaults200Response**](GetPartnerDesignDefaults200Response.md)
+[**DesignDefaultsResponse**](DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -596,9 +597,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUserLimits_0
+## GetManagedUserLimits
 
-> GetManagedUserLimits200Response GetManagedUserLimits_0(ctx, id).Execute()
+> ManagedUserLimitsResponse GetManagedUserLimits(ctx, id).Execute()
 
 Read monthly credit cap and usage for one managed user
 
@@ -619,13 +620,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserLimits_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserLimits(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserLimits_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserLimits``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserLimits_0`: GetManagedUserLimits200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserLimits_0`: %v\n", resp)
+	// response from `GetManagedUserLimits`: ManagedUserLimitsResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserLimits`: %v\n", resp)
 }
 ```
 
@@ -648,7 +649,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetManagedUserLimits200Response**](GetManagedUserLimits200Response.md)
+[**ManagedUserLimitsResponse**](ManagedUserLimitsResponse.md)
 
 ### Authorization
 
@@ -664,9 +665,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUserStorageUsage_0
+## GetManagedUserStorageUsage
 
-> GetManagedUserStorageUsage200Response GetManagedUserStorageUsage_0(ctx, id).Execute()
+> GetManagedUserStorageUsage200Response GetManagedUserStorageUsage(ctx, id).Execute()
 
 Storage used by one managed user's uploads
 
@@ -687,13 +688,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserStorageUsage_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserStorageUsage(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserStorageUsage_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserStorageUsage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserStorageUsage_0`: GetManagedUserStorageUsage200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserStorageUsage_0`: %v\n", resp)
+	// response from `GetManagedUserStorageUsage`: GetManagedUserStorageUsage200Response
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserStorageUsage`: %v\n", resp)
 }
 ```
 
@@ -732,9 +733,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUserUsage_0
+## GetManagedUserUsage
 
-> ManagedUserUsageResponse GetManagedUserUsage_0(ctx, id).StartDate(startDate).EndDate(endDate).Execute()
+> ManagedUserUsageResponse GetManagedUserUsage(ctx, id).StartDate(startDate).EndDate(endDate).Execute()
 
 What a managed user's editor sessions spent
 
@@ -759,13 +760,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserUsage_0(context.Background(), id).StartDate(startDate).EndDate(endDate).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUserUsage(context.Background(), id).StartDate(startDate).EndDate(endDate).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserUsage_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUserUsage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUserUsage_0`: ManagedUserUsageResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserUsage_0`: %v\n", resp)
+	// response from `GetManagedUserUsage`: ManagedUserUsageResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUserUsage`: %v\n", resp)
 }
 ```
 
@@ -806,9 +807,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetManagedUsersByManagerId_0
+## GetManagedUsersByManagerId
 
-> GetManagedUsersByManagerIdResponse GetManagedUsersByManagerId_0(ctx, managerId).Page(page).Size(size).Sort(sort).Execute()
+> GetManagedUsersByManagerIdResponse GetManagedUsersByManagerId(ctx, managerId).Page(page).Size(size).Sort(sort).Execute()
 
 Get Managed Users By Manager
 
@@ -834,13 +835,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId_0(context.Background(), managerId).Page(page).Size(size).Sort(sort).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId(context.Background(), managerId).Page(page).Size(size).Sort(sort).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUsersByManagerId_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUsersByManagerId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetManagedUsersByManagerId_0`: GetManagedUsersByManagerIdResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUsersByManagerId_0`: %v\n", resp)
+	// response from `GetManagedUsersByManagerId`: GetManagedUsersByManagerIdResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.GetManagedUsersByManagerId`: %v\n", resp)
 }
 ```
 
@@ -882,9 +883,98 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RevokeManagedUserEditorSession_0
+## ListManagedUserEntries
 
-> DeleteManagedUser200Response RevokeManagedUserEditorSession_0(ctx, id, sessionId).Execute()
+> ManagedUserEntriesPageSuccess ListManagedUserEntries(ctx, id).CompositionId(compositionId).Table(table).Limit(limit).Order(order).Since(since).Until(until).Cursor(cursor).Context(context).Filter(filter).Execute()
+
+List entries across a managed user's compositions
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	compositionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+	table := "table_example" // string |  (optional)
+	limit := int32(56) // int32 |  (optional) (default to 25)
+	order := "order_example" // string | `desc` (the default) lists the newest entry first, `asc` the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  (optional) (default to "desc")
+	since := time.Now() // time.Time | Only entries made at this time or later: `since` is INCLUSIVE (an entry made at exactly `since` is returned). A date and time with an offset, such as `2026-10-01T00:00:00Z`; anything else answers 400 `INVALID_SINCE`. An entry with no time never matches, and a table with no time column answers 400 `ENTRY_TABLE_HAS_NO_TIME`.  (optional)
+	until := time.Now() // time.Time | Only entries made before this time: `until` is EXCLUSIVE (an entry made at exactly `until` is NOT returned), so `since=A&until=B` followed by `since=B&until=C` counts every entry once. Same form and same refusals as `since` (400 `INVALID_UNTIL`).  (optional)
+	cursor := "cursor_example" // string |  (optional)
+	context := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters. (optional)
+	filter := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ManagedUsersAPI.ListManagedUserEntries(context.Background(), id).CompositionId(compositionId).Table(table).Limit(limit).Order(order).Since(since).Until(until).Cursor(cursor).Context(context).Filter(filter).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.ListManagedUserEntries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListManagedUserEntries`: ManagedUserEntriesPageSuccess
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.ListManagedUserEntries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListManagedUserEntriesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **compositionId** | **string** |  | 
+ **table** | **string** |  | 
+ **limit** | **int32** |  | [default to 25]
+ **order** | **string** | &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  | [default to &quot;desc&quot;]
+ **since** | **time.Time** | Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;.  | 
+ **until** | **time.Time** | Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;).  | 
+ **cursor** | **string** |  | 
+ **context** | **map[string]map[string]string** | Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | 
+ **filter** | **map[string]map[string]string** | Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | 
+
+### Return type
+
+[**ManagedUserEntriesPageSuccess**](ManagedUserEntriesPageSuccess.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RevokeManagedUserEditorSession
+
+> ManagedUserRemovalResponse RevokeManagedUserEditorSession(ctx, id, sessionId).Execute()
 
 End one editor session of a managed user
 
@@ -908,13 +998,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSession_0(context.Background(), id, sessionId).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSession(context.Background(), id, sessionId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.RevokeManagedUserEditorSession_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.RevokeManagedUserEditorSession``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RevokeManagedUserEditorSession_0`: DeleteManagedUser200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.RevokeManagedUserEditorSession_0`: %v\n", resp)
+	// response from `RevokeManagedUserEditorSession`: ManagedUserRemovalResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.RevokeManagedUserEditorSession`: %v\n", resp)
 }
 ```
 
@@ -939,7 +1029,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeleteManagedUser200Response**](DeleteManagedUser200Response.md)
+[**ManagedUserRemovalResponse**](ManagedUserRemovalResponse.md)
 
 ### Authorization
 
@@ -955,9 +1045,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RevokeManagedUserEditorSessions_0
+## RevokeManagedUserEditorSessions
 
-> RevokeManagedUserEditorSessionsResponse RevokeManagedUserEditorSessions_0(ctx, id).Execute()
+> RevokeManagedUserEditorSessionsResponse RevokeManagedUserEditorSessions(ctx, id).Execute()
 
 End every editor session of a managed user
 
@@ -980,13 +1070,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSessions_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.RevokeManagedUserEditorSessions(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.RevokeManagedUserEditorSessions_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.RevokeManagedUserEditorSessions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RevokeManagedUserEditorSessions_0`: RevokeManagedUserEditorSessionsResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.RevokeManagedUserEditorSessions_0`: %v\n", resp)
+	// response from `RevokeManagedUserEditorSessions`: RevokeManagedUserEditorSessionsResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.RevokeManagedUserEditorSessions`: %v\n", resp)
 }
 ```
 
@@ -1025,9 +1115,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetManagedUserDesignDefaults_0
+## SetManagedUserDesignDefaults
 
-> GetPartnerDesignDefaults200Response SetManagedUserDesignDefaults_0(ctx, id).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
+> DesignDefaultsResponse SetManagedUserDesignDefaults(ctx, id).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
 
 Set or clear design defaults for one managed user
 
@@ -1051,13 +1141,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.SetManagedUserDesignDefaults_0(context.Background(), id).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.SetManagedUserDesignDefaults(context.Background(), id).SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.SetManagedUserDesignDefaults_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.SetManagedUserDesignDefaults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetManagedUserDesignDefaults_0`: GetPartnerDesignDefaults200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.SetManagedUserDesignDefaults_0`: %v\n", resp)
+	// response from `SetManagedUserDesignDefaults`: DesignDefaultsResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.SetManagedUserDesignDefaults`: %v\n", resp)
 }
 ```
 
@@ -1081,7 +1171,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPartnerDesignDefaults200Response**](GetPartnerDesignDefaults200Response.md)
+[**DesignDefaultsResponse**](DesignDefaultsResponse.md)
 
 ### Authorization
 
@@ -1097,9 +1187,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetManagedUserLimits_0
+## SetManagedUserLimits
 
-> GetManagedUserLimits200Response SetManagedUserLimits_0(ctx, id).SetManagedUserLimitsRequest(setManagedUserLimitsRequest).Execute()
+> ManagedUserLimitsResponse SetManagedUserLimits(ctx, id).SetManagedUserLimitsRequest(setManagedUserLimitsRequest).Execute()
 
 Set or clear the monthly credit cap for one managed user
 
@@ -1123,13 +1213,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.SetManagedUserLimits_0(context.Background(), id).SetManagedUserLimitsRequest(setManagedUserLimitsRequest).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.SetManagedUserLimits(context.Background(), id).SetManagedUserLimitsRequest(setManagedUserLimitsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.SetManagedUserLimits_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.SetManagedUserLimits``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetManagedUserLimits_0`: GetManagedUserLimits200Response
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.SetManagedUserLimits_0`: %v\n", resp)
+	// response from `SetManagedUserLimits`: ManagedUserLimitsResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.SetManagedUserLimits`: %v\n", resp)
 }
 ```
 
@@ -1153,7 +1243,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetManagedUserLimits200Response**](GetManagedUserLimits200Response.md)
+[**ManagedUserLimitsResponse**](ManagedUserLimitsResponse.md)
 
 ### Authorization
 
@@ -1169,9 +1259,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateManagedUser_0
+## UpdateManagedUser
 
-> ManagedUserResponse UpdateManagedUser_0(ctx, id).IdempotencyKey(idempotencyKey).UpdateManagedUser(updateManagedUser).Execute()
+> ManagedUserResponse UpdateManagedUser(ctx, id).IdempotencyKey(idempotencyKey).UpdateManagedUser(updateManagedUser).Execute()
 
 Update Managed User
 
@@ -1196,13 +1286,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.UpdateManagedUser_0(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateManagedUser(updateManagedUser).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.UpdateManagedUser(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateManagedUser(updateManagedUser).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.UpdateManagedUser_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.UpdateManagedUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateManagedUser_0`: ManagedUserResponse
-	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.UpdateManagedUser_0`: %v\n", resp)
+	// response from `UpdateManagedUser`: ManagedUserResponse
+	fmt.Fprintf(os.Stdout, "Response from `ManagedUsersAPI.UpdateManagedUser`: %v\n", resp)
 }
 ```
 

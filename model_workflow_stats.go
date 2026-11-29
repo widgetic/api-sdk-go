@@ -34,8 +34,10 @@ type WorkflowStats struct {
 	Nodes []WorkflowCounter `json:"nodes"`
 	// Visitors who took each connection.
 	Edges []WorkflowCounter `json:"edges"`
-	// Times moving on to a block failed (it did not load in time) and the visitor stayed.
+	// Times moving on to a block failed and the visitor stayed, whatever the reason: every failure is counted here, including the ones whose browser did not say why. A try is counted, not a visitor: a step is tried once more after 30 seconds, so one visitor can count twice. 
 	Failed []WorkflowCounter `json:"failed"`
+	// Why those failed, where the visitor's browser said why: one entry for each block and reason that has a count. The reasons of a block add up to at most its `failed` total, never more: a failure reported by an embed that does not say why (an older one) is in `failed` and in none of these, so a block whose reasons add up to less has some of unknown reason. Empty when no failure in the range had a reason. Sent by gateways that keep reasons; a client that reads a gateway without them treats a missing list as empty. 
+	FailedReasons []WorkflowFailureReasonCounter `json:"failedReasons,omitempty"`
 }
 
 type _WorkflowStats WorkflowStats
@@ -291,6 +293,38 @@ func (o *WorkflowStats) SetFailed(v []WorkflowCounter) {
 	o.Failed = v
 }
 
+// GetFailedReasons returns the FailedReasons field value if set, zero value otherwise.
+func (o *WorkflowStats) GetFailedReasons() []WorkflowFailureReasonCounter {
+	if o == nil || IsNil(o.FailedReasons) {
+		var ret []WorkflowFailureReasonCounter
+		return ret
+	}
+	return o.FailedReasons
+}
+
+// GetFailedReasonsOk returns a tuple with the FailedReasons field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowStats) GetFailedReasonsOk() ([]WorkflowFailureReasonCounter, bool) {
+	if o == nil || IsNil(o.FailedReasons) {
+		return nil, false
+	}
+	return o.FailedReasons, true
+}
+
+// HasFailedReasons returns a boolean if a field has been set.
+func (o *WorkflowStats) HasFailedReasons() bool {
+	if o != nil && !IsNil(o.FailedReasons) {
+		return true
+	}
+
+	return false
+}
+
+// SetFailedReasons gets a reference to the given []WorkflowFailureReasonCounter and assigns it to the FailedReasons field.
+func (o *WorkflowStats) SetFailedReasons(v []WorkflowFailureReasonCounter) {
+	o.FailedReasons = v
+}
+
 func (o WorkflowStats) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -313,6 +347,9 @@ func (o WorkflowStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["nodes"] = o.Nodes
 	toSerialize["edges"] = o.Edges
 	toSerialize["failed"] = o.Failed
+	if !IsNil(o.FailedReasons) {
+		toSerialize["failedReasons"] = o.FailedReasons
+	}
 	return toSerialize, nil
 }
 

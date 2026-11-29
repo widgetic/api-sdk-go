@@ -4,17 +4,17 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateCanvas_0**](CanvasesAPI.md#CreateCanvas_0) | **Post** /canvases | Create Canvas
-[**DeleteCanvas_0**](CanvasesAPI.md#DeleteCanvas_0) | **Delete** /canvases/{id} | Delete Canvas
-[**GetAllCanvases_0**](CanvasesAPI.md#GetAllCanvases_0) | **Get** /canvases | Get All Canvases
-[**GetCanvas_0**](CanvasesAPI.md#GetCanvas_0) | **Get** /canvases/{id} | Get Canvas
-[**UpdateCanvas_0**](CanvasesAPI.md#UpdateCanvas_0) | **Put** /canvases/{id} | Update Canvas
+[**CreateCanvas**](CanvasesAPI.md#CreateCanvas) | **Post** /canvases | Create Canvas
+[**DeleteCanvas**](CanvasesAPI.md#DeleteCanvas) | **Delete** /canvases/{id} | Delete Canvas
+[**GetAllCanvases**](CanvasesAPI.md#GetAllCanvases) | **Get** /canvases | Get All Canvases
+[**GetCanvas**](CanvasesAPI.md#GetCanvas) | **Get** /canvases/{id} | Get Canvas
+[**UpdateCanvas**](CanvasesAPI.md#UpdateCanvas) | **Put** /canvases/{id} | Update Canvas
 
 
 
-## CreateCanvas_0
+## CreateCanvas
 
-> CanvasResponse CreateCanvas_0(ctx).CreateCanvasRequest(createCanvasRequest).Execute()
+> CanvasResponse CreateCanvas(ctx).CreateCanvasRequest(createCanvasRequest).Execute()
 
 Create Canvas
 
@@ -37,13 +37,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CanvasesAPI.CreateCanvas_0(context.Background()).CreateCanvasRequest(createCanvasRequest).Execute()
+	resp, r, err := apiClient.CanvasesAPI.CreateCanvas(context.Background()).CreateCanvasRequest(createCanvasRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.CreateCanvas_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.CreateCanvas``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateCanvas_0`: CanvasResponse
-	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.CreateCanvas_0`: %v\n", resp)
+	// response from `CreateCanvas`: CanvasResponse
+	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.CreateCanvas`: %v\n", resp)
 }
 ```
 
@@ -78,9 +78,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteCanvas_0
+## DeleteCanvas
 
-> CanvasResponse DeleteCanvas_0(ctx, id).Execute()
+> CanvasResponse DeleteCanvas(ctx, id).Execute()
 
 Delete Canvas
 
@@ -103,13 +103,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CanvasesAPI.DeleteCanvas_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.CanvasesAPI.DeleteCanvas(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.DeleteCanvas_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.DeleteCanvas``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteCanvas_0`: CanvasResponse
-	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.DeleteCanvas_0`: %v\n", resp)
+	// response from `DeleteCanvas`: CanvasResponse
+	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.DeleteCanvas`: %v\n", resp)
 }
 ```
 
@@ -148,9 +148,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAllCanvases_0
+## GetAllCanvases
 
-> GetAllCanvasesResponse GetAllCanvases_0(ctx).Page(page).Size(size).Sort(sort).CreatedAfter(createdAfter).CreatedBefore(createdBefore).UpdatedAfter(updatedAfter).UpdatedBefore(updatedBefore).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+> GetAllCanvasesResponse GetAllCanvases(ctx).Page(page).Size(size).Sort(sort).CreatedAfter(createdAfter).CreatedBefore(createdBefore).UpdatedAfter(updatedAfter).UpdatedBefore(updatedBefore).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 
 Get All Canvases
 
@@ -182,13 +182,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CanvasesAPI.GetAllCanvases_0(context.Background()).Page(page).Size(size).Sort(sort).CreatedAfter(createdAfter).CreatedBefore(createdBefore).UpdatedAfter(updatedAfter).UpdatedBefore(updatedBefore).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+	resp, r, err := apiClient.CanvasesAPI.GetAllCanvases(context.Background()).Page(page).Size(size).Sort(sort).CreatedAfter(createdAfter).CreatedBefore(createdBefore).UpdatedAfter(updatedAfter).UpdatedBefore(updatedBefore).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.GetAllCanvases_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.GetAllCanvases``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAllCanvases_0`: GetAllCanvasesResponse
-	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.GetAllCanvases_0`: %v\n", resp)
+	// response from `GetAllCanvases`: GetAllCanvasesResponse
+	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.GetAllCanvases`: %v\n", resp)
 }
 ```
 
@@ -231,9 +231,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCanvas_0
+## GetCanvas
 
-> CanvasResponse GetCanvas_0(ctx, id).Execute()
+> CanvasResponse GetCanvas(ctx, id).Execute()
 
 Get Canvas
 
@@ -256,13 +256,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CanvasesAPI.GetCanvas_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.CanvasesAPI.GetCanvas(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.GetCanvas_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.GetCanvas``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCanvas_0`: CanvasResponse
-	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.GetCanvas_0`: %v\n", resp)
+	// response from `GetCanvas`: CanvasResponse
+	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.GetCanvas`: %v\n", resp)
 }
 ```
 
@@ -301,9 +301,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateCanvas_0
+## UpdateCanvas
 
-> CanvasResponse UpdateCanvas_0(ctx, id).UpdateCanvasRequest(updateCanvasRequest).Execute()
+> CanvasResponse UpdateCanvas(ctx, id).UpdateCanvasRequest(updateCanvasRequest).Execute()
 
 Update Canvas
 
@@ -327,13 +327,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CanvasesAPI.UpdateCanvas_0(context.Background(), id).UpdateCanvasRequest(updateCanvasRequest).Execute()
+	resp, r, err := apiClient.CanvasesAPI.UpdateCanvas(context.Background(), id).UpdateCanvasRequest(updateCanvasRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.UpdateCanvas_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CanvasesAPI.UpdateCanvas``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateCanvas_0`: CanvasResponse
-	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.UpdateCanvas_0`: %v\n", resp)
+	// response from `UpdateCanvas`: CanvasResponse
+	fmt.Fprintf(os.Stdout, "Response from `CanvasesAPI.UpdateCanvas`: %v\n", resp)
 }
 ```
 

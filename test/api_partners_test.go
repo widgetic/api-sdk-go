@@ -30,7 +30,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ConfirmPartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ConfirmPartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -44,7 +44,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.CreatePartnerExtraCreditsInvoice_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.CreatePartnerExtraCreditsInvoice(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -56,7 +56,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetMyPartners_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetMyPartners(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -70,7 +70,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAdapterConnections_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAdapterConnections(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -84,7 +84,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsByManagedUser_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsByManagedUser(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -98,7 +98,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsSummary_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsSummary(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -112,7 +112,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsTimeline_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsTimeline(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -126,7 +126,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsTopWidgets_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerAnalyticsTopWidgets(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -140,7 +140,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerBillingOverview_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerBillingOverview(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -154,7 +154,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerContract_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerContract(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -168,7 +168,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerCreditBalance_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerCreditBalance(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -182,7 +182,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerCreditTransactions_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerCreditTransactions(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -196,7 +196,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerDataDatabase_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerDataDatabase(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -210,7 +210,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerDesignDefaults_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerDesignDefaults(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -224,7 +224,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerEntryContextSigning_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerEntryContextSigning(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -238,7 +238,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerNotificationSettings_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerNotificationSettings(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -252,7 +252,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerStorageDestination_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerStorageDestination(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -266,7 +266,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerStorageUsage_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.GetPartnerStorageUsage(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -280,7 +280,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerNotificationDeliveries_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerNotificationDeliveries(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -294,7 +294,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerNotifications_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerNotifications(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -308,7 +308,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerPresets_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerPresets(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -322,7 +322,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerWorkflowPresets_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerWorkflowPresets(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -338,7 +338,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -352,7 +352,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerDataDatabase_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerDataDatabase(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -367,7 +367,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 		var key string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerPreset_0(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerPreset(context.Background(), partnerId, key).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -381,7 +381,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerStorageDestination_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerStorageDestination(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -396,7 +396,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 		var key string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerWorkflowPreset_0(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerWorkflowPreset(context.Background(), partnerId, key).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -411,7 +411,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 		var deliveryId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.ReplayPartnerNotificationDelivery_0(context.Background(), partnerId, deliveryId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.ReplayPartnerNotificationDelivery(context.Background(), partnerId, deliveryId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -425,7 +425,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RotatePartnerEntryContextSecret_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RotatePartnerEntryContextSecret(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -439,7 +439,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.RotatePartnerWebhookSecret_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.RotatePartnerWebhookSecret(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -453,7 +453,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SendPartnerNotificationTestEvent_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SendPartnerNotificationTestEvent(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -469,7 +469,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var adapterId string
 		var credentialKey string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerAdapterConnection_0(context.Background(), partnerId, adapterId, credentialKey).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerAdapterConnection(context.Background(), partnerId, adapterId, credentialKey).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -483,7 +483,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerDataDatabase_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerDataDatabase(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -497,7 +497,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerDesignDefaults_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerDesignDefaults(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -512,7 +512,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 		var key string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerPreset_0(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerPreset(context.Background(), partnerId, key).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -526,7 +526,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerStorageDestination_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerStorageDestination(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -541,7 +541,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 		var key string
 
-		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerWorkflowPreset_0(context.Background(), partnerId, key).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerWorkflowPreset(context.Background(), partnerId, key).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -555,7 +555,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.UpdatePartnerEntryContextSigning_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.UpdatePartnerEntryContextSigning(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -569,7 +569,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.UpdatePartnerNotificationSettings_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.UpdatePartnerNotificationSettings(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -583,7 +583,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.VerifyPartnerDataDatabase_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.VerifyPartnerDataDatabase(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -597,7 +597,7 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 		var partnerId string
 
-		resp, httpRes, err := apiClient.PartnersAPI.VerifyPartnerStorageDestination_0(context.Background(), partnerId).Execute()
+		resp, httpRes, err := apiClient.PartnersAPI.VerifyPartnerStorageDestination(context.Background(), partnerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -24,7 +24,372 @@ import (
 // UploadsAPIService UploadsAPI service
 type UploadsAPIService service
 
-type ApiUploadsGet_0Request struct {
+type ApiDeleteUploadRequest struct {
+	ctx context.Context
+	ApiService *UploadsAPIService
+	id string
+}
+
+func (r ApiDeleteUploadRequest) Execute() (*DeleteUpload200Response, *http.Response, error) {
+	return r.ApiService.DeleteUploadExecute(r)
+}
+
+/*
+DeleteUpload Delete an upload
+
+Removes the stored file and the upload row. A file in Widgetic's own storage gives back the space it took from
+the storage allowance it was charged to (the team's shared space for a file uploaded in a team workspace); a file in
+your own bucket is removed from your bucket. Deleting an upload that is already gone succeeds the same way as the
+first delete. A file you uploaded can always be deleted by you. A file in a team's workspace can also be deleted by
+the owner and by every active member of that team, whoever uploaded it (the files of a workspace are the whole
+team's). An upload that belongs to another account, or to a team you are not a member of, is not found.
+If the storage cannot be reached the call fails and nothing is marked deleted, so it can be repeated.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiDeleteUploadRequest
+*/
+func (a *UploadsAPIService) DeleteUpload(ctx context.Context, id string) ApiDeleteUploadRequest {
+	return ApiDeleteUploadRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return DeleteUpload200Response
+func (a *UploadsAPIService) DeleteUploadExecute(r ApiDeleteUploadRequest) (*DeleteUpload200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteUpload200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.DeleteUpload")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/uploads/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetUploadRequest struct {
+	ctx context.Context
+	ApiService *UploadsAPIService
+	id string
+}
+
+func (r ApiGetUploadRequest) Execute() (*UploadResponse, *http.Response, error) {
+	return r.ApiService.GetUploadExecute(r)
+}
+
+/*
+GetUpload Get an upload by id
+
+The details of one of the account's uploads. An upload that belongs to another account is not found.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The upload to read
+ @return ApiGetUploadRequest
+*/
+func (a *UploadsAPIService) GetUpload(ctx context.Context, id string) ApiGetUploadRequest {
+	return ApiGetUploadRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return UploadResponse
+func (a *UploadsAPIService) GetUploadExecute(r ApiGetUploadRequest) (*UploadResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UploadResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.GetUpload")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/uploads/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetUploadLimitsRequest struct {
+	ctx context.Context
+	ApiService *UploadsAPIService
+}
+
+func (r ApiGetUploadLimitsRequest) Execute() (*UploadLimitsResponse, *http.Response, error) {
+	return r.ApiService.GetUploadLimitsExecute(r)
+}
+
+/*
+GetUploadLimits Upload size limits and accepted file types
+
+The size limit and the accepted file types of the upload endpoints. Read them from here rather than hard-coding thresholds: they are configuration and can change. The limits are the same for every account, whatever its plan: `multipart_max_bytes` for a file sent in one request (10 MB) and `tus_max_bytes` for a resumable upload (250 MB).
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetUploadLimitsRequest
+*/
+func (a *UploadsAPIService) GetUploadLimits(ctx context.Context) ApiGetUploadLimitsRequest {
+	return ApiGetUploadLimitsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return UploadLimitsResponse
+func (a *UploadsAPIService) GetUploadLimitsExecute(r ApiGetUploadLimitsRequest) (*UploadLimitsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UploadLimitsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.GetUploadLimits")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/uploads/limits"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListUploadsRequest struct {
 	ctx context.Context
 	ApiService *UploadsAPIService
 	limit *int32
@@ -33,54 +398,54 @@ type ApiUploadsGet_0Request struct {
 }
 
 // Maximum number of files to return
-func (r ApiUploadsGet_0Request) Limit(limit int32) ApiUploadsGet_0Request {
+func (r ApiListUploadsRequest) Limit(limit int32) ApiListUploadsRequest {
 	r.limit = &limit
 	return r
 }
 
 // List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiUploadsGet_0Request) ManagedUserId(managedUserId string) ApiUploadsGet_0Request {
+func (r ApiListUploadsRequest) ManagedUserId(managedUserId string) ApiListUploadsRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiUploadsGet_0Request) ManagedUserExternalId(managedUserExternalId string) ApiUploadsGet_0Request {
+func (r ApiListUploadsRequest) ManagedUserExternalId(managedUserExternalId string) ApiListUploadsRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
-func (r ApiUploadsGet_0Request) Execute() (*UploadsGet200Response, *http.Response, error) {
-	return r.ApiService.UploadsGetExecute(r)
+func (r ApiListUploadsRequest) Execute() (*ListUploads200Response, *http.Response, error) {
+	return r.ApiService.ListUploadsExecute(r)
 }
 
 /*
-UploadsGet_0 List the account's uploads
+ListUploads List the account's uploads
 
-The files the account has uploaded, newest first. Deleted files are not listed. Returns at most `limit` files and has no further pages: a client that needs more narrows the list instead, for example to one managed user's files with `managedUserId` or `managedUserExternalId`. The files that visitors sent through a widget's upload adapter (`source` is `widget-visitor-upload`) are not part of this list, so that a popular widget does not push the account's own files out of it; naming one widget with `widgetId` lists what visitors sent to that widget as well.
+The files of the workspace the caller works in, newest first: the workspace's shared files (every member's, and those of members who have since left). The workspace is the one a person signed in on widgetic.com switched to, or the one an API key or a connection belongs to; an editor session names none and lists the files of the account. Deleted files are not listed. Returns at most `limit` files and has no further pages: a client that needs more narrows the list instead, for example to one managed user's files with `managedUserId` or `managedUserExternalId`. The files that visitors sent through a widget's upload adapter (`source` is `widget-visitor-upload`) are not part of this list, so that a popular widget does not push the account's own files out of it; naming one widget with `widgetId` lists what visitors sent to that widget as well.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiUploadsGet_0Request
+ @return ApiListUploadsRequest
 */
-func (a *UploadsAPIService) UploadsGet(ctx context.Context) ApiUploadsGet_0Request {
-	return ApiUploadsGet_0Request{
+func (a *UploadsAPIService) ListUploads(ctx context.Context) ApiListUploadsRequest {
+	return ApiListUploadsRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return UploadsGet200Response
-func (a *UploadsAPIService) UploadsGetExecute(r ApiUploadsGet_0Request) (*UploadsGet200Response, *http.Response, error) {
+//  @return ListUploads200Response
+func (a *UploadsAPIService) ListUploadsExecute(r ApiListUploadsRequest) (*ListUploads200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UploadsGet200Response
+		localVarReturnValue  *ListUploads200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadsGet")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.ListUploads")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -189,369 +554,7 @@ func (a *UploadsAPIService) UploadsGetExecute(r ApiUploadsGet_0Request) (*Upload
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUploadsIdDelete_0Request struct {
-	ctx context.Context
-	ApiService *UploadsAPIService
-	id string
-}
-
-func (r ApiUploadsIdDelete_0Request) Execute() (*UploadsIdDelete200Response, *http.Response, error) {
-	return r.ApiService.UploadsIdDeleteExecute(r)
-}
-
-/*
-UploadsIdDelete_0 Delete an upload
-
-Removes the stored file and the upload row. A file in Widgetic's own storage gives back the space it took from
-your storage allowance; a file in your own bucket is removed from your bucket. Deleting an upload that is
-already gone succeeds the same way as the first delete. An upload that belongs to another account is not found.
-If the storage cannot be reached the call fails and nothing is marked deleted, so it can be repeated.
-
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id
- @return ApiUploadsIdDelete_0Request
-*/
-func (a *UploadsAPIService) UploadsIdDelete(ctx context.Context, id string) ApiUploadsIdDelete_0Request {
-	return ApiUploadsIdDelete_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return UploadsIdDelete200Response
-func (a *UploadsAPIService) UploadsIdDeleteExecute(r ApiUploadsIdDelete_0Request) (*UploadsIdDelete200Response, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UploadsIdDelete200Response
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadsIdDelete")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/uploads/{id}"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUploadsIdGet_0Request struct {
-	ctx context.Context
-	ApiService *UploadsAPIService
-	id string
-}
-
-func (r ApiUploadsIdGet_0Request) Execute() (*UploadResponse, *http.Response, error) {
-	return r.ApiService.UploadsIdGetExecute(r)
-}
-
-/*
-UploadsIdGet_0 Get an upload by id
-
-The details of one of the account's uploads. An upload that belongs to another account is not found.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The upload to read
- @return ApiUploadsIdGet_0Request
-*/
-func (a *UploadsAPIService) UploadsIdGet(ctx context.Context, id string) ApiUploadsIdGet_0Request {
-	return ApiUploadsIdGet_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return UploadResponse
-func (a *UploadsAPIService) UploadsIdGetExecute(r ApiUploadsIdGet_0Request) (*UploadResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UploadResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadsIdGet")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/uploads/{id}"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUploadsLimitsGet_0Request struct {
-	ctx context.Context
-	ApiService *UploadsAPIService
-}
-
-func (r ApiUploadsLimitsGet_0Request) Execute() (*UploadLimitsResponse, *http.Response, error) {
-	return r.ApiService.UploadsLimitsGetExecute(r)
-}
-
-/*
-UploadsLimitsGet_0 Upload size limits and accepted file types
-
-The size limit and the accepted file types of the upload endpoints. Read them from here rather than hard-coding thresholds: they are configuration and can change. The limits are the same for every account, whatever its plan: `multipart_max_bytes` for a file sent in one request (10 MB) and `tus_max_bytes` for a resumable upload (250 MB).
-
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiUploadsLimitsGet_0Request
-*/
-func (a *UploadsAPIService) UploadsLimitsGet(ctx context.Context) ApiUploadsLimitsGet_0Request {
-	return ApiUploadsLimitsGet_0Request{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-//  @return UploadLimitsResponse
-func (a *UploadsAPIService) UploadsLimitsGetExecute(r ApiUploadsLimitsGet_0Request) (*UploadLimitsResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UploadLimitsResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadsLimitsGet")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/uploads/limits"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUploadsPost_0Request struct {
+type ApiUploadFileRequest struct {
 	ctx context.Context
 	ApiService *UploadsAPIService
 	file *os.File
@@ -563,47 +566,47 @@ type ApiUploadsPost_0Request struct {
 }
 
 // The file to store
-func (r ApiUploadsPost_0Request) File(file *os.File) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) File(file *os.File) ApiUploadFileRequest {
 	r.file = file
 	return r
 }
 
 // What the file is for. Send &#x60;content-property&#x60; for media that becomes widget content (images, video and PDF); the other values are used by Widgetic&#39;s own editor. 
-func (r ApiUploadsPost_0Request) ContextType(contextType string) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) ContextType(contextType string) ApiUploadFileRequest {
 	r.contextType = &contextType
 	return r
 }
 
 // Which part of the product, or which client, the file comes from
-func (r ApiUploadsPost_0Request) Source(source string) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) Source(source string) ApiUploadFileRequest {
 	r.source = &source
 	return r
 }
 
 // Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiUploadsPost_0Request) ManagedUserId(managedUserId string) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) ManagedUserId(managedUserId string) ApiUploadFileRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiUploadsPost_0Request) ManagedUserExternalId(managedUserExternalId string) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) ManagedUserExternalId(managedUserExternalId string) ApiUploadFileRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
 // Where in your product you use the file. It is kept with the file, so that a customer&#39;s storage can be counted by purpose (&#x60;getManagedUserStorageUsage&#x60;). Optional; any other value is refused with 400 and &#x60;UPLOAD_INVALID_PURPOSE&#x60;.
-func (r ApiUploadsPost_0Request) Purpose(purpose string) ApiUploadsPost_0Request {
+func (r ApiUploadFileRequest) Purpose(purpose string) ApiUploadFileRequest {
 	r.purpose = &purpose
 	return r
 }
 
-func (r ApiUploadsPost_0Request) Execute() (*UploadResponse, *http.Response, error) {
-	return r.ApiService.UploadsPostExecute(r)
+func (r ApiUploadFileRequest) Execute() (*UploadResponse, *http.Response, error) {
+	return r.ApiService.UploadFileExecute(r)
 }
 
 /*
-UploadsPost_0 Upload a file
+UploadFile Upload a file
 
 Stores one file for the account and returns its public address. This is how a user's own images,
 video and PDFs reach a widget's content.
@@ -615,7 +618,7 @@ working in: inside a team, the team's shared storage; inside their own workspace
 organization API key, and a Shopify store's session, always work in that team's shared storage. A personal
 API key or an SDK token always uses the account's own allowance. The two never add up and one never lends
 room to the other. A file over the size limit is refused with 413 and `UPLOAD_TOO_LARGE`, and a
-type that is not accepted with 415 and `UPLOAD_UNSUPPORTED_TYPE`; `uploadsLimitsGet` lists the size
+type that is not accepted with 415 and `UPLOAD_UNSUPPORTED_TYPE`; `getUploadLimits` lists the size
 limit and the accepted types.
 
 A file is judged by what is in it, not by the type it is sent as. A file that is not the type it claims (a
@@ -634,7 +637,7 @@ other team, and a person's own workspace, get the shorter message.
 
 To upload the file for one of your managed users, send `managedUserId` (Widgetic's id for the user) or
 `managedUserExternalId` (your own identifier for the user), not both. The file stays in your account and
-counts against its allowance; the tag lets you list one user's files with `uploadsGet`. The managed user
+counts against its allowance; the tag lets you list one user's files with `listUploads`. The managed user
 must be yours and active: one that is not yours, or does not exist, is refused with 404 and
 `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`, before the
 file is stored. The tag is set here and does not change afterwards.
@@ -662,10 +665,10 @@ told that the feature is not available right now.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiUploadsPost_0Request
+ @return ApiUploadFileRequest
 */
-func (a *UploadsAPIService) UploadsPost(ctx context.Context) ApiUploadsPost_0Request {
-	return ApiUploadsPost_0Request{
+func (a *UploadsAPIService) UploadFile(ctx context.Context) ApiUploadFileRequest {
+	return ApiUploadFileRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -673,7 +676,7 @@ func (a *UploadsAPIService) UploadsPost(ctx context.Context) ApiUploadsPost_0Req
 
 // Execute executes the request
 //  @return UploadResponse
-func (a *UploadsAPIService) UploadsPostExecute(r ApiUploadsPost_0Request) (*UploadResponse, *http.Response, error) {
+func (a *UploadsAPIService) UploadFileExecute(r ApiUploadFileRequest) (*UploadResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -681,7 +684,7 @@ func (a *UploadsAPIService) UploadsPostExecute(r ApiUploadsPost_0Request) (*Uplo
 		localVarReturnValue  *UploadResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadsPost")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.UploadFile")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

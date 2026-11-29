@@ -27,6 +27,8 @@ type PublicWorkflowEventsRequestEventsInner struct {
 	Id string `json:"id" validate:"regexp=^[A-Za-z0-9_-]{1,64}$"`
 	// How many times (1 when not given).
 	C *int32 `json:"c,omitempty"`
+	// Only on an `f` event: why moving the visitor on failed. `t` the composition did not appear in time, `e` the widget in it reported an error, `b` the composition could not be built, `o` another reason (a step was already on its way, or the page was going away). Left out by an embed that does not say why; a letter this server does not know is read as left out, and the failure is still counted. On an `n` or an `e` event it is ignored. Never a message: one letter, so that nothing a visitor typed can ride on it. 
+	R *string `json:"r,omitempty"`
 }
 
 type _PublicWorkflowEventsRequestEventsInner PublicWorkflowEventsRequestEventsInner
@@ -130,6 +132,38 @@ func (o *PublicWorkflowEventsRequestEventsInner) SetC(v int32) {
 	o.C = &v
 }
 
+// GetR returns the R field value if set, zero value otherwise.
+func (o *PublicWorkflowEventsRequestEventsInner) GetR() string {
+	if o == nil || IsNil(o.R) {
+		var ret string
+		return ret
+	}
+	return *o.R
+}
+
+// GetROk returns a tuple with the R field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PublicWorkflowEventsRequestEventsInner) GetROk() (*string, bool) {
+	if o == nil || IsNil(o.R) {
+		return nil, false
+	}
+	return o.R, true
+}
+
+// HasR returns a boolean if a field has been set.
+func (o *PublicWorkflowEventsRequestEventsInner) HasR() bool {
+	if o != nil && !IsNil(o.R) {
+		return true
+	}
+
+	return false
+}
+
+// SetR gets a reference to the given string and assigns it to the R field.
+func (o *PublicWorkflowEventsRequestEventsInner) SetR(v string) {
+	o.R = &v
+}
+
 func (o PublicWorkflowEventsRequestEventsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -144,6 +178,9 @@ func (o PublicWorkflowEventsRequestEventsInner) ToMap() (map[string]interface{},
 	toSerialize["id"] = o.Id
 	if !IsNil(o.C) {
 		toSerialize["c"] = o.C
+	}
+	if !IsNil(o.R) {
+		toSerialize["r"] = o.R
 	}
 	return toSerialize, nil
 }

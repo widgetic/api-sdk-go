@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Colors** | Pointer to [**[]BrandColor**](BrandColor.md) | The whole list of colors (it replaces the saved list). | [optional] 
 **Fonts** | Pointer to [**PatchBrandKitRequestFonts**](PatchBrandKitRequestFonts.md) |  | [optional] 
+**TextStyles** | Pointer to [**[]BrandTextStyle**](BrandTextStyle.md) | The whole list of text styles (it replaces the saved list). An empty list removes them, and the fonts by role apply again. Left out, the saved text styles stay as they are. | [optional] 
 **Spacing** | Pointer to [**PatchBrandKitRequestSpacing**](PatchBrandKitRequestSpacing.md) |  | [optional] 
 **CornerRadius** | Pointer to **int32** | One corner radius in pixels for the whole kit; the small, medium and large radii are made from it. 0 gives square corners. A radius step sent in &#x60;spacing&#x60; wins over the one made from this value. | [optional] 
 **Instructions** | Pointer to **string** | The kit owner&#39;s style notes (see &#x60;tokens.instructions&#x60;). An empty string removes them. | [optional] 
@@ -79,6 +80,31 @@ SetFonts sets Fonts field to given value.
 `func (o *PatchBrandKitRequest) HasFonts() bool`
 
 HasFonts returns a boolean if a field has been set.
+
+### GetTextStyles
+
+`func (o *PatchBrandKitRequest) GetTextStyles() []BrandTextStyle`
+
+GetTextStyles returns the TextStyles field if non-nil, zero value otherwise.
+
+### GetTextStylesOk
+
+`func (o *PatchBrandKitRequest) GetTextStylesOk() (*[]BrandTextStyle, bool)`
+
+GetTextStylesOk returns a tuple with the TextStyles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTextStyles
+
+`func (o *PatchBrandKitRequest) SetTextStyles(v []BrandTextStyle)`
+
+SetTextStyles sets TextStyles field to given value.
+
+### HasTextStyles
+
+`func (o *PatchBrandKitRequest) HasTextStyles() bool`
+
+HasTextStyles returns a boolean if a field has been set.
 
 ### GetSpacing
 

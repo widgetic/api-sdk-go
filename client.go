@@ -65,7 +65,7 @@ type APIClient struct {
 
 	OperationsAPI *OperationsAPIService
 
-	PartnerAPI *PartnerAPIService
+	OrganizationsAPI *OrganizationsAPIService
 
 	PartnersAPI *PartnersAPIService
 
@@ -80,8 +80,6 @@ type APIClient struct {
 	WidgetsAPI *WidgetsAPIService
 
 	WorkflowsAPI *WorkflowsAPIService
-
-	WorkspacesAPI *WorkspacesAPIService
 }
 
 type service struct {
@@ -108,7 +106,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.InvoicesAPI = (*InvoicesAPIService)(&c.common)
 	c.ManagedUsersAPI = (*ManagedUsersAPIService)(&c.common)
 	c.OperationsAPI = (*OperationsAPIService)(&c.common)
-	c.PartnerAPI = (*PartnerAPIService)(&c.common)
+	c.OrganizationsAPI = (*OrganizationsAPIService)(&c.common)
 	c.PartnersAPI = (*PartnersAPIService)(&c.common)
 	c.PublicEmbedAPI = (*PublicEmbedAPIService)(&c.common)
 	c.TokensAPI = (*TokensAPIService)(&c.common)
@@ -116,7 +114,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.UsersAPI = (*UsersAPIService)(&c.common)
 	c.WidgetsAPI = (*WidgetsAPIService)(&c.common)
 	c.WorkflowsAPI = (*WorkflowsAPIService)(&c.common)
-	c.WorkspacesAPI = (*WorkspacesAPIService)(&c.common)
 
 	return c
 }

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Scopes** | Pointer to **[]string** |  | [optional] 
 **UserId** | Pointer to **string** |  | [optional] 
 **ExpiresAt** | Pointer to **time.Time** |  | [optional] 
+**Workspace** | Pointer to [**NullableValidateToken200ResponseDataWorkspace**](ValidateToken200ResponseDataWorkspace.md) |  | [optional] 
 
 ## Methods
 
@@ -154,6 +155,41 @@ SetExpiresAt sets ExpiresAt field to given value.
 
 HasExpiresAt returns a boolean if a field has been set.
 
+### GetWorkspace
+
+`func (o *ValidateToken200ResponseData) GetWorkspace() ValidateToken200ResponseDataWorkspace`
+
+GetWorkspace returns the Workspace field if non-nil, zero value otherwise.
+
+### GetWorkspaceOk
+
+`func (o *ValidateToken200ResponseData) GetWorkspaceOk() (*ValidateToken200ResponseDataWorkspace, bool)`
+
+GetWorkspaceOk returns a tuple with the Workspace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkspace
+
+`func (o *ValidateToken200ResponseData) SetWorkspace(v ValidateToken200ResponseDataWorkspace)`
+
+SetWorkspace sets Workspace field to given value.
+
+### HasWorkspace
+
+`func (o *ValidateToken200ResponseData) HasWorkspace() bool`
+
+HasWorkspace returns a boolean if a field has been set.
+
+### SetWorkspaceNil
+
+`func (o *ValidateToken200ResponseData) SetWorkspaceNil(b bool)`
+
+ SetWorkspaceNil sets the value for Workspace to be an explicit nil
+
+### UnsetWorkspace
+`func (o *ValidateToken200ResponseData) UnsetWorkspace()`
+
+UnsetWorkspace ensures that no value is present for Workspace, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

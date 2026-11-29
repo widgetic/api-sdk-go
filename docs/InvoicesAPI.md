@@ -4,13 +4,13 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetInvoicesByPartnerId_0**](InvoicesAPI.md#GetInvoicesByPartnerId_0) | **Get** /invoices/partner/{partnerId} | List a partner&#39;s invoices
+[**GetInvoicesByPartnerId**](InvoicesAPI.md#GetInvoicesByPartnerId) | **Get** /invoices/partner/{partnerId} | List a partner&#39;s invoices
 
 
 
-## GetInvoicesByPartnerId_0
+## GetInvoicesByPartnerId
 
-> GetInvoicesByPartnerId200Response GetInvoicesByPartnerId_0(ctx, partnerId).Status(status).Limit(limit).Offset(offset).Execute()
+> GetInvoicesByPartnerId200Response GetInvoicesByPartnerId(ctx, partnerId).Status(status).Limit(limit).Offset(offset).Execute()
 
 List a partner's invoices
 
@@ -36,13 +36,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InvoicesAPI.GetInvoicesByPartnerId_0(context.Background(), partnerId).Status(status).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.InvoicesAPI.GetInvoicesByPartnerId(context.Background(), partnerId).Status(status).Limit(limit).Offset(offset).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.GetInvoicesByPartnerId_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `InvoicesAPI.GetInvoicesByPartnerId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetInvoicesByPartnerId_0`: GetInvoicesByPartnerId200Response
-	fmt.Fprintf(os.Stdout, "Response from `InvoicesAPI.GetInvoicesByPartnerId_0`: %v\n", resp)
+	// response from `GetInvoicesByPartnerId`: GetInvoicesByPartnerId200Response
+	fmt.Fprintf(os.Stdout, "Response from `InvoicesAPI.GetInvoicesByPartnerId`: %v\n", resp)
 }
 ```
 

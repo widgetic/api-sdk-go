@@ -41,10 +41,12 @@ type Upload struct {
 	Source string `json:"source"`
 	WidgetId NullableString `json:"widget_id,omitempty"`
 	ConversationId NullableString `json:"conversation_id,omitempty"`
-	// The managed user the file was uploaded for, or null when it is the account's own. List one managed user's files with the `managed_user_id` or `managed_user_external_id` query parameter of `uploadsGet`.
+	// The managed user the file was uploaded for, or null when it is the account's own. List one managed user's files with the `managed_user_id` or `managed_user_external_id` query parameter of `listUploads`.
 	ManagedUserId NullableString `json:"managed_user_id,omitempty"`
 	// Where in the product the partner uses the file, or null when unknown
 	Purpose NullableString `json:"purpose,omitempty"`
+	// The Media Library folder the file belongs to when it is part of the brand kit (for example `Brand kit/Fonts/Inter` or `Brand kit/Logos`), or null for every other file
+	LibraryFolderPath NullableString `json:"library_folder_path,omitempty"`
 }
 
 type _Upload Upload
@@ -518,6 +520,48 @@ func (o *Upload) UnsetPurpose() {
 	o.Purpose.Unset()
 }
 
+// GetLibraryFolderPath returns the LibraryFolderPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Upload) GetLibraryFolderPath() string {
+	if o == nil || IsNil(o.LibraryFolderPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LibraryFolderPath.Get()
+}
+
+// GetLibraryFolderPathOk returns a tuple with the LibraryFolderPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Upload) GetLibraryFolderPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LibraryFolderPath.Get(), o.LibraryFolderPath.IsSet()
+}
+
+// HasLibraryFolderPath returns a boolean if a field has been set.
+func (o *Upload) HasLibraryFolderPath() bool {
+	if o != nil && o.LibraryFolderPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLibraryFolderPath gets a reference to the given NullableString and assigns it to the LibraryFolderPath field.
+func (o *Upload) SetLibraryFolderPath(v string) {
+	o.LibraryFolderPath.Set(&v)
+}
+// SetLibraryFolderPathNil sets the value for LibraryFolderPath to be an explicit nil
+func (o *Upload) SetLibraryFolderPathNil() {
+	o.LibraryFolderPath.Set(nil)
+}
+
+// UnsetLibraryFolderPath ensures that no value is present for LibraryFolderPath, not even an explicit nil
+func (o *Upload) UnsetLibraryFolderPath() {
+	o.LibraryFolderPath.Unset()
+}
+
 func (o Upload) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -553,6 +597,9 @@ func (o Upload) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Purpose.IsSet() {
 		toSerialize["purpose"] = o.Purpose.Get()
+	}
+	if o.LibraryFolderPath.IsSet() {
+		toSerialize["library_folder_path"] = o.LibraryFolderPath.Get()
 	}
 	return toSerialize, nil
 }

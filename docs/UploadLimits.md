@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MultipartMaxBytes** | Pointer to **int32** | The largest file &#x60;uploadsPost&#x60; takes in one request, in bytes. The same for every account. | [optional] 
-**MultipartMimeTypes** | Pointer to **[]string** | The file types &#x60;uploadsPost&#x60; takes for media (&#x60;content-property&#x60; uploads) | [optional] 
-**TusEnabled** | Pointer to **bool** | Whether resumable uploads are switched on. They need a signed-in session; an API key uses &#x60;uploadsPost&#x60;. | [optional] 
+**MultipartMaxBytes** | Pointer to **int32** | The largest file &#x60;uploadFile&#x60; takes in one request, in bytes. The same for every account. | [optional] 
+**MultipartMimeTypes** | Pointer to **[]string** | The file types &#x60;uploadFile&#x60; takes for media (&#x60;content-property&#x60; uploads) | [optional] 
+**TusEnabled** | Pointer to **bool** | Whether resumable uploads are switched on. They need a signed-in session; an API key uses &#x60;uploadFile&#x60;. | [optional] 
 **TusMaxBytes** | Pointer to **int32** | The largest file a resumable upload takes, in bytes (250 MB by default). The same for every account, whatever its plan. A file over &#x60;multipart_max_bytes&#x60; goes through a resumable upload. | [optional] 
 **TusChunkSizeBytes** | Pointer to **int32** | The chunk size resumable uploads are tuned for, in bytes. A client may send smaller or larger chunks. | [optional] 
 **TusMimeTypes** | Pointer to **[]string** |  | [optional] 

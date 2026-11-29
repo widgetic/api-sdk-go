@@ -4,22 +4,23 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CallPublicCompositionAdapter_0**](PublicEmbedAPI.md#CallPublicCompositionAdapter_0) | **Post** /embed/compositions/{compositionId}/adapters/{adapterId}/{operation} | Call a gateway operation of an adapter a published widget uses
-[**CreatePublicCompositionEntry_0**](PublicEmbedAPI.md#CreatePublicCompositionEntry_0) | **Post** /embed/compositions/{compositionId}/entries/{table} | Append a visitor entry through the gateway
-[**GetPublicCompositionEmbed_0**](PublicEmbedAPI.md#GetPublicCompositionEmbed_0) | **Get** /embed/compositions/{compositionId} | Resolve a composition UUID to a published widget URL
-[**GetPublicCompositionIframe_0**](PublicEmbedAPI.md#GetPublicCompositionIframe_0) | **Get** /embed/compositions/{compositionId}/frame | Embed a published composition with its saved values
-[**GetPublicWorkflowFrame_0**](PublicEmbedAPI.md#GetPublicWorkflowFrame_0) | **Get** /embed/workflows/{workflowId}/frame | Show a published Workflow in a page of its own
-[**GetPublicWorkflowVersion_0**](PublicEmbedAPI.md#GetPublicWorkflowVersion_0) | **Get** /embed/workflows/{workflowId}/versions/{versionId} | Read one published version of a Workflow
-[**GetPublicWorkflow_0**](PublicEmbedAPI.md#GetPublicWorkflow_0) | **Get** /embed/workflows/{workflowId} | Read the published Workflow of an embed
-[**PostPublicCompositionEmbedStatus_0**](PublicEmbedAPI.md#PostPublicCompositionEmbedStatus_0) | **Post** /embed/compositions/status | Batch-check whether compositions are currently served for embed
-[**ReportPublicWorkflowEvents_0**](PublicEmbedAPI.md#ReportPublicWorkflowEvents_0) | **Post** /embed/workflows/{workflowId}/events | Report what visitors did in a Workflow, as counts
-[**UploadPublicCompositionAdapterFile_0**](PublicEmbedAPI.md#UploadPublicCompositionAdapterFile_0) | **Put** /embed/compositions/{compositionId}/adapters/upload/files/{ticket} | Send the file a visitor chose through the upload adapter of a published widget
+[**CallPublicCompositionAdapter**](PublicEmbedAPI.md#CallPublicCompositionAdapter) | **Post** /embed/compositions/{compositionId}/adapters/{adapterId}/{operation} | Call a gateway operation of an adapter a published widget uses
+[**ClearPublicCompositionEntries**](PublicEmbedAPI.md#ClearPublicCompositionEntries) | **Delete** /embed/compositions/{compositionId}/entries/{table} | Reset one table of a composition
+[**CreatePublicCompositionEntry**](PublicEmbedAPI.md#CreatePublicCompositionEntry) | **Post** /embed/compositions/{compositionId}/entries/{table} | Append a visitor entry through the gateway
+[**GetPublicCompositionEmbed**](PublicEmbedAPI.md#GetPublicCompositionEmbed) | **Get** /embed/compositions/{compositionId} | Resolve a composition UUID to a published widget URL
+[**GetPublicCompositionIframe**](PublicEmbedAPI.md#GetPublicCompositionIframe) | **Get** /embed/compositions/{compositionId}/frame | Embed a published composition with its saved values
+[**GetPublicWorkflow**](PublicEmbedAPI.md#GetPublicWorkflow) | **Get** /embed/workflows/{workflowId} | Read the published Workflow of an embed
+[**GetPublicWorkflowFrame**](PublicEmbedAPI.md#GetPublicWorkflowFrame) | **Get** /embed/workflows/{workflowId}/frame | Show a published Workflow in a page of its own
+[**GetPublicWorkflowVersion**](PublicEmbedAPI.md#GetPublicWorkflowVersion) | **Get** /embed/workflows/{workflowId}/versions/{versionId} | Read one published version of a Workflow
+[**PostPublicCompositionEmbedStatus**](PublicEmbedAPI.md#PostPublicCompositionEmbedStatus) | **Post** /embed/compositions/status | Batch-check whether compositions are currently served for embed
+[**ReportPublicWorkflowEvents**](PublicEmbedAPI.md#ReportPublicWorkflowEvents) | **Post** /embed/workflows/{workflowId}/events | Report what visitors did in a Workflow, as counts
+[**UploadPublicCompositionAdapterFile**](PublicEmbedAPI.md#UploadPublicCompositionAdapterFile) | **Put** /embed/compositions/{compositionId}/adapters/upload/files/{ticket} | Send the file a visitor chose through the upload adapter of a published widget
 
 
 
-## CallPublicCompositionAdapter_0
+## CallPublicCompositionAdapter
 
-> PublicAdapterCallResult CallPublicCompositionAdapter_0(ctx, compositionId, adapterId, operation).PublicAdapterCallRequest(publicAdapterCallRequest).Execute()
+> PublicAdapterCallResult CallPublicCompositionAdapter(ctx, compositionId, adapterId, operation).PublicAdapterCallRequest(publicAdapterCallRequest).Execute()
 
 Call a gateway operation of an adapter a published widget uses
 
@@ -45,13 +46,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.CallPublicCompositionAdapter_0(context.Background(), compositionId, adapterId, operation).PublicAdapterCallRequest(publicAdapterCallRequest).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.CallPublicCompositionAdapter(context.Background(), compositionId, adapterId, operation).PublicAdapterCallRequest(publicAdapterCallRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.CallPublicCompositionAdapter_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.CallPublicCompositionAdapter``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CallPublicCompositionAdapter_0`: PublicAdapterCallResult
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.CallPublicCompositionAdapter_0`: %v\n", resp)
+	// response from `CallPublicCompositionAdapter`: PublicAdapterCallResult
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.CallPublicCompositionAdapter`: %v\n", resp)
 }
 ```
 
@@ -95,9 +96,84 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## CreatePublicCompositionEntry_0
+## ClearPublicCompositionEntries
 
-> PublicCompositionEntryCreated CreatePublicCompositionEntry_0(ctx, compositionId, table).PublicCompositionEntryRequest(publicCompositionEntryRequest).XWidgeticWriteToken(xWidgeticWriteToken).XWidgeticVisitorId(xWidgeticVisitorId).Execute()
+> SuccessResponse ClearPublicCompositionEntries(ctx, compositionId, table).XWidgeticWriteToken(xWidgeticWriteToken).Execute()
+
+Reset one table of a composition
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	compositionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	table := "table_example" // string | 
+	xWidgeticWriteToken := "xWidgeticWriteToken_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PublicEmbedAPI.ClearPublicCompositionEntries(context.Background(), compositionId, table).XWidgeticWriteToken(xWidgeticWriteToken).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.ClearPublicCompositionEntries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ClearPublicCompositionEntries`: SuccessResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.ClearPublicCompositionEntries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**compositionId** | **string** |  | 
+**table** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiClearPublicCompositionEntriesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xWidgeticWriteToken** | **string** |  | 
+
+### Return type
+
+[**SuccessResponse**](SuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreatePublicCompositionEntry
+
+> PublicCompositionEntryCreated CreatePublicCompositionEntry(ctx, compositionId, table).PublicCompositionEntryRequest(publicCompositionEntryRequest).XWidgeticWriteToken(xWidgeticWriteToken).XWidgeticVisitorId(xWidgeticVisitorId).Execute()
 
 Append a visitor entry through the gateway
 
@@ -124,13 +200,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.CreatePublicCompositionEntry_0(context.Background(), compositionId, table).PublicCompositionEntryRequest(publicCompositionEntryRequest).XWidgeticWriteToken(xWidgeticWriteToken).XWidgeticVisitorId(xWidgeticVisitorId).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.CreatePublicCompositionEntry(context.Background(), compositionId, table).PublicCompositionEntryRequest(publicCompositionEntryRequest).XWidgeticWriteToken(xWidgeticWriteToken).XWidgeticVisitorId(xWidgeticVisitorId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.CreatePublicCompositionEntry_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.CreatePublicCompositionEntry``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreatePublicCompositionEntry_0`: PublicCompositionEntryCreated
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.CreatePublicCompositionEntry_0`: %v\n", resp)
+	// response from `CreatePublicCompositionEntry`: PublicCompositionEntryCreated
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.CreatePublicCompositionEntry`: %v\n", resp)
 }
 ```
 
@@ -174,9 +250,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetPublicCompositionEmbed_0
+## GetPublicCompositionEmbed
 
-> GetPublicCompositionEmbed200Response GetPublicCompositionEmbed_0(ctx, compositionId).Execute()
+> GetPublicCompositionEmbed200Response GetPublicCompositionEmbed(ctx, compositionId).Execute()
 
 Resolve a composition UUID to a published widget URL
 
@@ -199,13 +275,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.GetPublicCompositionEmbed_0(context.Background(), compositionId).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.GetPublicCompositionEmbed(context.Background(), compositionId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicCompositionEmbed_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicCompositionEmbed``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPublicCompositionEmbed_0`: GetPublicCompositionEmbed200Response
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicCompositionEmbed_0`: %v\n", resp)
+	// response from `GetPublicCompositionEmbed`: GetPublicCompositionEmbed200Response
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicCompositionEmbed`: %v\n", resp)
 }
 ```
 
@@ -244,9 +320,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetPublicCompositionIframe_0
+## GetPublicCompositionIframe
 
-> string GetPublicCompositionIframe_0(ctx, compositionId).Execute()
+> string GetPublicCompositionIframe(ctx, compositionId).Execute()
 
 Embed a published composition with its saved values
 
@@ -269,13 +345,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.GetPublicCompositionIframe_0(context.Background(), compositionId).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.GetPublicCompositionIframe(context.Background(), compositionId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicCompositionIframe_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicCompositionIframe``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPublicCompositionIframe_0`: string
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicCompositionIframe_0`: %v\n", resp)
+	// response from `GetPublicCompositionIframe`: string
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicCompositionIframe`: %v\n", resp)
 }
 ```
 
@@ -314,9 +390,79 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetPublicWorkflowFrame_0
+## GetPublicWorkflow
 
-> string GetPublicWorkflowFrame_0(ctx, workflowId).Execute()
+> PublicWorkflowResponse GetPublicWorkflow(ctx, workflowId).Execute()
+
+Read the published Workflow of an embed
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	workflowId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflow(context.Background(), workflowId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflow``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPublicWorkflow`: PublicWorkflowResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflow`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**workflowId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPublicWorkflowRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**PublicWorkflowResponse**](PublicWorkflowResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPublicWorkflowFrame
+
+> string GetPublicWorkflowFrame(ctx, workflowId).Execute()
 
 Show a published Workflow in a page of its own
 
@@ -339,13 +485,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflowFrame_0(context.Background(), workflowId).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflowFrame(context.Background(), workflowId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflowFrame_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflowFrame``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPublicWorkflowFrame_0`: string
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflowFrame_0`: %v\n", resp)
+	// response from `GetPublicWorkflowFrame`: string
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflowFrame`: %v\n", resp)
 }
 ```
 
@@ -384,9 +530,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetPublicWorkflowVersion_0
+## GetPublicWorkflowVersion
 
-> GetPublicWorkflow200Response GetPublicWorkflowVersion_0(ctx, workflowId, versionId).Execute()
+> PublicWorkflowResponse GetPublicWorkflowVersion(ctx, workflowId, versionId).Execute()
 
 Read one published version of a Workflow
 
@@ -410,13 +556,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflowVersion_0(context.Background(), workflowId, versionId).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflowVersion(context.Background(), workflowId, versionId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflowVersion_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflowVersion``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPublicWorkflowVersion_0`: GetPublicWorkflow200Response
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflowVersion_0`: %v\n", resp)
+	// response from `GetPublicWorkflowVersion`: PublicWorkflowResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflowVersion`: %v\n", resp)
 }
 ```
 
@@ -441,7 +587,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetPublicWorkflow200Response**](GetPublicWorkflow200Response.md)
+[**PublicWorkflowResponse**](PublicWorkflowResponse.md)
 
 ### Authorization
 
@@ -457,79 +603,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetPublicWorkflow_0
+## PostPublicCompositionEmbedStatus
 
-> GetPublicWorkflow200Response GetPublicWorkflow_0(ctx, workflowId).Execute()
-
-Read the published Workflow of an embed
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	workflowId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.GetPublicWorkflow_0(context.Background(), workflowId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.GetPublicWorkflow_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetPublicWorkflow_0`: GetPublicWorkflow200Response
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.GetPublicWorkflow_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workflowId** | **string** |  | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetPublicWorkflowRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**GetPublicWorkflow200Response**](GetPublicWorkflow200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## PostPublicCompositionEmbedStatus_0
-
-> PostPublicCompositionEmbedStatus200Response PostPublicCompositionEmbedStatus_0(ctx).PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest).Execute()
+> PostPublicCompositionEmbedStatus200Response PostPublicCompositionEmbedStatus(ctx).PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest).Execute()
 
 Batch-check whether compositions are currently served for embed
 
@@ -552,13 +628,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.PostPublicCompositionEmbedStatus_0(context.Background()).PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.PostPublicCompositionEmbedStatus(context.Background()).PostPublicCompositionEmbedStatusRequest(postPublicCompositionEmbedStatusRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.PostPublicCompositionEmbedStatus_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.PostPublicCompositionEmbedStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PostPublicCompositionEmbedStatus_0`: PostPublicCompositionEmbedStatus200Response
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.PostPublicCompositionEmbedStatus_0`: %v\n", resp)
+	// response from `PostPublicCompositionEmbedStatus`: PostPublicCompositionEmbedStatus200Response
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.PostPublicCompositionEmbedStatus`: %v\n", resp)
 }
 ```
 
@@ -593,9 +669,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## ReportPublicWorkflowEvents_0
+## ReportPublicWorkflowEvents
 
-> ReportPublicWorkflowEvents200Response ReportPublicWorkflowEvents_0(ctx, workflowId).PublicWorkflowEventsRequest(publicWorkflowEventsRequest).Execute()
+> ReportPublicWorkflowEvents200Response ReportPublicWorkflowEvents(ctx, workflowId).PublicWorkflowEventsRequest(publicWorkflowEventsRequest).Execute()
 
 Report what visitors did in a Workflow, as counts
 
@@ -619,13 +695,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.ReportPublicWorkflowEvents_0(context.Background(), workflowId).PublicWorkflowEventsRequest(publicWorkflowEventsRequest).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.ReportPublicWorkflowEvents(context.Background(), workflowId).PublicWorkflowEventsRequest(publicWorkflowEventsRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.ReportPublicWorkflowEvents_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.ReportPublicWorkflowEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ReportPublicWorkflowEvents_0`: ReportPublicWorkflowEvents200Response
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.ReportPublicWorkflowEvents_0`: %v\n", resp)
+	// response from `ReportPublicWorkflowEvents`: ReportPublicWorkflowEvents200Response
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.ReportPublicWorkflowEvents`: %v\n", resp)
 }
 ```
 
@@ -665,9 +741,9 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## UploadPublicCompositionAdapterFile_0
+## UploadPublicCompositionAdapterFile
 
-> PublicAdapterFileResult UploadPublicCompositionAdapterFile_0(ctx, compositionId, ticket).Body(body).Execute()
+> PublicAdapterFileResult UploadPublicCompositionAdapterFile(ctx, compositionId, ticket).Body(body).Execute()
 
 Send the file a visitor chose through the upload adapter of a published widget
 
@@ -692,13 +768,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicEmbedAPI.UploadPublicCompositionAdapterFile_0(context.Background(), compositionId, ticket).Body(body).Execute()
+	resp, r, err := apiClient.PublicEmbedAPI.UploadPublicCompositionAdapterFile(context.Background(), compositionId, ticket).Body(body).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.UploadPublicCompositionAdapterFile_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicEmbedAPI.UploadPublicCompositionAdapterFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UploadPublicCompositionAdapterFile_0`: PublicAdapterFileResult
-	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.UploadPublicCompositionAdapterFile_0`: %v\n", resp)
+	// response from `UploadPublicCompositionAdapterFile`: PublicAdapterFileResult
+	fmt.Fprintf(os.Stdout, "Response from `PublicEmbedAPI.UploadPublicCompositionAdapterFile`: %v\n", resp)
 }
 ```
 

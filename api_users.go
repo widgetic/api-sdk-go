@@ -23,179 +23,7 @@ import (
 // UsersAPIService UsersAPI service
 type UsersAPIService service
 
-type ApiAddPersonalWorkspaceDomain_0Request struct {
-	ctx context.Context
-	ApiService *UsersAPIService
-	id string
-	addDomainRequest *AddDomainRequest
-}
-
-func (r ApiAddPersonalWorkspaceDomain_0Request) AddDomainRequest(addDomainRequest AddDomainRequest) ApiAddPersonalWorkspaceDomain_0Request {
-	r.addDomainRequest = &addDomainRequest
-	return r
-}
-
-func (r ApiAddPersonalWorkspaceDomain_0Request) Execute() (*PersonalWorkspaceDomainResultResponse, *http.Response, error) {
-	return r.ApiService.AddPersonalWorkspaceDomainExecute(r)
-}
-
-/*
-AddPersonalWorkspaceDomain_0 Allow a website to show your widgets
-
-Adds a website to an account's own list. Give a website name such as `example.com`, or `*.example.com` for a website and all of its subdomains. A scheme, a port, a path, capital letters and a leading `www.` are dropped, so `https://www.Example.com/shop` is kept as `example.com`, and `example.com` covers `www.example.com` too. Something that is not a website name is refused, not stored.
-Until the first website is added nothing is restricted, and a widget can be shown anywhere. Once the list has one, a widget of the account is shown on the listed websites (and on Widgetic's own) and nowhere else. A page on your own machine (`localhost`, `127.0.0.1` or `[::1]`, on any port) is always allowed, so there is nothing to add to test locally. So is the website where a partner your account administers integrates Widgetic, with every subdomain of it (`platformDomain` in the answer of `GET /partners/mine`), so there is nothing to add for it either and a list can never lock it out. A change can take about 15 seconds to reach every server.
-The list is a safeguard against other websites showing your widgets in a visitor's browser. It is not access control: anyone who knows a widget's id can still fetch its published content with a plain request that names no website.
-There is no limit on the list of an account that administers a partner, so a partner can add the website of each of its customers as they publish on their own domain, one call each. Any other account can list at most 50 websites, and the 51st is answered with a 409 (`BUSINESS_STATE_CONFLICT`). A wildcard such as `*.example.com` counts as one website, not one per subdomain, so use it instead of listing each subdomain.
-A page that frames a widget can name only so many websites to the browser (about fifty of ordinary length). Past that, the browser no longer checks the list for that page; the lookup that the Embed SDK makes for the widget still refuses every website that is not on the list.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The account the list belongs to. For your own, your own user id
- @return ApiAddPersonalWorkspaceDomain_0Request
-*/
-func (a *UsersAPIService) AddPersonalWorkspaceDomain(ctx context.Context, id string) ApiAddPersonalWorkspaceDomain_0Request {
-	return ApiAddPersonalWorkspaceDomain_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return PersonalWorkspaceDomainResultResponse
-func (a *UsersAPIService) AddPersonalWorkspaceDomainExecute(r ApiAddPersonalWorkspaceDomain_0Request) (*PersonalWorkspaceDomainResultResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PersonalWorkspaceDomainResultResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.AddPersonalWorkspaceDomain")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/users/{id}/workspace/domains"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.addDomainRequest == nil {
-		return localVarReturnValue, nil, reportError("addDomainRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.addDomainRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiConfirmUserAdapterConnection_0Request struct {
+type ApiConfirmUserAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	userId string
@@ -204,17 +32,17 @@ type ApiConfirmUserAdapterConnection_0Request struct {
 	confirmAdapterConnectionRequest *ConfirmAdapterConnectionRequest
 }
 
-func (r ApiConfirmUserAdapterConnection_0Request) ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest ConfirmAdapterConnectionRequest) ApiConfirmUserAdapterConnection_0Request {
+func (r ApiConfirmUserAdapterConnectionRequest) ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest ConfirmAdapterConnectionRequest) ApiConfirmUserAdapterConnectionRequest {
 	r.confirmAdapterConnectionRequest = &confirmAdapterConnectionRequest
 	return r
 }
 
-func (r ApiConfirmUserAdapterConnection_0Request) Execute() (*SetUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiConfirmUserAdapterConnectionRequest) Execute() (*AdapterConnectionResponse, *http.Response, error) {
 	return r.ApiService.ConfirmUserAdapterConnectionExecute(r)
 }
 
 /*
-ConfirmUserAdapterConnection_0 Confirm an adapter address with the code that was emailed to it
+ConfirmUserAdapterConnection Confirm an adapter address with the code that was emailed to it
 
 Some credentials are an email address Widgetic sends a widget's messages to (`confirmation: email_code` in
 `getUserAdapterConnections`). Saving one with `setUserAdapterConnection` emails a six-digit code to it; this gives
@@ -235,10 +63,10 @@ This needs an API key with full access. The caller must be the account itself or
  @param userId The account that keeps the address. For your own, your own user id
  @param adapterId The adapter the address is for
  @param credentialKey The credential's name within the adapter
- @return ApiConfirmUserAdapterConnection_0Request
+ @return ApiConfirmUserAdapterConnectionRequest
 */
-func (a *UsersAPIService) ConfirmUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiConfirmUserAdapterConnection_0Request {
-	return ApiConfirmUserAdapterConnection_0Request{
+func (a *UsersAPIService) ConfirmUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiConfirmUserAdapterConnectionRequest {
+	return ApiConfirmUserAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -248,13 +76,13 @@ func (a *UsersAPIService) ConfirmUserAdapterConnection(ctx context.Context, user
 }
 
 // Execute executes the request
-//  @return SetUserAdapterConnection200Response
-func (a *UsersAPIService) ConfirmUserAdapterConnectionExecute(r ApiConfirmUserAdapterConnection_0Request) (*SetUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionResponse
+func (a *UsersAPIService) ConfirmUserAdapterConnectionExecute(r ApiConfirmUserAdapterConnectionRequest) (*AdapterConnectionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *SetUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.ConfirmUserAdapterConnection")
@@ -423,7 +251,7 @@ func (a *UsersAPIService) ConfirmUserAdapterConnectionExecute(r ApiConfirmUserAd
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreateUserApiKey_0Request struct {
+type ApiCreateUserApiKeyRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	id string
@@ -432,35 +260,36 @@ type ApiCreateUserApiKey_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiCreateUserApiKey_0Request) IdempotencyKey(idempotencyKey string) ApiCreateUserApiKey_0Request {
+func (r ApiCreateUserApiKeyRequest) IdempotencyKey(idempotencyKey string) ApiCreateUserApiKeyRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCreateUserApiKey_0Request) CreateUserApiKeyRequest(createUserApiKeyRequest CreateUserApiKeyRequest) ApiCreateUserApiKey_0Request {
+func (r ApiCreateUserApiKeyRequest) CreateUserApiKeyRequest(createUserApiKeyRequest CreateUserApiKeyRequest) ApiCreateUserApiKeyRequest {
 	r.createUserApiKeyRequest = &createUserApiKeyRequest
 	return r
 }
 
-func (r ApiCreateUserApiKey_0Request) Execute() (*CreatedUserApiKeyResponse, *http.Response, error) {
+func (r ApiCreateUserApiKeyRequest) Execute() (*CreatedUserApiKeyResponse, *http.Response, error) {
 	return r.ApiService.CreateUserApiKeyExecute(r)
 }
 
 /*
-CreateUserApiKey_0 Create an API key
+CreateUserApiKey Create an API key
 
-Makes a new API key for an account and returns its secret in `key`. That is the only time the secret is shown: Widgetic keeps a hash, so a key that was not stored cannot be recovered, only replaced. To rotate a key, make the new one, switch the integration over to it, then delete the old one.
+Makes a new API key for a partner (or staff) account and returns its secret in `key`. That is the only time the secret is shown: Widgetic keeps a hash, so a key that was not stored cannot be recovered, only replaced. To rotate a key, make the new one, switch the integration over to it, then delete the old one.
+A customer account does not make personal keys: a customer's keys are workspace keys, made in Settings, under API keys, for one workspace. They take the same presets and scopes as the ones below. A request for a customer account is refused with 403 and the code `PERSONAL_API_KEY_RETIRED`. A personal key a customer made before workspace keys replaced them keeps working until it is deleted or expires, and can still be listed, renamed, switched off and deleted here.
 Only a person signed in on widgetic.com can make a key: a request made with an API key, or with an SDK token, is refused with 403. That way a leaked key cannot be used to make a second one that survives its revocation. Make keys from the dashboard; a key can still list, rename, switch off and delete keys.
 An `Idempotency-Key` header is required (8 to 50 characters: letters, digits, `-` and `_`). A retry with the same header and the same body returns the same answer instead of making a second key, and the same header with a different body is refused with 422. Make keys one at a time: two requests for the same account that run at the same moment can overwrite each other.
 A key can be limited to what it needs. Send a `preset` (`read_only`, `content` or `full_access`) or a list of `scopes`, never both. Send neither for a key that can do everything its owner can, as every key made before scopes existed. A limited key is refused with 403 and the code `API_KEY_SCOPE_MISSING` on anything outside its scopes, so a key held by a build server or by a partner's backend can be given only the part of the API it uses. The scopes of a key are fixed when it is made: to widen one, make a new key and delete the old one. A limited key cannot make, change or delete keys, exchange tokens or reach the administration routes. The list of scopes is in the `ApiKeyScope` schema.
-Accounts with API access (Solo, Teams and partner accounts) have no limit on how many keys they hold. An account on a plan without API access cannot make one (a partner account is not asked about a plan).
+A partner or staff account has no limit on how many keys it holds, and its keys name no workspace: they act as the account.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The account the key is for. For your own, your own user id
- @return ApiCreateUserApiKey_0Request
+ @return ApiCreateUserApiKeyRequest
 */
-func (a *UsersAPIService) CreateUserApiKey(ctx context.Context, id string) ApiCreateUserApiKey_0Request {
-	return ApiCreateUserApiKey_0Request{
+func (a *UsersAPIService) CreateUserApiKey(ctx context.Context, id string) ApiCreateUserApiKeyRequest {
+	return ApiCreateUserApiKeyRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -469,7 +298,7 @@ func (a *UsersAPIService) CreateUserApiKey(ctx context.Context, id string) ApiCr
 
 // Execute executes the request
 //  @return CreatedUserApiKeyResponse
-func (a *UsersAPIService) CreateUserApiKeyExecute(r ApiCreateUserApiKey_0Request) (*CreatedUserApiKeyResponse, *http.Response, error) {
+func (a *UsersAPIService) CreateUserApiKeyExecute(r ApiCreateUserApiKeyRequest) (*CreatedUserApiKeyResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -612,168 +441,29 @@ func (a *UsersAPIService) CreateUserApiKeyExecute(r ApiCreateUserApiKey_0Request
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeletePersonalWorkspaceDomain_0Request struct {
-	ctx context.Context
-	ApiService *UsersAPIService
-	id string
-	domainId string
-}
-
-func (r ApiDeletePersonalWorkspaceDomain_0Request) Execute() (*DeletePersonalWorkspaceDomainResponse, *http.Response, error) {
-	return r.ApiService.DeletePersonalWorkspaceDomainExecute(r)
-}
-
-/*
-DeletePersonalWorkspaceDomain_0 Stop allowing a website to show your widgets
-
-Removes one entry from an account's own list. When it was the last one, nothing is restricted any more and a widget can be shown anywhere again. A change can take about 15 seconds to reach every server.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The account the list belongs to. For your own, your own user id
- @param domainId The `id` of the entry, as the list shows it
- @return ApiDeletePersonalWorkspaceDomain_0Request
-*/
-func (a *UsersAPIService) DeletePersonalWorkspaceDomain(ctx context.Context, id string, domainId string) ApiDeletePersonalWorkspaceDomain_0Request {
-	return ApiDeletePersonalWorkspaceDomain_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-		domainId: domainId,
-	}
-}
-
-// Execute executes the request
-//  @return DeletePersonalWorkspaceDomainResponse
-func (a *UsersAPIService) DeletePersonalWorkspaceDomainExecute(r ApiDeletePersonalWorkspaceDomain_0Request) (*DeletePersonalWorkspaceDomainResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeletePersonalWorkspaceDomainResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.DeletePersonalWorkspaceDomain")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/users/{id}/workspace/domains/{domainId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"domainId"+"}", url.PathEscape(parameterValueToString(r.domainId, "domainId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiDeleteUserApiKey_0Request struct {
+type ApiDeleteUserApiKeyRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	id string
 	keyId string
 }
 
-func (r ApiDeleteUserApiKey_0Request) Execute() (*DeleteUserApiKeyResponse, *http.Response, error) {
+func (r ApiDeleteUserApiKeyRequest) Execute() (*DeleteUserApiKeyResponse, *http.Response, error) {
 	return r.ApiService.DeleteUserApiKeyExecute(r)
 }
 
 /*
-DeleteUserApiKey_0 Delete an API key
+DeleteUserApiKey Delete an API key
 
 Deletes a key and the record of what it was used for. The key stops working at once on the server that took the request and within a minute on the others, and cannot be brought back: make a new one instead. To stop a key without losing it, switch it off with `updateUserApiKey`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The account the key belongs to
  @param keyId The `keyId` of the key, as the list shows it
- @return ApiDeleteUserApiKey_0Request
+ @return ApiDeleteUserApiKeyRequest
 */
-func (a *UsersAPIService) DeleteUserApiKey(ctx context.Context, id string, keyId string) ApiDeleteUserApiKey_0Request {
-	return ApiDeleteUserApiKey_0Request{
+func (a *UsersAPIService) DeleteUserApiKey(ctx context.Context, id string, keyId string) ApiDeleteUserApiKeyRequest {
+	return ApiDeleteUserApiKeyRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -783,7 +473,7 @@ func (a *UsersAPIService) DeleteUserApiKey(ctx context.Context, id string, keyId
 
 // Execute executes the request
 //  @return DeleteUserApiKeyResponse
-func (a *UsersAPIService) DeleteUserApiKeyExecute(r ApiDeleteUserApiKey_0Request) (*DeleteUserApiKeyResponse, *http.Response, error) {
+func (a *UsersAPIService) DeleteUserApiKeyExecute(r ApiDeleteUserApiKeyRequest) (*DeleteUserApiKeyResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -890,154 +580,18 @@ func (a *UsersAPIService) DeleteUserApiKeyExecute(r ApiDeleteUserApiKey_0Request
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPersonalWorkspaceDomains_0Request struct {
-	ctx context.Context
-	ApiService *UsersAPIService
-	id string
-}
-
-func (r ApiGetPersonalWorkspaceDomains_0Request) Execute() (*GetPersonalWorkspaceDomains200Response, *http.Response, error) {
-	return r.ApiService.GetPersonalWorkspaceDomainsExecute(r)
-}
-
-/*
-GetPersonalWorkspaceDomains_0 List the websites allowed to show your widgets
-
-Lists the websites on an account's own list, newest first. It is the list Widgetic checks when a widget of the account is embedded: when it holds at least one website, the widget is shown on those websites (and on Widgetic's own) and nowhere else; when it is empty, the widget can be shown anywhere. If the account administers a partner, the websites set on the partner record by Widgetic are added to them. Widgets that belong to an organization use the organization's list instead.
-The answer holds the whole list, however long it is: a partner's list has no limit.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The account the list belongs to. For your own, your own user id
- @return ApiGetPersonalWorkspaceDomains_0Request
-*/
-func (a *UsersAPIService) GetPersonalWorkspaceDomains(ctx context.Context, id string) ApiGetPersonalWorkspaceDomains_0Request {
-	return ApiGetPersonalWorkspaceDomains_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return GetPersonalWorkspaceDomains200Response
-func (a *UsersAPIService) GetPersonalWorkspaceDomainsExecute(r ApiGetPersonalWorkspaceDomains_0Request) (*GetPersonalWorkspaceDomains200Response, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetPersonalWorkspaceDomains200Response
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.GetPersonalWorkspaceDomains")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/users/{id}/workspace/domains"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiGetUserAdapterConnections_0Request struct {
+type ApiGetUserAdapterConnectionsRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	userId string
 }
 
-func (r ApiGetUserAdapterConnections_0Request) Execute() (*GetUserAdapterConnections200Response, *http.Response, error) {
+func (r ApiGetUserAdapterConnectionsRequest) Execute() (*AdapterConnectionListResponse, *http.Response, error) {
 	return r.ApiService.GetUserAdapterConnectionsExecute(r)
 }
 
 /*
-GetUserAdapterConnections_0 See which adapter keys an account has connected
+GetUserAdapterConnections See which adapter keys an account has connected
 
 Widget adapters are capabilities a widget can use, and some of them act through a service the owner has an
 account with: an adapter that sends email needs the owner's email provider key, one that sends texts needs the
@@ -1056,10 +610,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId The account whose adapter keys to list. For your own, your own user id
- @return ApiGetUserAdapterConnections_0Request
+ @return ApiGetUserAdapterConnectionsRequest
 */
-func (a *UsersAPIService) GetUserAdapterConnections(ctx context.Context, userId string) ApiGetUserAdapterConnections_0Request {
-	return ApiGetUserAdapterConnections_0Request{
+func (a *UsersAPIService) GetUserAdapterConnections(ctx context.Context, userId string) ApiGetUserAdapterConnectionsRequest {
+	return ApiGetUserAdapterConnectionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -1067,13 +621,13 @@ func (a *UsersAPIService) GetUserAdapterConnections(ctx context.Context, userId 
 }
 
 // Execute executes the request
-//  @return GetUserAdapterConnections200Response
-func (a *UsersAPIService) GetUserAdapterConnectionsExecute(r ApiGetUserAdapterConnections_0Request) (*GetUserAdapterConnections200Response, *http.Response, error) {
+//  @return AdapterConnectionListResponse
+func (a *UsersAPIService) GetUserAdapterConnectionsExecute(r ApiGetUserAdapterConnectionsRequest) (*AdapterConnectionListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetUserAdapterConnections200Response
+		localVarReturnValue  *AdapterConnectionListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.GetUserAdapterConnections")
@@ -1196,7 +750,7 @@ func (a *UsersAPIService) GetUserAdapterConnectionsExecute(r ApiGetUserAdapterCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetUserApiKeyUsageLogs_0Request struct {
+type ApiGetUserApiKeyUsageLogsRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	id string
@@ -1205,27 +759,27 @@ type ApiGetUserApiKeyUsageLogs_0Request struct {
 }
 
 // How many calls to return, newest first
-func (r ApiGetUserApiKeyUsageLogs_0Request) Limit(limit int32) ApiGetUserApiKeyUsageLogs_0Request {
+func (r ApiGetUserApiKeyUsageLogsRequest) Limit(limit int32) ApiGetUserApiKeyUsageLogsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiGetUserApiKeyUsageLogs_0Request) Execute() (*GetUserApiKeyUsageLogsResponse, *http.Response, error) {
+func (r ApiGetUserApiKeyUsageLogsRequest) Execute() (*GetUserApiKeyUsageLogsResponse, *http.Response, error) {
 	return r.ApiService.GetUserApiKeyUsageLogsExecute(r)
 }
 
 /*
-GetUserApiKeyUsageLogs_0 Read what an API key was used for
+GetUserApiKeyUsageLogs Read what an API key was used for
 
 Lists the calls made with one key, newest first: when, which path and method, and the status each ended with. Use it to see whether a key is still in use before deleting it, or to see what a key that should not be in use has been doing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The account the key belongs to
  @param keyId The `keyId` of the key, as the list shows it
- @return ApiGetUserApiKeyUsageLogs_0Request
+ @return ApiGetUserApiKeyUsageLogsRequest
 */
-func (a *UsersAPIService) GetUserApiKeyUsageLogs(ctx context.Context, id string, keyId string) ApiGetUserApiKeyUsageLogs_0Request {
-	return ApiGetUserApiKeyUsageLogs_0Request{
+func (a *UsersAPIService) GetUserApiKeyUsageLogs(ctx context.Context, id string, keyId string) ApiGetUserApiKeyUsageLogsRequest {
+	return ApiGetUserApiKeyUsageLogsRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1235,7 +789,7 @@ func (a *UsersAPIService) GetUserApiKeyUsageLogs(ctx context.Context, id string,
 
 // Execute executes the request
 //  @return GetUserApiKeyUsageLogsResponse
-func (a *UsersAPIService) GetUserApiKeyUsageLogsExecute(r ApiGetUserApiKeyUsageLogs_0Request) (*GetUserApiKeyUsageLogsResponse, *http.Response, error) {
+func (a *UsersAPIService) GetUserApiKeyUsageLogsExecute(r ApiGetUserApiKeyUsageLogsRequest) (*GetUserApiKeyUsageLogsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1348,27 +902,27 @@ func (a *UsersAPIService) GetUserApiKeyUsageLogsExecute(r ApiGetUserApiKeyUsageL
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetUserApiKeys_0Request struct {
+type ApiGetUserApiKeysRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	id string
 }
 
-func (r ApiGetUserApiKeys_0Request) Execute() (*GetUserApiKeys200Response, *http.Response, error) {
+func (r ApiGetUserApiKeysRequest) Execute() (*GetUserApiKeys200Response, *http.Response, error) {
 	return r.ApiService.GetUserApiKeysExecute(r)
 }
 
 /*
-GetUserApiKeys_0 List the API keys of an account
+GetUserApiKeys List the API keys of an account
 
 Lists the API keys of an account, in the order they were made: name, the first characters of the key, when it was made, when it expires, when it was last used, whether it is switched on and what it is limited to (`scopes` and `preset`). The secret of a key is never part of the list. A caller can list its own account's keys; Widgetic staff can list any account's.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The account the keys belong to. For your own keys, your own user id
- @return ApiGetUserApiKeys_0Request
+ @return ApiGetUserApiKeysRequest
 */
-func (a *UsersAPIService) GetUserApiKeys(ctx context.Context, id string) ApiGetUserApiKeys_0Request {
-	return ApiGetUserApiKeys_0Request{
+func (a *UsersAPIService) GetUserApiKeys(ctx context.Context, id string) ApiGetUserApiKeysRequest {
+	return ApiGetUserApiKeysRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -1377,7 +931,7 @@ func (a *UsersAPIService) GetUserApiKeys(ctx context.Context, id string) ApiGetU
 
 // Execute executes the request
 //  @return GetUserApiKeys200Response
-func (a *UsersAPIService) GetUserApiKeysExecute(r ApiGetUserApiKeys_0Request) (*GetUserApiKeys200Response, *http.Response, error) {
+func (a *UsersAPIService) GetUserApiKeysExecute(r ApiGetUserApiKeysRequest) (*GetUserApiKeys200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1483,7 +1037,7 @@ func (a *UsersAPIService) GetUserApiKeysExecute(r ApiGetUserApiKeys_0Request) (*
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemoveUserAdapterConnection_0Request struct {
+type ApiRemoveUserAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	userId string
@@ -1491,12 +1045,12 @@ type ApiRemoveUserAdapterConnection_0Request struct {
 	credentialKey string
 }
 
-func (r ApiRemoveUserAdapterConnection_0Request) Execute() (*RemoveUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiRemoveUserAdapterConnectionRequest) Execute() (*AdapterConnectionRemovalResponse, *http.Response, error) {
 	return r.ApiService.RemoveUserAdapterConnectionExecute(r)
 }
 
 /*
-RemoveUserAdapterConnection_0 Remove an adapter key from an account
+RemoveUserAdapterConnection Remove an adapter key from an account
 
 Removes a key an adapter was given. The adapter stops working for the widgets that need it: their visitors are
 told the feature is unavailable. Nothing else of the widgets changes, and connecting a key again brings them
@@ -1512,10 +1066,10 @@ This needs an API key with full access. The caller must be the account itself or
  @param userId The account that keeps the key. For your own, your own user id
  @param adapterId The adapter the key is for
  @param credentialKey The key's name within the adapter
- @return ApiRemoveUserAdapterConnection_0Request
+ @return ApiRemoveUserAdapterConnectionRequest
 */
-func (a *UsersAPIService) RemoveUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiRemoveUserAdapterConnection_0Request {
-	return ApiRemoveUserAdapterConnection_0Request{
+func (a *UsersAPIService) RemoveUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiRemoveUserAdapterConnectionRequest {
+	return ApiRemoveUserAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -1525,13 +1079,13 @@ func (a *UsersAPIService) RemoveUserAdapterConnection(ctx context.Context, userI
 }
 
 // Execute executes the request
-//  @return RemoveUserAdapterConnection200Response
-func (a *UsersAPIService) RemoveUserAdapterConnectionExecute(r ApiRemoveUserAdapterConnection_0Request) (*RemoveUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionRemovalResponse
+func (a *UsersAPIService) RemoveUserAdapterConnectionExecute(r ApiRemoveUserAdapterConnectionRequest) (*AdapterConnectionRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *RemoveUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionRemovalResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.RemoveUserAdapterConnection")
@@ -1662,7 +1216,7 @@ func (a *UsersAPIService) RemoveUserAdapterConnectionExecute(r ApiRemoveUserAdap
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetUserAdapterConnection_0Request struct {
+type ApiSetUserAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	userId string
@@ -1671,17 +1225,17 @@ type ApiSetUserAdapterConnection_0Request struct {
 	setAdapterConnectionRequest *SetAdapterConnectionRequest
 }
 
-func (r ApiSetUserAdapterConnection_0Request) SetAdapterConnectionRequest(setAdapterConnectionRequest SetAdapterConnectionRequest) ApiSetUserAdapterConnection_0Request {
+func (r ApiSetUserAdapterConnectionRequest) SetAdapterConnectionRequest(setAdapterConnectionRequest SetAdapterConnectionRequest) ApiSetUserAdapterConnectionRequest {
 	r.setAdapterConnectionRequest = &setAdapterConnectionRequest
 	return r
 }
 
-func (r ApiSetUserAdapterConnection_0Request) Execute() (*SetUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiSetUserAdapterConnectionRequest) Execute() (*AdapterConnectionResponse, *http.Response, error) {
 	return r.ApiService.SetUserAdapterConnectionExecute(r)
 }
 
 /*
-SetUserAdapterConnection_0 Connect an adapter key to an account
+SetUserAdapterConnection Connect an adapter key to an account
 
 Gives an adapter the key it needs to act through a service you have an account with, for the widgets you made.
 Take the `adapterId` and `credentialKey` from `getUserAdapterConnections`. Saving a key that is already
@@ -1715,10 +1269,10 @@ retry is harmless: saving the same key twice only refreshes when it was set.
  @param userId The account that keeps the key. For your own, your own user id
  @param adapterId The adapter the key is for
  @param credentialKey The key's name within the adapter
- @return ApiSetUserAdapterConnection_0Request
+ @return ApiSetUserAdapterConnectionRequest
 */
-func (a *UsersAPIService) SetUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiSetUserAdapterConnection_0Request {
-	return ApiSetUserAdapterConnection_0Request{
+func (a *UsersAPIService) SetUserAdapterConnection(ctx context.Context, userId string, adapterId string, credentialKey string) ApiSetUserAdapterConnectionRequest {
+	return ApiSetUserAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		userId: userId,
@@ -1728,13 +1282,13 @@ func (a *UsersAPIService) SetUserAdapterConnection(ctx context.Context, userId s
 }
 
 // Execute executes the request
-//  @return SetUserAdapterConnection200Response
-func (a *UsersAPIService) SetUserAdapterConnectionExecute(r ApiSetUserAdapterConnection_0Request) (*SetUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionResponse
+func (a *UsersAPIService) SetUserAdapterConnectionExecute(r ApiSetUserAdapterConnectionRequest) (*AdapterConnectionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *SetUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.SetUserAdapterConnection")
@@ -1892,179 +1446,7 @@ func (a *UsersAPIService) SetUserAdapterConnectionExecute(r ApiSetUserAdapterCon
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdatePersonalWorkspaceDomain_0Request struct {
-	ctx context.Context
-	ApiService *UsersAPIService
-	id string
-	domainId string
-	updateDomainRequest *UpdateDomainRequest
-}
-
-func (r ApiUpdatePersonalWorkspaceDomain_0Request) UpdateDomainRequest(updateDomainRequest UpdateDomainRequest) ApiUpdatePersonalWorkspaceDomain_0Request {
-	r.updateDomainRequest = &updateDomainRequest
-	return r
-}
-
-func (r ApiUpdatePersonalWorkspaceDomain_0Request) Execute() (*PersonalWorkspaceDomainResultResponse, *http.Response, error) {
-	return r.ApiService.UpdatePersonalWorkspaceDomainExecute(r)
-}
-
-/*
-UpdatePersonalWorkspaceDomain_0 Change a website on your list
-
-Replaces the website of one entry on an account's own list. The same rules apply as when adding one (`addPersonalWorkspaceDomain`): a website name such as `example.com` or `*.example.com`, kept in its cleaned form, and refused when it is not a website name or is already on the list.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The account the list belongs to. For your own, your own user id
- @param domainId The `id` of the entry, as the list shows it
- @return ApiUpdatePersonalWorkspaceDomain_0Request
-*/
-func (a *UsersAPIService) UpdatePersonalWorkspaceDomain(ctx context.Context, id string, domainId string) ApiUpdatePersonalWorkspaceDomain_0Request {
-	return ApiUpdatePersonalWorkspaceDomain_0Request{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-		domainId: domainId,
-	}
-}
-
-// Execute executes the request
-//  @return PersonalWorkspaceDomainResultResponse
-func (a *UsersAPIService) UpdatePersonalWorkspaceDomainExecute(r ApiUpdatePersonalWorkspaceDomain_0Request) (*PersonalWorkspaceDomainResultResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PersonalWorkspaceDomainResultResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsersAPIService.UpdatePersonalWorkspaceDomain")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/users/{id}/workspace/domains/{domainId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"domainId"+"}", url.PathEscape(parameterValueToString(r.domainId, "domainId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.updateDomainRequest == nil {
-		return localVarReturnValue, nil, reportError("updateDomainRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.updateDomainRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 403 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiUpdateUserApiKey_0Request struct {
+type ApiUpdateUserApiKeyRequest struct {
 	ctx context.Context
 	ApiService *UsersAPIService
 	id string
@@ -2072,17 +1454,17 @@ type ApiUpdateUserApiKey_0Request struct {
 	updateUserApiKeyRequest *UpdateUserApiKeyRequest
 }
 
-func (r ApiUpdateUserApiKey_0Request) UpdateUserApiKeyRequest(updateUserApiKeyRequest UpdateUserApiKeyRequest) ApiUpdateUserApiKey_0Request {
+func (r ApiUpdateUserApiKeyRequest) UpdateUserApiKeyRequest(updateUserApiKeyRequest UpdateUserApiKeyRequest) ApiUpdateUserApiKeyRequest {
 	r.updateUserApiKeyRequest = &updateUserApiKeyRequest
 	return r
 }
 
-func (r ApiUpdateUserApiKey_0Request) Execute() (*UserApiKeyResponse, *http.Response, error) {
+func (r ApiUpdateUserApiKeyRequest) Execute() (*UserApiKeyResponse, *http.Response, error) {
 	return r.ApiService.UpdateUserApiKeyExecute(r)
 }
 
 /*
-UpdateUserApiKey_0 Rename an API key, or switch it off or on
+UpdateUserApiKey Rename an API key, or switch it off or on
 
 Renames a key, or switches it off (`isActive: false`) or back on. A key that is switched off is refused at once by the server that took the request and within a minute by the others, and can be switched on again; deleting is for a key that is not coming back. The secret, the expiry and the scopes of a key cannot be changed. Only a key with full access can make these requests: a key limited to some scopes is refused with 403 and the code `API_KEY_SCOPE_MISSING`.
 Renaming and switching off can be done with an API key. Switching a key on needs a person signed in on widgetic.com: a request that asks for it with an API key or an SDK token is refused with 403, so a leaked key cannot bring a dormant key back to life.
@@ -2090,10 +1472,10 @@ Renaming and switching off can be done with an API key. Switching a key on needs
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The account the key belongs to
  @param keyId The `keyId` of the key, as the list shows it
- @return ApiUpdateUserApiKey_0Request
+ @return ApiUpdateUserApiKeyRequest
 */
-func (a *UsersAPIService) UpdateUserApiKey(ctx context.Context, id string, keyId string) ApiUpdateUserApiKey_0Request {
-	return ApiUpdateUserApiKey_0Request{
+func (a *UsersAPIService) UpdateUserApiKey(ctx context.Context, id string, keyId string) ApiUpdateUserApiKeyRequest {
+	return ApiUpdateUserApiKeyRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -2103,7 +1485,7 @@ func (a *UsersAPIService) UpdateUserApiKey(ctx context.Context, id string, keyId
 
 // Execute executes the request
 //  @return UserApiKeyResponse
-func (a *UsersAPIService) UpdateUserApiKeyExecute(r ApiUpdateUserApiKey_0Request) (*UserApiKeyResponse, *http.Response, error) {
+func (a *UsersAPIService) UpdateUserApiKeyExecute(r ApiUpdateUserApiKeyRequest) (*UserApiKeyResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}

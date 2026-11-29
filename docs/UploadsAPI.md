@@ -4,87 +4,17 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**UploadsGet_0**](UploadsAPI.md#UploadsGet_0) | **Get** /uploads | List the account&#39;s uploads
-[**UploadsIdDelete_0**](UploadsAPI.md#UploadsIdDelete_0) | **Delete** /uploads/{id} | Delete an upload
-[**UploadsIdGet_0**](UploadsAPI.md#UploadsIdGet_0) | **Get** /uploads/{id} | Get an upload by id
-[**UploadsLimitsGet_0**](UploadsAPI.md#UploadsLimitsGet_0) | **Get** /uploads/limits | Upload size limits and accepted file types
-[**UploadsPost_0**](UploadsAPI.md#UploadsPost_0) | **Post** /uploads | Upload a file
+[**DeleteUpload**](UploadsAPI.md#DeleteUpload) | **Delete** /uploads/{id} | Delete an upload
+[**GetUpload**](UploadsAPI.md#GetUpload) | **Get** /uploads/{id} | Get an upload by id
+[**GetUploadLimits**](UploadsAPI.md#GetUploadLimits) | **Get** /uploads/limits | Upload size limits and accepted file types
+[**ListUploads**](UploadsAPI.md#ListUploads) | **Get** /uploads | List the account&#39;s uploads
+[**UploadFile**](UploadsAPI.md#UploadFile) | **Post** /uploads | Upload a file
 
 
 
-## UploadsGet_0
+## DeleteUpload
 
-> UploadsGet200Response UploadsGet_0(ctx).Limit(limit).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
-
-List the account's uploads
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	limit := int32(56) // int32 | Maximum number of files to return (optional) (default to 50)
-	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the files uploaded for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. (optional)
-	managedUserExternalId := "managedUserExternalId_example" // string | List only the files uploaded for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.UploadsGet_0(context.Background()).Limit(limit).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadsGet_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `UploadsGet_0`: UploadsGet200Response
-	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadsGet_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiUploadsGetRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **limit** | **int32** | Maximum number of files to return | [default to 50]
- **managedUserId** | **string** | List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. | 
- **managedUserExternalId** | **string** | List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. | 
-
-### Return type
-
-[**UploadsGet200Response**](UploadsGet200Response.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## UploadsIdDelete_0
-
-> UploadsIdDelete200Response UploadsIdDelete_0(ctx, id).Execute()
+> DeleteUpload200Response DeleteUpload(ctx, id).Execute()
 
 Delete an upload
 
@@ -107,13 +37,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.UploadsIdDelete_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.UploadsAPI.DeleteUpload(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadsIdDelete_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.DeleteUpload``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UploadsIdDelete_0`: UploadsIdDelete200Response
-	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadsIdDelete_0`: %v\n", resp)
+	// response from `DeleteUpload`: DeleteUpload200Response
+	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.DeleteUpload`: %v\n", resp)
 }
 ```
 
@@ -127,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiUploadsIdDeleteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteUploadRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -136,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UploadsIdDelete200Response**](UploadsIdDelete200Response.md)
+[**DeleteUpload200Response**](DeleteUpload200Response.md)
 
 ### Authorization
 
@@ -152,9 +82,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UploadsIdGet_0
+## GetUpload
 
-> UploadResponse UploadsIdGet_0(ctx, id).Execute()
+> UploadResponse GetUpload(ctx, id).Execute()
 
 Get an upload by id
 
@@ -177,13 +107,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.UploadsIdGet_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.UploadsAPI.GetUpload(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadsIdGet_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.GetUpload``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UploadsIdGet_0`: UploadResponse
-	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadsIdGet_0`: %v\n", resp)
+	// response from `GetUpload`: UploadResponse
+	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.GetUpload`: %v\n", resp)
 }
 ```
 
@@ -197,7 +127,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiUploadsIdGetRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetUploadRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -222,9 +152,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UploadsLimitsGet_0
+## GetUploadLimits
 
-> UploadLimitsResponse UploadsLimitsGet_0(ctx).Execute()
+> UploadLimitsResponse GetUploadLimits(ctx).Execute()
 
 Upload size limits and accepted file types
 
@@ -246,13 +176,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.UploadsLimitsGet_0(context.Background()).Execute()
+	resp, r, err := apiClient.UploadsAPI.GetUploadLimits(context.Background()).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadsLimitsGet_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.GetUploadLimits``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UploadsLimitsGet_0`: UploadLimitsResponse
-	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadsLimitsGet_0`: %v\n", resp)
+	// response from `GetUploadLimits`: UploadLimitsResponse
+	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.GetUploadLimits`: %v\n", resp)
 }
 ```
 
@@ -262,7 +192,7 @@ This endpoint does not need any parameter.
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiUploadsLimitsGetRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetUploadLimitsRequest struct via the builder pattern
 
 
 ### Return type
@@ -283,9 +213,79 @@ Other parameters are passed through a pointer to a apiUploadsLimitsGetRequest st
 [[Back to README]](../README.md)
 
 
-## UploadsPost_0
+## ListUploads
 
-> UploadResponse UploadsPost_0(ctx).File(file).ContextType(contextType).Source(source).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Purpose(purpose).Execute()
+> ListUploads200Response ListUploads(ctx).Limit(limit).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+
+List the account's uploads
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	limit := int32(56) // int32 | Maximum number of files to return (optional) (default to 50)
+	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the files uploaded for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. (optional)
+	managedUserExternalId := "managedUserExternalId_example" // string | List only the files uploaded for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UploadsAPI.ListUploads(context.Background()).Limit(limit).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.ListUploads``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListUploads`: ListUploads200Response
+	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.ListUploads`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListUploadsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int32** | Maximum number of files to return | [default to 50]
+ **managedUserId** | **string** | List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. | 
+ **managedUserExternalId** | **string** | List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. | 
+
+### Return type
+
+[**ListUploads200Response**](ListUploads200Response.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UploadFile
+
+> UploadResponse UploadFile(ctx).File(file).ContextType(contextType).Source(source).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Purpose(purpose).Execute()
 
 Upload a file
 
@@ -313,13 +313,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UploadsAPI.UploadsPost_0(context.Background()).File(file).ContextType(contextType).Source(source).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Purpose(purpose).Execute()
+	resp, r, err := apiClient.UploadsAPI.UploadFile(context.Background()).File(file).ContextType(contextType).Source(source).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).Purpose(purpose).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadsPost_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `UploadsAPI.UploadFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UploadsPost_0`: UploadResponse
-	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadsPost_0`: %v\n", resp)
+	// response from `UploadFile`: UploadResponse
+	fmt.Fprintf(os.Stdout, "Response from `UploadsAPI.UploadFile`: %v\n", resp)
 }
 ```
 
@@ -329,7 +329,7 @@ func main() {
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiUploadsPostRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiUploadFileRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

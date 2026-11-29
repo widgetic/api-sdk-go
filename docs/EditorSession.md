@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **SessionId** | **string** | Identifies the session, so you can end it (&#x60;revokeManagedUserEditorSession&#x60;). It is not a credential. | 
 **ManagedUserId** | **string** |  | 
 **ManagedUserExternalId** | **string** | Your own identifier for the managed user | 
+**WorkspaceId** | **NullableString** | The workspace this user&#39;s content is filed in: your partner workspace, the one made with your partner account (your customers have no workspace of their own). The &#x60;workflows&#x60; surface names it in every path (&#x60;/workspaces/{workspaceId}/workflows&#x60;), and the Workflows editor takes it as its &#x60;workspaceId&#x60;. Any other workspace, your teams included, is refused. Null only when your account has no partner workspace.  | 
 **Surfaces** | **[]string** |  | 
 **AllowedOrigin** | Pointer to **NullableString** | The web page origin the session is bound to, or null when it is not bound | [optional] 
 **MaxCredits** | Pointer to **NullableInt32** | The most credits the session may spend on Widgetic&#39;s AI (&#x60;max_credits&#x60;), or null when it has no limit of its own | [optional] 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewEditorSession
 
-`func NewEditorSession(token string, sessionId string, managedUserId string, managedUserExternalId string, surfaces []string, expiresAt time.Time, createdAt time.Time, ) *EditorSession`
+`func NewEditorSession(token string, sessionId string, managedUserId string, managedUserExternalId string, workspaceId NullableString, surfaces []string, expiresAt time.Time, createdAt time.Time, ) *EditorSession`
 
 NewEditorSession instantiates a new EditorSession object
 This constructor will assign default values to properties that have it defined,
@@ -113,6 +114,36 @@ and a boolean to check if the value has been set.
 SetManagedUserExternalId sets ManagedUserExternalId field to given value.
 
 
+### GetWorkspaceId
+
+`func (o *EditorSession) GetWorkspaceId() string`
+
+GetWorkspaceId returns the WorkspaceId field if non-nil, zero value otherwise.
+
+### GetWorkspaceIdOk
+
+`func (o *EditorSession) GetWorkspaceIdOk() (*string, bool)`
+
+GetWorkspaceIdOk returns a tuple with the WorkspaceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkspaceId
+
+`func (o *EditorSession) SetWorkspaceId(v string)`
+
+SetWorkspaceId sets WorkspaceId field to given value.
+
+
+### SetWorkspaceIdNil
+
+`func (o *EditorSession) SetWorkspaceIdNil(b bool)`
+
+ SetWorkspaceIdNil sets the value for WorkspaceId to be an explicit nil
+
+### UnsetWorkspaceId
+`func (o *EditorSession) UnsetWorkspaceId()`
+
+UnsetWorkspaceId ensures that no value is present for WorkspaceId, not even an explicit nil
 ### GetSurfaces
 
 `func (o *EditorSession) GetSurfaces() []string`

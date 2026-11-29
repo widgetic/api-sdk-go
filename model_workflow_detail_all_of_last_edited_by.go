@@ -17,7 +17,7 @@ import (
 // checks if the WorkflowDetailAllOfLastEditedBy type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WorkflowDetailAllOfLastEditedBy{}
 
-// WorkflowDetailAllOfLastEditedBy Who made the latest change to a workflow of an organization workspace (a team), so that a teammate who opens it can be told \"Anna changed this at 14:32\". `null` when nobody can be named (a change made before this was recorded). Left out for a workflow of a personal workspace, and whenever it cannot be read just now. A save that someone else got ahead of says it in `details` of its 409. 
+// WorkflowDetailAllOfLastEditedBy Who made the latest change to a workflow of a team workspace, so that a teammate who opens it can be told \"Anna changed this at 14:32\". `null` when nobody can be named (a change made before this was recorded). Left out for a workflow made for one of your managed users, and whenever it cannot be read just now. A save that someone else got ahead of says it in `details` of its 409. 
 type WorkflowDetailAllOfLastEditedBy struct {
 	// The account that made the latest change
 	Id *string `json:"id,omitempty"`

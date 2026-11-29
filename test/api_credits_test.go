@@ -28,7 +28,7 @@ func Test_widgetic_CreditsAPIService(t *testing.T) {
 
 		var userId string
 
-		resp, httpRes, err := apiClient.CreditsAPI.GetUserCreditBalance_0(context.Background(), userId).Execute()
+		resp, httpRes, err := apiClient.CreditsAPI.GetUserCreditBalance(context.Background(), userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -42,7 +42,7 @@ func Test_widgetic_CreditsAPIService(t *testing.T) {
 
 		var userId string
 
-		resp, httpRes, err := apiClient.CreditsAPI.GetUserCreditTransactions_0(context.Background(), userId).Execute()
+		resp, httpRes, err := apiClient.CreditsAPI.GetUserCreditTransactions(context.Background(), userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

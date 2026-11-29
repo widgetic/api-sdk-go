@@ -22,6 +22,8 @@ type PatchBrandKitRequest struct {
 	// The whole list of colors (it replaces the saved list).
 	Colors []BrandColor `json:"colors,omitempty"`
 	Fonts *PatchBrandKitRequestFonts `json:"fonts,omitempty"`
+	// The whole list of text styles (it replaces the saved list). An empty list removes them, and the fonts by role apply again. Left out, the saved text styles stay as they are.
+	TextStyles []BrandTextStyle `json:"textStyles,omitempty"`
 	Spacing *PatchBrandKitRequestSpacing `json:"spacing,omitempty"`
 	// One corner radius in pixels for the whole kit; the small, medium and large radii are made from it. 0 gives square corners. A radius step sent in `spacing` wins over the one made from this value.
 	CornerRadius *int32 `json:"cornerRadius,omitempty"`
@@ -110,6 +112,38 @@ func (o *PatchBrandKitRequest) HasFonts() bool {
 // SetFonts gets a reference to the given PatchBrandKitRequestFonts and assigns it to the Fonts field.
 func (o *PatchBrandKitRequest) SetFonts(v PatchBrandKitRequestFonts) {
 	o.Fonts = &v
+}
+
+// GetTextStyles returns the TextStyles field value if set, zero value otherwise.
+func (o *PatchBrandKitRequest) GetTextStyles() []BrandTextStyle {
+	if o == nil || IsNil(o.TextStyles) {
+		var ret []BrandTextStyle
+		return ret
+	}
+	return o.TextStyles
+}
+
+// GetTextStylesOk returns a tuple with the TextStyles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PatchBrandKitRequest) GetTextStylesOk() ([]BrandTextStyle, bool) {
+	if o == nil || IsNil(o.TextStyles) {
+		return nil, false
+	}
+	return o.TextStyles, true
+}
+
+// HasTextStyles returns a boolean if a field has been set.
+func (o *PatchBrandKitRequest) HasTextStyles() bool {
+	if o != nil && !IsNil(o.TextStyles) {
+		return true
+	}
+
+	return false
+}
+
+// SetTextStyles gets a reference to the given []BrandTextStyle and assigns it to the TextStyles field.
+func (o *PatchBrandKitRequest) SetTextStyles(v []BrandTextStyle) {
+	o.TextStyles = v
 }
 
 // GetSpacing returns the Spacing field value if set, zero value otherwise.
@@ -255,6 +289,9 @@ func (o PatchBrandKitRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Fonts) {
 		toSerialize["fonts"] = o.Fonts
+	}
+	if !IsNil(o.TextStyles) {
+		toSerialize["textStyles"] = o.TextStyles
 	}
 	if !IsNil(o.Spacing) {
 		toSerialize["spacing"] = o.Spacing

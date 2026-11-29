@@ -4,48 +4,51 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AddAiAnswersKnowledgeDocument_0**](CompositionsAPI.md#AddAiAnswersKnowledgeDocument_0) | **Post** /compositions/{id}/adapters/ai-answers/knowledge/documents | Add a document for a widget&#39;s AI to answer from
-[**AddAiAnswersKnowledgeFile_0**](CompositionsAPI.md#AddAiAnswersKnowledgeFile_0) | **Post** /compositions/{id}/adapters/ai-answers/knowledge/documents/file | Add a text file or a picture of a document (a PDF once PDFs are read) for a widget&#39;s AI to answer from
-[**CheckCompositionAccess_0**](CompositionsAPI.md#CheckCompositionAccess_0) | **Get** /compositions/{id}/access | Check Composition Access
-[**CreateCompositionContentItem_0**](CompositionsAPI.md#CreateCompositionContentItem_0) | **Post** /compositions/{id}/content/{list}/items | Add a content list item
-[**CreateCompositionDatabaseRecord_0**](CompositionsAPI.md#CreateCompositionDatabaseRecord_0) | **Post** /compositions/{id}/database/{table} | Create Record In Composition Database
-[**CreateComposition_0**](CompositionsAPI.md#CreateComposition_0) | **Post** /compositions | Create Composition
-[**DeleteCompositionContentItem_0**](CompositionsAPI.md#DeleteCompositionContentItem_0) | **Delete** /compositions/{id}/content/{list}/items/{itemId} | Delete a content list item
-[**DeleteCompositionDataSource_0**](CompositionsAPI.md#DeleteCompositionDataSource_0) | **Delete** /compositions/{id}/data-source | Remove the composition data source binding
-[**DeleteCompositionDatabaseRecord_0**](CompositionsAPI.md#DeleteCompositionDatabaseRecord_0) | **Delete** /compositions/{id}/database/{table}/{recordId} | Delete Record From Composition Database
-[**DeleteComposition_0**](CompositionsAPI.md#DeleteComposition_0) | **Delete** /compositions/{id} | Delete Composition
-[**DescribeCompositionEntries_0**](CompositionsAPI.md#DescribeCompositionEntries_0) | **Get** /compositions/{id}/entries | Describe What a Composition Keeps
-[**DuplicateComposition_0**](CompositionsAPI.md#DuplicateComposition_0) | **Post** /compositions/{id}/duplicate | Duplicate Composition
-[**GetAiAnswersKnowledge_0**](CompositionsAPI.md#GetAiAnswersKnowledge_0) | **Get** /compositions/{id}/adapters/ai-answers/knowledge | See the documents a widget&#39;s AI answers from
-[**GetAllCompositions_0**](CompositionsAPI.md#GetAllCompositions_0) | **Get** /compositions | Get All Compositions
-[**GetCompositionById_0**](CompositionsAPI.md#GetCompositionById_0) | **Get** /compositions/{id} | Get Composition
-[**GetCompositionContentSchema_0**](CompositionsAPI.md#GetCompositionContentSchema_0) | **Get** /compositions/{id}/schema/content | Get Content Schema
-[**GetCompositionContent_0**](CompositionsAPI.md#GetCompositionContent_0) | **Get** /compositions/{id}/content | Get Current Content
-[**GetCompositionDataSource_0**](CompositionsAPI.md#GetCompositionDataSource_0) | **Get** /compositions/{id}/data-source | Read the composition data source binding
-[**GetCompositionDatabaseRecord_0**](CompositionsAPI.md#GetCompositionDatabaseRecord_0) | **Get** /compositions/{id}/database/{table}/{recordId} | Get Record From Composition Database
-[**GetCompositionDatabaseRecords_0**](CompositionsAPI.md#GetCompositionDatabaseRecords_0) | **Get** /compositions/{id}/database/{table} | Get All Records From Composition Database Table
-[**GetCompositionDesignSchema_0**](CompositionsAPI.md#GetCompositionDesignSchema_0) | **Get** /compositions/{id}/schema/design | Get Design Schema
-[**GetCompositionDesign_0**](CompositionsAPI.md#GetCompositionDesign_0) | **Get** /compositions/{id}/design | Get Composition Design
-[**GetCompositionEmbedSchema_0**](CompositionsAPI.md#GetCompositionEmbedSchema_0) | **Get** /compositions/{id}/schema/embed | Get Embed Schema
-[**GetCompositionEmbedSettings_0**](CompositionsAPI.md#GetCompositionEmbedSettings_0) | **Get** /compositions/{id}/embed-settings | Get Composition Embed Settings
-[**GetCompositionPreview_0**](CompositionsAPI.md#GetCompositionPreview_0) | **Get** /compositions/{id}/preview | Get Composition Preview
-[**GetCompositionVersions_0**](CompositionsAPI.md#GetCompositionVersions_0) | **Get** /compositions/{id}/versions | Get Composition Versions
-[**GetCompositionsBatch_0**](CompositionsAPI.md#GetCompositionsBatch_0) | **Post** /compositions/batch | Get Compositions Batch
-[**PatchCompositionContentItem_0**](CompositionsAPI.md#PatchCompositionContentItem_0) | **Patch** /compositions/{id}/content/{list}/items/{itemId} | Update a content list item
-[**ReadCompositionEntries_0**](CompositionsAPI.md#ReadCompositionEntries_0) | **Get** /compositions/{id}/entries/{table} | Read the Entries of a Composition&#39;s Table
-[**RemoveAiAnswersKnowledgeDocument_0**](CompositionsAPI.md#RemoveAiAnswersKnowledgeDocument_0) | **Delete** /compositions/{id}/adapters/ai-answers/knowledge/documents/{documentId} | Remove a document from a widget&#39;s knowledge base
-[**SetCompositionDataSource_0**](CompositionsAPI.md#SetCompositionDataSource_0) | **Put** /compositions/{id}/data-source | Bind a public JSON data source for embed refresh
-[**SetDynamicContent_0**](CompositionsAPI.md#SetDynamicContent_0) | **Put** /compositions/{id}/content | Set Dynamic Content
-[**UpdateCompositionDatabaseRecord_0**](CompositionsAPI.md#UpdateCompositionDatabaseRecord_0) | **Put** /compositions/{id}/database/{table}/{recordId} | Update Record In Composition Database
-[**UpdateCompositionStatus_0**](CompositionsAPI.md#UpdateCompositionStatus_0) | **Put** /compositions/{id}/status | Update Composition Status
-[**UpdateComposition_0**](CompositionsAPI.md#UpdateComposition_0) | **Put** /compositions/{id} | Update Composition
-[**ValidateCompositionContent_0**](CompositionsAPI.md#ValidateCompositionContent_0) | **Post** /compositions/{id}/content/validate | Validate Content
+[**AddAiAnswersKnowledgeDocument**](CompositionsAPI.md#AddAiAnswersKnowledgeDocument) | **Post** /compositions/{id}/adapters/ai-answers/knowledge/documents | Add a document for a widget&#39;s AI to answer from
+[**AddAiAnswersKnowledgeFile**](CompositionsAPI.md#AddAiAnswersKnowledgeFile) | **Post** /compositions/{id}/adapters/ai-answers/knowledge/documents/file | Add a text file or a picture of a document (a PDF once PDFs are read) for a widget&#39;s AI to answer from
+[**CheckCompositionAccess**](CompositionsAPI.md#CheckCompositionAccess) | **Get** /compositions/{id}/access | Check Composition Access
+[**CreateComposition**](CompositionsAPI.md#CreateComposition) | **Post** /compositions | Create Composition
+[**CreateCompositionContentItem**](CompositionsAPI.md#CreateCompositionContentItem) | **Post** /compositions/{id}/content/{list}/items | Add a content list item
+[**CreateCompositionDatabaseRecord**](CompositionsAPI.md#CreateCompositionDatabaseRecord) | **Post** /compositions/{id}/database/{table} | Create Record In Composition Database
+[**DeleteComposition**](CompositionsAPI.md#DeleteComposition) | **Delete** /compositions/{id} | Delete Composition
+[**DeleteCompositionContentItem**](CompositionsAPI.md#DeleteCompositionContentItem) | **Delete** /compositions/{id}/content/{list}/items/{itemId} | Delete a content list item
+[**DeleteCompositionDataSource**](CompositionsAPI.md#DeleteCompositionDataSource) | **Delete** /compositions/{id}/data-source | Remove the composition data source binding
+[**DeleteCompositionDatabaseRecord**](CompositionsAPI.md#DeleteCompositionDatabaseRecord) | **Delete** /compositions/{id}/database/{table}/{recordId} | Delete Record From Composition Database
+[**DeleteCompositionEntryItems**](CompositionsAPI.md#DeleteCompositionEntryItems) | **Delete** /compositions/{id}/entries/{table}/items | Delete composition entry items by id or host context
+[**DescribeCompositionEntries**](CompositionsAPI.md#DescribeCompositionEntries) | **Get** /compositions/{id}/entries | Describe What a Composition Keeps
+[**DuplicateComposition**](CompositionsAPI.md#DuplicateComposition) | **Post** /compositions/{id}/duplicate | Duplicate Composition
+[**ExportCompositionEntryItems**](CompositionsAPI.md#ExportCompositionEntryItems) | **Get** /compositions/{id}/entries/{table}/export | Export composition entry items
+[**GetAiAnswersKnowledge**](CompositionsAPI.md#GetAiAnswersKnowledge) | **Get** /compositions/{id}/adapters/ai-answers/knowledge | See the documents a widget&#39;s AI answers from
+[**GetAllCompositions**](CompositionsAPI.md#GetAllCompositions) | **Get** /compositions | Get All Compositions
+[**GetCompositionById**](CompositionsAPI.md#GetCompositionById) | **Get** /compositions/{id} | Get Composition
+[**GetCompositionContent**](CompositionsAPI.md#GetCompositionContent) | **Get** /compositions/{id}/content | Get Current Content
+[**GetCompositionContentSchema**](CompositionsAPI.md#GetCompositionContentSchema) | **Get** /compositions/{id}/schema/content | Get Content Schema
+[**GetCompositionDataSource**](CompositionsAPI.md#GetCompositionDataSource) | **Get** /compositions/{id}/data-source | Read the composition data source binding
+[**GetCompositionDatabaseRecord**](CompositionsAPI.md#GetCompositionDatabaseRecord) | **Get** /compositions/{id}/database/{table}/{recordId} | Get Record From Composition Database
+[**GetCompositionDatabaseRecords**](CompositionsAPI.md#GetCompositionDatabaseRecords) | **Get** /compositions/{id}/database/{table} | Get All Records From Composition Database Table
+[**GetCompositionDesign**](CompositionsAPI.md#GetCompositionDesign) | **Get** /compositions/{id}/design | Get Composition Design
+[**GetCompositionDesignSchema**](CompositionsAPI.md#GetCompositionDesignSchema) | **Get** /compositions/{id}/schema/design | Get Design Schema
+[**GetCompositionEmbedSchema**](CompositionsAPI.md#GetCompositionEmbedSchema) | **Get** /compositions/{id}/schema/embed | Get Embed Schema
+[**GetCompositionEmbedSettings**](CompositionsAPI.md#GetCompositionEmbedSettings) | **Get** /compositions/{id}/embed-settings | Get Composition Embed Settings
+[**GetCompositionPreview**](CompositionsAPI.md#GetCompositionPreview) | **Get** /compositions/{id}/preview | Get Composition Preview
+[**GetCompositionVersions**](CompositionsAPI.md#GetCompositionVersions) | **Get** /compositions/{id}/versions | Get Composition Versions
+[**GetCompositionsBatch**](CompositionsAPI.md#GetCompositionsBatch) | **Post** /compositions/batch | Get Compositions Batch
+[**ListCompositionEntryItems**](CompositionsAPI.md#ListCompositionEntryItems) | **Get** /compositions/{id}/entries/{table}/items | List composition entry items with paging and filters
+[**PatchCompositionContentItem**](CompositionsAPI.md#PatchCompositionContentItem) | **Patch** /compositions/{id}/content/{list}/items/{itemId} | Update a content list item
+[**ReadCompositionEntries**](CompositionsAPI.md#ReadCompositionEntries) | **Get** /compositions/{id}/entries/{table} | Read the Entries of a Composition&#39;s Table
+[**RemoveAiAnswersKnowledgeDocument**](CompositionsAPI.md#RemoveAiAnswersKnowledgeDocument) | **Delete** /compositions/{id}/adapters/ai-answers/knowledge/documents/{documentId} | Remove a document from a widget&#39;s knowledge base
+[**SetCompositionDataSource**](CompositionsAPI.md#SetCompositionDataSource) | **Put** /compositions/{id}/data-source | Bind a public JSON data source for embed refresh
+[**SetDynamicContent**](CompositionsAPI.md#SetDynamicContent) | **Put** /compositions/{id}/content | Set Dynamic Content
+[**UpdateComposition**](CompositionsAPI.md#UpdateComposition) | **Put** /compositions/{id} | Update Composition
+[**UpdateCompositionDatabaseRecord**](CompositionsAPI.md#UpdateCompositionDatabaseRecord) | **Put** /compositions/{id}/database/{table}/{recordId} | Update Record In Composition Database
+[**UpdateCompositionStatus**](CompositionsAPI.md#UpdateCompositionStatus) | **Put** /compositions/{id}/status | Update Composition Status
+[**ValidateCompositionContent**](CompositionsAPI.md#ValidateCompositionContent) | **Post** /compositions/{id}/content/validate | Validate Content
 
 
 
-## AddAiAnswersKnowledgeDocument_0
+## AddAiAnswersKnowledgeDocument
 
-> AddAiAnswersKnowledgeDocument201Response AddAiAnswersKnowledgeDocument_0(ctx, id).AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> AiAnswersKnowledgeDocumentResponse AddAiAnswersKnowledgeDocument(ctx, id).AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Add a document for a widget's AI to answer from
 
@@ -71,13 +74,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeDocument_0(context.Background(), id).AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeDocument(context.Background(), id).AddAiAnswersKnowledgeDocumentRequest(addAiAnswersKnowledgeDocumentRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.AddAiAnswersKnowledgeDocument_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.AddAiAnswersKnowledgeDocument``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddAiAnswersKnowledgeDocument_0`: AddAiAnswersKnowledgeDocument201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.AddAiAnswersKnowledgeDocument_0`: %v\n", resp)
+	// response from `AddAiAnswersKnowledgeDocument`: AiAnswersKnowledgeDocumentResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.AddAiAnswersKnowledgeDocument`: %v\n", resp)
 }
 ```
 
@@ -103,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AddAiAnswersKnowledgeDocument201Response**](AddAiAnswersKnowledgeDocument201Response.md)
+[**AiAnswersKnowledgeDocumentResponse**](AiAnswersKnowledgeDocumentResponse.md)
 
 ### Authorization
 
@@ -119,9 +122,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## AddAiAnswersKnowledgeFile_0
+## AddAiAnswersKnowledgeFile
 
-> AddAiAnswersKnowledgeDocument201Response AddAiAnswersKnowledgeFile_0(ctx, id).File(file).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Title(title).Execute()
+> AiAnswersKnowledgeDocumentResponse AddAiAnswersKnowledgeFile(ctx, id).File(file).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Title(title).Execute()
 
 Add a text file or a picture of a document (a PDF once PDFs are read) for a widget's AI to answer from
 
@@ -148,13 +151,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeFile_0(context.Background(), id).File(file).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Title(title).Execute()
+	resp, r, err := apiClient.CompositionsAPI.AddAiAnswersKnowledgeFile(context.Background(), id).File(file).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Title(title).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.AddAiAnswersKnowledgeFile_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.AddAiAnswersKnowledgeFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddAiAnswersKnowledgeFile_0`: AddAiAnswersKnowledgeDocument201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.AddAiAnswersKnowledgeFile_0`: %v\n", resp)
+	// response from `AddAiAnswersKnowledgeFile`: AiAnswersKnowledgeDocumentResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.AddAiAnswersKnowledgeFile`: %v\n", resp)
 }
 ```
 
@@ -181,7 +184,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AddAiAnswersKnowledgeDocument201Response**](AddAiAnswersKnowledgeDocument201Response.md)
+[**AiAnswersKnowledgeDocumentResponse**](AiAnswersKnowledgeDocumentResponse.md)
 
 ### Authorization
 
@@ -197,9 +200,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CheckCompositionAccess_0
+## CheckCompositionAccess
 
-> CheckCompositionAccessResponse CheckCompositionAccess_0(ctx, id).Execute()
+> CheckCompositionAccessResponse CheckCompositionAccess(ctx, id).Execute()
 
 Check Composition Access
 
@@ -222,13 +225,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.CheckCompositionAccess_0(context.Background(), id).Execute()
+	resp, r, err := apiClient.CompositionsAPI.CheckCompositionAccess(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CheckCompositionAccess_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CheckCompositionAccess``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CheckCompositionAccess_0`: CheckCompositionAccessResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CheckCompositionAccess_0`: %v\n", resp)
+	// response from `CheckCompositionAccess`: CheckCompositionAccessResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CheckCompositionAccess`: %v\n", resp)
 }
 ```
 
@@ -267,9 +270,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateCompositionContentItem_0
+## CreateComposition
 
-> CreateCompositionContentItem201Response CreateCompositionContentItem_0(ctx, id, list).IdempotencyKey(idempotencyKey).CreateCompositionContentItemRequest(createCompositionContentItemRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionResponse CreateComposition(ctx).IdempotencyKey(idempotencyKey).CreateCompositionRequest(createCompositionRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+Create Composition
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
+	createCompositionRequest := *openapiclient.NewCreateCompositionRequest("My New Composition", "123e4567-e89b-12d3-a456-426614174002") // CreateCompositionRequest | 
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.CreateComposition(context.Background()).IdempotencyKey(idempotencyKey).CreateCompositionRequest(createCompositionRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateComposition``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateComposition`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateComposition`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCompositionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
+ **createCompositionRequest** | [**CreateCompositionRequest**](CreateCompositionRequest.md) |  | 
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+[**CompositionResponse**](CompositionResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateCompositionContentItem
+
+> ContentItemWriteResultResponse CreateCompositionContentItem(ctx, id, list).IdempotencyKey(idempotencyKey).CreateCompositionContentItemRequest(createCompositionContentItemRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Add a content list item
 
@@ -298,13 +373,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.CreateCompositionContentItem_0(context.Background(), id, list).IdempotencyKey(idempotencyKey).CreateCompositionContentItemRequest(createCompositionContentItemRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.CreateCompositionContentItem(context.Background(), id, list).IdempotencyKey(idempotencyKey).CreateCompositionContentItemRequest(createCompositionContentItemRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateCompositionContentItem_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateCompositionContentItem``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateCompositionContentItem_0`: CreateCompositionContentItem201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateCompositionContentItem_0`: %v\n", resp)
+	// response from `CreateCompositionContentItem`: ContentItemWriteResultResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateCompositionContentItem`: %v\n", resp)
 }
 ```
 
@@ -334,7 +409,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionContentItem201Response**](CreateCompositionContentItem201Response.md)
+[**ContentItemWriteResultResponse**](ContentItemWriteResultResponse.md)
 
 ### Authorization
 
@@ -350,9 +425,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateCompositionDatabaseRecord_0
+## CreateCompositionDatabaseRecord
 
-> CreateCompositionDatabaseRecord201Response CreateCompositionDatabaseRecord_0(ctx, id, table).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionDatabaseRecordResponse CreateCompositionDatabaseRecord(ctx, id, table).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Create Record In Composition Database
 
@@ -380,13 +455,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.CreateCompositionDatabaseRecord_0(context.Background(), id, table).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.CreateCompositionDatabaseRecord(context.Background(), id, table).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateCompositionDatabaseRecord_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateCompositionDatabaseRecord``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateCompositionDatabaseRecord_0`: CreateCompositionDatabaseRecord201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateCompositionDatabaseRecord_0`: %v\n", resp)
+	// response from `CreateCompositionDatabaseRecord`: CompositionDatabaseRecordResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateCompositionDatabaseRecord`: %v\n", resp)
 }
 ```
 
@@ -415,7 +490,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionDatabaseRecord201Response**](CreateCompositionDatabaseRecord201Response.md)
+[**CompositionDatabaseRecordResponse**](CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -431,11 +506,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateComposition_0
+## DeleteComposition
 
-> CreateCompositionFromWidget201Response CreateComposition_0(ctx).IdempotencyKey(idempotencyKey).CreateCompositionRequest(createCompositionRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> DeleteComposition(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
-Create Composition
+Delete Composition
 
 
 
@@ -452,42 +527,42 @@ import (
 )
 
 func main() {
-	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
-	createCompositionRequest := *openapiclient.NewCreateCompositionRequest("My New Composition", "123e4567-e89b-12d3-a456-426614174002") // CreateCompositionRequest | 
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The ID of the composition to delete
 	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.CreateComposition_0(context.Background()).IdempotencyKey(idempotencyKey).CreateCompositionRequest(createCompositionRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	r, err := apiClient.CompositionsAPI.DeleteComposition(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.CreateComposition_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteComposition``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateComposition_0`: CreateCompositionFromWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.CreateComposition_0`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The ID of the composition to delete | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateCompositionRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteCompositionRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
- **createCompositionRequest** | [**CreateCompositionRequest**](CreateCompositionRequest.md) |  | 
+
  **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
  **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
 
 ### Return type
 
-[**CreateCompositionFromWidget201Response**](CreateCompositionFromWidget201Response.md)
+ (empty response body)
 
 ### Authorization
 
@@ -495,7 +570,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -503,9 +578,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteCompositionContentItem_0
+## DeleteCompositionContentItem
 
-> DeleteCompositionContentItemResponse DeleteCompositionContentItem_0(ctx, id, list, itemId).IdempotencyKey(idempotencyKey).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> DeleteCompositionContentItemResponse DeleteCompositionContentItem(ctx, id, list, itemId).IdempotencyKey(idempotencyKey).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Delete a content list item
 
@@ -532,13 +607,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionContentItem_0(context.Background(), id, list, itemId).IdempotencyKey(idempotencyKey).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionContentItem(context.Background(), id, list, itemId).IdempotencyKey(idempotencyKey).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionContentItem_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionContentItem``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteCompositionContentItem_0`: DeleteCompositionContentItemResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionContentItem_0`: %v\n", resp)
+	// response from `DeleteCompositionContentItem`: DeleteCompositionContentItemResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionContentItem`: %v\n", resp)
 }
 ```
 
@@ -585,9 +660,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteCompositionDataSource_0
+## DeleteCompositionDataSource
 
-> DeleteCompositionDataSourceResponse DeleteCompositionDataSource_0(ctx, id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> DeleteCompositionDataSourceResponse DeleteCompositionDataSource(ctx, id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Remove the composition data source binding
 
@@ -613,13 +688,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionDataSource_0(context.Background(), id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionDataSource(context.Background(), id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionDataSource_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionDataSource``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteCompositionDataSource_0`: DeleteCompositionDataSourceResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionDataSource_0`: %v\n", resp)
+	// response from `DeleteCompositionDataSource`: DeleteCompositionDataSourceResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionDataSource`: %v\n", resp)
 }
 ```
 
@@ -661,9 +736,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteCompositionDatabaseRecord_0
+## DeleteCompositionDatabaseRecord
 
-> CreateCompositionDatabaseRecord201Response DeleteCompositionDatabaseRecord_0(ctx, id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionDatabaseRecordResponse DeleteCompositionDatabaseRecord(ctx, id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Delete Record From Composition Database
 
@@ -690,13 +765,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionDatabaseRecord_0(context.Background(), id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionDatabaseRecord(context.Background(), id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionDatabaseRecord_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionDatabaseRecord``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteCompositionDatabaseRecord_0`: CreateCompositionDatabaseRecord201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionDatabaseRecord_0`: %v\n", resp)
+	// response from `DeleteCompositionDatabaseRecord`: CompositionDatabaseRecordResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionDatabaseRecord`: %v\n", resp)
 }
 ```
 
@@ -725,7 +800,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionDatabaseRecord201Response**](CreateCompositionDatabaseRecord201Response.md)
+[**CompositionDatabaseRecordResponse**](CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -741,11 +816,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteComposition_0
+## DeleteCompositionEntryItems
 
-> DeleteComposition_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionEntryDeleteSuccess DeleteCompositionEntryItems(ctx, id, table).Ids(ids).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
-Delete Composition
+Delete composition entry items by id or host context
 
 
 
@@ -762,17 +837,23 @@ import (
 )
 
 func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The ID of the composition to delete
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	table := "table_example" // string | 
+	ids := "ids_example" // string |  (optional)
+	context := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters. (optional)
+	filter := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`. (optional)
 	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.CompositionsAPI.DeleteComposition_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DeleteCompositionEntryItems(context.Background(), id, table).Ids(ids).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteComposition_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DeleteCompositionEntryItems``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `DeleteCompositionEntryItems`: CompositionEntryDeleteSuccess
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DeleteCompositionEntryItems`: %v\n", resp)
 }
 ```
 
@@ -782,22 +863,27 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The ID of the composition to delete | 
+**id** | **string** |  | 
+**table** | **string** |  | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteCompositionRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteCompositionEntryItemsRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+
+ **ids** | **string** |  | 
+ **context** | **map[string]map[string]string** | Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | 
+ **filter** | **map[string]map[string]string** | Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | 
  **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
  **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
 
 ### Return type
 
- (empty response body)
+[**CompositionEntryDeleteSuccess**](CompositionEntryDeleteSuccess.md)
 
 ### Authorization
 
@@ -813,9 +899,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DescribeCompositionEntries_0
+## DescribeCompositionEntries
 
-> CompositionEntriesDescriptionResponse DescribeCompositionEntries_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionEntriesDescriptionResponse DescribeCompositionEntries(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Describe What a Composition Keeps
 
@@ -840,13 +926,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.DescribeCompositionEntries_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DescribeCompositionEntries(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DescribeCompositionEntries_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DescribeCompositionEntries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DescribeCompositionEntries_0`: CompositionEntriesDescriptionResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DescribeCompositionEntries_0`: %v\n", resp)
+	// response from `DescribeCompositionEntries`: CompositionEntriesDescriptionResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DescribeCompositionEntries`: %v\n", resp)
 }
 ```
 
@@ -887,9 +973,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DuplicateComposition_0
+## DuplicateComposition
 
-> DuplicateComposition202Response DuplicateComposition_0(ctx, id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).DuplicateCompositionRequest(duplicateCompositionRequest).Execute()
+> DuplicateComposition202Response DuplicateComposition(ctx, id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).DuplicateCompositionRequest(duplicateCompositionRequest).Execute()
 
 Duplicate Composition
 
@@ -916,13 +1002,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.DuplicateComposition_0(context.Background(), id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).DuplicateCompositionRequest(duplicateCompositionRequest).Execute()
+	resp, r, err := apiClient.CompositionsAPI.DuplicateComposition(context.Background(), id).IdempotencyKey(idempotencyKey).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).DuplicateCompositionRequest(duplicateCompositionRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DuplicateComposition_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.DuplicateComposition``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DuplicateComposition_0`: DuplicateComposition202Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DuplicateComposition_0`: %v\n", resp)
+	// response from `DuplicateComposition`: DuplicateComposition202Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.DuplicateComposition`: %v\n", resp)
 }
 ```
 
@@ -965,9 +1051,99 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAiAnswersKnowledge_0
+## ExportCompositionEntryItems
 
-> GetAiAnswersKnowledge200Response GetAiAnswersKnowledge_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> string ExportCompositionEntryItems(ctx, id, table).Format(format).Order(order).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+Export composition entry items
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	table := "table_example" // string | 
+	format := "format_example" // string |  (optional) (default to "csv")
+	order := "order_example" // string | `desc` (the default) lists the newest entry first, `asc` the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  (optional) (default to "desc")
+	since := time.Now() // time.Time | Only entries made at this time or later: `since` is INCLUSIVE (an entry made at exactly `since` is returned). A date and time with an offset, such as `2026-10-01T00:00:00Z`; anything else answers 400 `INVALID_SINCE`. An entry with no time never matches, and a table with no time column answers 400 `ENTRY_TABLE_HAS_NO_TIME`.  (optional)
+	until := time.Now() // time.Time | Only entries made before this time: `until` is EXCLUSIVE (an entry made at exactly `until` is NOT returned), so `since=A&until=B` followed by `since=B&until=C` counts every entry once. Same form and same refusals as `since` (400 `INVALID_UNTIL`).  (optional)
+	context := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters. (optional)
+	filter := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`. (optional)
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.ExportCompositionEntryItems(context.Background(), id, table).Format(format).Order(order).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ExportCompositionEntryItems``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportCompositionEntryItems`: string
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ExportCompositionEntryItems`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**table** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExportCompositionEntryItemsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **format** | **string** |  | [default to &quot;csv&quot;]
+ **order** | **string** | &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  | [default to &quot;desc&quot;]
+ **since** | **time.Time** | Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;.  | 
+ **until** | **time.Time** | Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;).  | 
+ **context** | **map[string]map[string]string** | Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | 
+ **filter** | **map[string]map[string]string** | Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | 
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+**string**
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAiAnswersKnowledge
+
+> GetAiAnswersKnowledge200Response GetAiAnswersKnowledge(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 See the documents a widget's AI answers from
 
@@ -992,13 +1168,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetAiAnswersKnowledge_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetAiAnswersKnowledge(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetAiAnswersKnowledge_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetAiAnswersKnowledge``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAiAnswersKnowledge_0`: GetAiAnswersKnowledge200Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetAiAnswersKnowledge_0`: %v\n", resp)
+	// response from `GetAiAnswersKnowledge`: GetAiAnswersKnowledge200Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetAiAnswersKnowledge`: %v\n", resp)
 }
 ```
 
@@ -1039,9 +1215,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAllCompositions_0
+## GetAllCompositions
 
-> GetAllCompositions200Response GetAllCompositions_0(ctx).Page(page).Size(size).Sort(sort).WidgetId(widgetId).Workspace(workspace).ProjectFolder(projectFolder).Status(status).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetAllCompositions200Response GetAllCompositions(ctx).Page(page).Size(size).Sort(sort).WidgetId(widgetId).Workspace(workspace).ProjectFolder(projectFolder).Status(status).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get All Compositions
 
@@ -1074,13 +1250,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetAllCompositions_0(context.Background()).Page(page).Size(size).Sort(sort).WidgetId(widgetId).Workspace(workspace).ProjectFolder(projectFolder).Status(status).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetAllCompositions(context.Background()).Page(page).Size(size).Sort(sort).WidgetId(widgetId).Workspace(workspace).ProjectFolder(projectFolder).Status(status).ManagedUserId(managedUserId).ManagedUserExternalId(managedUserExternalId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetAllCompositions_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetAllCompositions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAllCompositions_0`: GetAllCompositions200Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetAllCompositions_0`: %v\n", resp)
+	// response from `GetAllCompositions`: GetAllCompositions200Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetAllCompositions`: %v\n", resp)
 }
 ```
 
@@ -1125,9 +1301,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionById_0
+## GetCompositionById
 
-> CreateCompositionFromWidget201Response GetCompositionById_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionResponse GetCompositionById(ctx, id).IfNoneMatch(ifNoneMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Composition
 
@@ -1147,18 +1323,19 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Composition ID
+	ifNoneMatch := "ifNoneMatch_example" // string | When it contains the composition's current content version (as quoted integer, e.g. `\"3\"`), and nothing else on the row changed that the version does not cover, the answer is 304 with an ETag and no body. Express's weak body-hash validators never match a numeric content version. (optional)
 	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionById_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionById(context.Background(), id).IfNoneMatch(ifNoneMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionById_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionById``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionById_0`: CreateCompositionFromWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionById_0`: %v\n", resp)
+	// response from `GetCompositionById`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionById`: %v\n", resp)
 }
 ```
 
@@ -1178,12 +1355,13 @@ Other parameters are passed through a pointer to a apiGetCompositionByIdRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **ifNoneMatch** | **string** | When it contains the composition&#39;s current content version (as quoted integer, e.g. &#x60;\&quot;3\&quot;&#x60;), and nothing else on the row changed that the version does not cover, the answer is 304 with an ETag and no body. Express&#39;s weak body-hash validators never match a numeric content version. | 
  **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
  **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
 
 ### Return type
 
-[**CreateCompositionFromWidget201Response**](CreateCompositionFromWidget201Response.md)
+[**CompositionResponse**](CompositionResponse.md)
 
 ### Authorization
 
@@ -1199,83 +1377,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionContentSchema_0
+## GetCompositionContent
 
-> GetCompositionContentSchemaResponse GetCompositionContentSchema_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-
-Get Content Schema
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of the composition
-	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionContentSchema_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionContentSchema_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetCompositionContentSchema_0`: GetCompositionContentSchemaResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionContentSchema_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | ID of the composition | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetCompositionContentSchemaRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
- **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
-
-### Return type
-
-[**GetCompositionContentSchemaResponse**](GetCompositionContentSchemaResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetCompositionContent_0
-
-> GetCompositionContentResponse GetCompositionContent_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionContentResponse GetCompositionContent(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Current Content
 
@@ -1300,13 +1404,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionContent_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionContent(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionContent_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionContent``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionContent_0`: GetCompositionContentResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionContent_0`: %v\n", resp)
+	// response from `GetCompositionContent`: GetCompositionContentResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionContent`: %v\n", resp)
 }
 ```
 
@@ -1347,9 +1451,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionDataSource_0
+## GetCompositionContentSchema
 
-> GetCompositionDataSourceResponse GetCompositionDataSource_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionContentSchemaResponse GetCompositionContentSchema(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+Get Content Schema
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of the composition
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionContentSchema(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionContentSchema``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCompositionContentSchema`: GetCompositionContentSchemaResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionContentSchema`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | ID of the composition | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCompositionContentSchemaRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+[**GetCompositionContentSchemaResponse**](GetCompositionContentSchemaResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCompositionDataSource
+
+> GetCompositionDataSourceResponse GetCompositionDataSource(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Read the composition data source binding
 
@@ -1374,13 +1552,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionDataSource_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionDataSource(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDataSource_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDataSource``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionDataSource_0`: GetCompositionDataSourceResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDataSource_0`: %v\n", resp)
+	// response from `GetCompositionDataSource`: GetCompositionDataSourceResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDataSource`: %v\n", resp)
 }
 ```
 
@@ -1421,9 +1599,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionDatabaseRecord_0
+## GetCompositionDatabaseRecord
 
-> CreateCompositionDatabaseRecord201Response GetCompositionDatabaseRecord_0(ctx, id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionDatabaseRecordResponse GetCompositionDatabaseRecord(ctx, id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Record From Composition Database
 
@@ -1450,13 +1628,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecord_0(context.Background(), id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecord(context.Background(), id, table, recordId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDatabaseRecord_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDatabaseRecord``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionDatabaseRecord_0`: CreateCompositionDatabaseRecord201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDatabaseRecord_0`: %v\n", resp)
+	// response from `GetCompositionDatabaseRecord`: CompositionDatabaseRecordResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDatabaseRecord`: %v\n", resp)
 }
 ```
 
@@ -1485,7 +1663,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionDatabaseRecord201Response**](CreateCompositionDatabaseRecord201Response.md)
+[**CompositionDatabaseRecordResponse**](CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -1501,9 +1679,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionDatabaseRecords_0
+## GetCompositionDatabaseRecords
 
-> GetCompositionDatabaseRecords200Response GetCompositionDatabaseRecords_0(ctx, id, table).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionDatabaseRecords200Response GetCompositionDatabaseRecords(ctx, id, table).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get All Records From Composition Database Table
 
@@ -1529,13 +1707,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecords_0(context.Background(), id, table).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionDatabaseRecords(context.Background(), id, table).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDatabaseRecords_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDatabaseRecords``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionDatabaseRecords_0`: GetCompositionDatabaseRecords200Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDatabaseRecords_0`: %v\n", resp)
+	// response from `GetCompositionDatabaseRecords`: GetCompositionDatabaseRecords200Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDatabaseRecords`: %v\n", resp)
 }
 ```
 
@@ -1578,83 +1756,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionDesignSchema_0
+## GetCompositionDesign
 
-> GetCompositionDesignSchemaResponse GetCompositionDesignSchema_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-
-Get Design Schema
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of the composition
-	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionDesignSchema_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDesignSchema_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetCompositionDesignSchema_0`: GetCompositionDesignSchemaResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDesignSchema_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | ID of the composition | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetCompositionDesignSchemaRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
- **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
-
-### Return type
-
-[**GetCompositionDesignSchemaResponse**](GetCompositionDesignSchemaResponse.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetCompositionDesign_0
-
-> GetCompositionDesignResponse GetCompositionDesign_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionDesignResponse GetCompositionDesign(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Composition Design
 
@@ -1679,13 +1783,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionDesign_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionDesign(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDesign_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDesign``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionDesign_0`: GetCompositionDesignResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDesign_0`: %v\n", resp)
+	// response from `GetCompositionDesign`: GetCompositionDesignResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDesign`: %v\n", resp)
 }
 ```
 
@@ -1726,9 +1830,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionEmbedSchema_0
+## GetCompositionDesignSchema
 
-> GetCompositionEmbedSchemaResponse GetCompositionEmbedSchema_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionDesignSchemaResponse GetCompositionDesignSchema(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+Get Design Schema
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | ID of the composition
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionDesignSchema(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionDesignSchema``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCompositionDesignSchema`: GetCompositionDesignSchemaResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionDesignSchema`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | ID of the composition | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCompositionDesignSchemaRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+[**GetCompositionDesignSchemaResponse**](GetCompositionDesignSchemaResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCompositionEmbedSchema
+
+> GetCompositionEmbedSchemaResponse GetCompositionEmbedSchema(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Embed Schema
 
@@ -1753,13 +1931,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionEmbedSchema_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionEmbedSchema(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionEmbedSchema_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionEmbedSchema``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionEmbedSchema_0`: GetCompositionEmbedSchemaResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionEmbedSchema_0`: %v\n", resp)
+	// response from `GetCompositionEmbedSchema`: GetCompositionEmbedSchemaResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionEmbedSchema`: %v\n", resp)
 }
 ```
 
@@ -1800,9 +1978,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionEmbedSettings_0
+## GetCompositionEmbedSettings
 
-> GetCompositionEmbedSettingsResponse GetCompositionEmbedSettings_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionEmbedSettingsResponse GetCompositionEmbedSettings(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Composition Embed Settings
 
@@ -1827,13 +2005,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionEmbedSettings_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionEmbedSettings(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionEmbedSettings_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionEmbedSettings``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionEmbedSettings_0`: GetCompositionEmbedSettingsResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionEmbedSettings_0`: %v\n", resp)
+	// response from `GetCompositionEmbedSettings`: GetCompositionEmbedSettingsResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionEmbedSettings`: %v\n", resp)
 }
 ```
 
@@ -1874,9 +2052,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionPreview_0
+## GetCompositionPreview
 
-> GetCompositionPreviewResponse GetCompositionPreview_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionPreviewResponse GetCompositionPreview(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Composition Preview
 
@@ -1901,13 +2079,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionPreview_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionPreview(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionPreview_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionPreview``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionPreview_0`: GetCompositionPreviewResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionPreview_0`: %v\n", resp)
+	// response from `GetCompositionPreview`: GetCompositionPreviewResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionPreview`: %v\n", resp)
 }
 ```
 
@@ -1948,9 +2126,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionVersions_0
+## GetCompositionVersions
 
-> GetCompositionVersions200Response GetCompositionVersions_0(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> GetCompositionVersions200Response GetCompositionVersions(ctx, id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Get Composition Versions
 
@@ -1975,13 +2153,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionVersions_0(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionVersions(context.Background(), id).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionVersions_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionVersions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionVersions_0`: GetCompositionVersions200Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionVersions_0`: %v\n", resp)
+	// response from `GetCompositionVersions`: GetCompositionVersions200Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionVersions`: %v\n", resp)
 }
 ```
 
@@ -2022,9 +2200,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetCompositionsBatch_0
+## GetCompositionsBatch
 
-> GetCompositionsBatchResponse GetCompositionsBatch_0(ctx).GetCompositionsBatchRequest(getCompositionsBatchRequest).Execute()
+> GetCompositionsBatchResponse GetCompositionsBatch(ctx).GetCompositionsBatchRequest(getCompositionsBatchRequest).Execute()
 
 Get Compositions Batch
 
@@ -2047,13 +2225,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.GetCompositionsBatch_0(context.Background()).GetCompositionsBatchRequest(getCompositionsBatchRequest).Execute()
+	resp, r, err := apiClient.CompositionsAPI.GetCompositionsBatch(context.Background()).GetCompositionsBatchRequest(getCompositionsBatchRequest).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionsBatch_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.GetCompositionsBatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetCompositionsBatch_0`: GetCompositionsBatchResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionsBatch_0`: %v\n", resp)
+	// response from `GetCompositionsBatch`: GetCompositionsBatchResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.GetCompositionsBatch`: %v\n", resp)
 }
 ```
 
@@ -2088,9 +2266,101 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## PatchCompositionContentItem_0
+## ListCompositionEntryItems
 
-> CreateCompositionContentItem201Response PatchCompositionContentItem_0(ctx, id, list, itemId).IdempotencyKey(idempotencyKey).RequestBody(requestBody).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionEntryItemsPageSuccess ListCompositionEntryItems(ctx, id, table).Limit(limit).Order(order).Since(since).Until(until).Cursor(cursor).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+List composition entry items with paging and filters
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	table := "table_example" // string | 
+	limit := int32(56) // int32 |  (optional) (default to 25)
+	order := "order_example" // string | `desc` (the default) lists the newest entry first, `asc` the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  (optional) (default to "desc")
+	since := time.Now() // time.Time | Only entries made at this time or later: `since` is INCLUSIVE (an entry made at exactly `since` is returned). A date and time with an offset, such as `2026-10-01T00:00:00Z`; anything else answers 400 `INVALID_SINCE`. An entry with no time never matches, and a table with no time column answers 400 `ENTRY_TABLE_HAS_NO_TIME`.  (optional)
+	until := time.Now() // time.Time | Only entries made before this time: `until` is EXCLUSIVE (an entry made at exactly `until` is NOT returned), so `since=A&until=B` followed by `since=B&until=C` counts every entry once. Same form and same refusals as `since` (400 `INVALID_UNTIL`).  (optional)
+	cursor := "cursor_example" // string |  (optional)
+	context := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Host context filters as `context[key]=value` (max 5 keys, counting dotted `context.key` too). Use `column.<name>=value` for columns whose names collide with reserved parameters. (optional)
+	filter := map[string]string{"key": map[string]string{"key": "Inner_example"}} // map[string]string | Column filters as `filter[columnName]=value` (same meaning as bare `columnName=value` or `column.columnName=value`; max 10 column filters counting all spellings). A plain `filter=value` still filters a column named `filter`. (optional)
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.ListCompositionEntryItems(context.Background(), id, table).Limit(limit).Order(order).Since(since).Until(until).Cursor(cursor).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ListCompositionEntryItems``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListCompositionEntryItems`: CompositionEntryItemsPageSuccess
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ListCompositionEntryItems`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**table** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListCompositionEntryItemsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **limit** | **int32** |  | [default to 25]
+ **order** | **string** | &#x60;desc&#x60; (the default) lists the newest entry first, &#x60;asc&#x60; the oldest. Entries are sorted by their time, then by their id (compared as text, byte by byte) in the same direction, so the order of two entries made at the same instant is always the same; an entry with no time counts as the oldest. A table with no time column is sorted by its id. The managed-user feed sorts by time, then by composition id, table and id.  | [default to &quot;desc&quot;]
+ **since** | **time.Time** | Only entries made at this time or later: &#x60;since&#x60; is INCLUSIVE (an entry made at exactly &#x60;since&#x60; is returned). A date and time with an offset, such as &#x60;2026-10-01T00:00:00Z&#x60;; anything else answers 400 &#x60;INVALID_SINCE&#x60;. An entry with no time never matches, and a table with no time column answers 400 &#x60;ENTRY_TABLE_HAS_NO_TIME&#x60;.  | 
+ **until** | **time.Time** | Only entries made before this time: &#x60;until&#x60; is EXCLUSIVE (an entry made at exactly &#x60;until&#x60; is NOT returned), so &#x60;since&#x3D;A&amp;until&#x3D;B&#x60; followed by &#x60;since&#x3D;B&amp;until&#x3D;C&#x60; counts every entry once. Same form and same refusals as &#x60;since&#x60; (400 &#x60;INVALID_UNTIL&#x60;).  | 
+ **cursor** | **string** |  | 
+ **context** | **map[string]map[string]string** | Host context filters as &#x60;context[key]&#x3D;value&#x60; (max 5 keys, counting dotted &#x60;context.key&#x60; too). Use &#x60;column.&lt;name&gt;&#x3D;value&#x60; for columns whose names collide with reserved parameters. | 
+ **filter** | **map[string]map[string]string** | Column filters as &#x60;filter[columnName]&#x3D;value&#x60; (same meaning as bare &#x60;columnName&#x3D;value&#x60; or &#x60;column.columnName&#x3D;value&#x60;; max 10 column filters counting all spellings). A plain &#x60;filter&#x3D;value&#x60; still filters a column named &#x60;filter&#x60;. | 
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+[**CompositionEntryItemsPageSuccess**](CompositionEntryItemsPageSuccess.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PatchCompositionContentItem
+
+> ContentItemWriteResultResponse PatchCompositionContentItem(ctx, id, list, itemId).IdempotencyKey(idempotencyKey).RequestBody(requestBody).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Update a content list item
 
@@ -2118,13 +2388,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.PatchCompositionContentItem_0(context.Background(), id, list, itemId).IdempotencyKey(idempotencyKey).RequestBody(requestBody).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.PatchCompositionContentItem(context.Background(), id, list, itemId).IdempotencyKey(idempotencyKey).RequestBody(requestBody).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.PatchCompositionContentItem_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.PatchCompositionContentItem``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `PatchCompositionContentItem_0`: CreateCompositionContentItem201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.PatchCompositionContentItem_0`: %v\n", resp)
+	// response from `PatchCompositionContentItem`: ContentItemWriteResultResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.PatchCompositionContentItem`: %v\n", resp)
 }
 ```
 
@@ -2156,7 +2426,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionContentItem201Response**](CreateCompositionContentItem201Response.md)
+[**ContentItemWriteResultResponse**](ContentItemWriteResultResponse.md)
 
 ### Authorization
 
@@ -2172,9 +2442,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ReadCompositionEntries_0
+## ReadCompositionEntries
 
-> CompositionEntriesReadingResponse ReadCompositionEntries_0(ctx, id, table).GroupBy(groupBy).Rows(rows).Aggregate(aggregate).Column(column).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionEntriesReadingResponse ReadCompositionEntries(ctx, id, table).GroupBy(groupBy).Rows(rows).Aggregate(aggregate).Column(column).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Read the Entries of a Composition's Table
 
@@ -2209,13 +2479,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.ReadCompositionEntries_0(context.Background(), id, table).GroupBy(groupBy).Rows(rows).Aggregate(aggregate).Column(column).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.ReadCompositionEntries(context.Background(), id, table).GroupBy(groupBy).Rows(rows).Aggregate(aggregate).Column(column).Since(since).Until(until).Context(context).Filter(filter).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ReadCompositionEntries_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ReadCompositionEntries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ReadCompositionEntries_0`: CompositionEntriesReadingResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ReadCompositionEntries_0`: %v\n", resp)
+	// response from `ReadCompositionEntries`: CompositionEntriesReadingResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ReadCompositionEntries`: %v\n", resp)
 }
 ```
 
@@ -2266,9 +2536,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RemoveAiAnswersKnowledgeDocument_0
+## RemoveAiAnswersKnowledgeDocument
 
-> RemoveAiAnswersKnowledgeDocument200Response RemoveAiAnswersKnowledgeDocument_0(ctx, id, documentId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> RemoveAiAnswersKnowledgeDocument200Response RemoveAiAnswersKnowledgeDocument(ctx, id, documentId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Remove a document from a widget's knowledge base
 
@@ -2294,13 +2564,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.RemoveAiAnswersKnowledgeDocument_0(context.Background(), id, documentId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.RemoveAiAnswersKnowledgeDocument(context.Background(), id, documentId).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.RemoveAiAnswersKnowledgeDocument_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.RemoveAiAnswersKnowledgeDocument``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RemoveAiAnswersKnowledgeDocument_0`: RemoveAiAnswersKnowledgeDocument200Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.RemoveAiAnswersKnowledgeDocument_0`: %v\n", resp)
+	// response from `RemoveAiAnswersKnowledgeDocument`: RemoveAiAnswersKnowledgeDocument200Response
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.RemoveAiAnswersKnowledgeDocument`: %v\n", resp)
 }
 ```
 
@@ -2343,9 +2613,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetCompositionDataSource_0
+## SetCompositionDataSource
 
-> CompositionDataSourceResponse SetCompositionDataSource_0(ctx, id).IdempotencyKey(idempotencyKey).SetCompositionDataSourceRequest(setCompositionDataSourceRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionDataSourceResponse SetCompositionDataSource(ctx, id).IdempotencyKey(idempotencyKey).SetCompositionDataSourceRequest(setCompositionDataSourceRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Bind a public JSON data source for embed refresh
 
@@ -2372,13 +2642,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.SetCompositionDataSource_0(context.Background(), id).IdempotencyKey(idempotencyKey).SetCompositionDataSourceRequest(setCompositionDataSourceRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.SetCompositionDataSource(context.Background(), id).IdempotencyKey(idempotencyKey).SetCompositionDataSourceRequest(setCompositionDataSourceRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.SetCompositionDataSource_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.SetCompositionDataSource``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetCompositionDataSource_0`: CompositionDataSourceResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.SetCompositionDataSource_0`: %v\n", resp)
+	// response from `SetCompositionDataSource`: CompositionDataSourceResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.SetCompositionDataSource`: %v\n", resp)
 }
 ```
 
@@ -2421,9 +2691,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetDynamicContent_0
+## SetDynamicContent
 
-> SetDynamicContentResponse SetDynamicContent_0(ctx, id).IdempotencyKey(idempotencyKey).SetDynamicContentRequest(setDynamicContentRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> SetDynamicContentResponse SetDynamicContent(ctx, id).IdempotencyKey(idempotencyKey).SetDynamicContentRequest(setDynamicContentRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Set Dynamic Content
 
@@ -2451,13 +2721,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.SetDynamicContent_0(context.Background(), id).IdempotencyKey(idempotencyKey).SetDynamicContentRequest(setDynamicContentRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.SetDynamicContent(context.Background(), id).IdempotencyKey(idempotencyKey).SetDynamicContentRequest(setDynamicContentRequest).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.SetDynamicContent_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.SetDynamicContent``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetDynamicContent_0`: SetDynamicContentResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.SetDynamicContent_0`: %v\n", resp)
+	// response from `SetDynamicContent`: SetDynamicContentResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.SetDynamicContent`: %v\n", resp)
 }
 ```
 
@@ -2501,9 +2771,89 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateCompositionDatabaseRecord_0
+## UpdateComposition
 
-> CreateCompositionDatabaseRecord201Response UpdateCompositionDatabaseRecord_0(ctx, id, table, recordId).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionResponse UpdateComposition(ctx, id).IdempotencyKey(idempotencyKey).UpdateComposition(updateComposition).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+
+Update Composition
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Composition ID
+	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
+	updateComposition := *openapiclient.NewUpdateComposition() // UpdateComposition | 
+	ifMatch := "ifMatch_example" // string | Optional content version from `contentVersion` or an `ETag` (`\"3\"`, `3`, or `*`). Read only when the body has `content`. (optional)
+	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CompositionsAPI.UpdateComposition(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateComposition(updateComposition).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateComposition``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateComposition`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateComposition`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Composition ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateCompositionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
+ **updateComposition** | [**UpdateComposition**](UpdateComposition.md) |  | 
+ **ifMatch** | **string** | Optional content version from &#x60;contentVersion&#x60; or an &#x60;ETag&#x60; (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;). Read only when the body has &#x60;content&#x60;. | 
+ **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+ **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
+
+### Return type
+
+[**CompositionResponse**](CompositionResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateCompositionDatabaseRecord
+
+> CompositionDatabaseRecordResponse UpdateCompositionDatabaseRecord(ctx, id, table, recordId).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Update Record In Composition Database
 
@@ -2532,13 +2882,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.UpdateCompositionDatabaseRecord_0(context.Background(), id, table, recordId).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.UpdateCompositionDatabaseRecord(context.Background(), id, table, recordId).IdempotencyKey(idempotencyKey).Body(body).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateCompositionDatabaseRecord_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateCompositionDatabaseRecord``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateCompositionDatabaseRecord_0`: CreateCompositionDatabaseRecord201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateCompositionDatabaseRecord_0`: %v\n", resp)
+	// response from `UpdateCompositionDatabaseRecord`: CompositionDatabaseRecordResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateCompositionDatabaseRecord`: %v\n", resp)
 }
 ```
 
@@ -2569,7 +2919,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateCompositionDatabaseRecord201Response**](CreateCompositionDatabaseRecord201Response.md)
+[**CompositionDatabaseRecordResponse**](CompositionDatabaseRecordResponse.md)
 
 ### Authorization
 
@@ -2585,9 +2935,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateCompositionStatus_0
+## UpdateCompositionStatus
 
-> CompositionResponse UpdateCompositionStatus_0(ctx, id).IdempotencyKey(idempotencyKey).UpdateCompositionStatusRequest(updateCompositionStatusRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> CompositionResponse UpdateCompositionStatus(ctx, id).IdempotencyKey(idempotencyKey).UpdateCompositionStatusRequest(updateCompositionStatusRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Update Composition Status
 
@@ -2614,13 +2964,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.UpdateCompositionStatus_0(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateCompositionStatusRequest(updateCompositionStatusRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.UpdateCompositionStatus(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateCompositionStatusRequest(updateCompositionStatusRequest).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateCompositionStatus_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateCompositionStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `UpdateCompositionStatus_0`: CompositionResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateCompositionStatus_0`: %v\n", resp)
+	// response from `UpdateCompositionStatus`: CompositionResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateCompositionStatus`: %v\n", resp)
 }
 ```
 
@@ -2663,89 +3013,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateComposition_0
+## ValidateCompositionContent
 
-> CreateCompositionFromWidget201Response UpdateComposition_0(ctx, id).IdempotencyKey(idempotencyKey).UpdateComposition(updateComposition).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-
-Update Composition
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/widgetic/api-sdk-go"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Composition ID
-	idempotencyKey := "9b2d6f0a-3c41-4e5a-8d77-1f2e3a4b5c6d" // string | Required: a call without it is refused with `400`. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, `-` and `_`. Send the same key again when you retry (after a timeout, a dropped connection or a `5xx`) and the call is carried out once: the retry gets the first answer back, marked `X-Idempotency-Cached: true`. The same key with a different body is refused with `422`, and a retry that arrives while the first call is still running with `409` (see `Retry-After`).
-	updateComposition := *openapiclient.NewUpdateComposition() // UpdateComposition | 
-	ifMatch := "ifMatch_example" // string | Optional content version from `contentVersion` or an `ETag` (`\"3\"`, `3`, or `*`). Read only when the body has `content`. (optional)
-	xManagedUserId := "3f2b8c1e-7a4d-4e0b-9c55-2d1a6b7e8f90" // string | The id Widgetic gave the managed user (`POST /managed-users`). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-	xManagedUserExternalId := "customer-1042" // string | Your own id for the managed user (its `externalId`), when you do not keep Widgetic's. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer's work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user's compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers `404` (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers `404` with `MANAGED_USER_NOT_FOUND`. An empty, repeated or malformed header is `400` with `MANAGED_USER_SCOPE_INVALID`; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with `403` and `MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE`: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer's browser holds, use an editor session. An `Idempotency-Key` is kept apart for each managed user. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.UpdateComposition_0(context.Background(), id).IdempotencyKey(idempotencyKey).UpdateComposition(updateComposition).IfMatch(ifMatch).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.UpdateComposition_0``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `UpdateComposition_0`: CreateCompositionFromWidget201Response
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.UpdateComposition_0`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | Composition ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiUpdateCompositionRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **idempotencyKey** | **string** | Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;). | 
- **updateComposition** | [**UpdateComposition**](UpdateComposition.md) |  | 
- **ifMatch** | **string** | Optional content version from &#x60;contentVersion&#x60; or an &#x60;ETag&#x60; (&#x60;\&quot;3\&quot;&#x60;, &#x60;3&#x60;, or &#x60;*&#x60;). Read only when the body has &#x60;content&#x60;. | 
- **xManagedUserId** | **string** | The id Widgetic gave the managed user (&#x60;POST /managed-users&#x60;). Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
- **xManagedUserExternalId** | **string** | Your own id for the managed user (its &#x60;externalId&#x60;), when you do not keep Widgetic&#39;s. Makes this call for one of your managed users, so that a mistake in your own code cannot reach another customer&#39;s work. Send this header, or the other one, never both. Left out, the call works on your whole account, as it always has. With it, the call reaches only that user&#39;s compositions and workflows: a list shows only theirs, a composition or a workflow the call makes is filed under them, and one of another user, or one that does not exist, answers &#x60;404&#x60; (the same answer, so the call cannot be used to find out what another customer has). A managed user that is not yours answers &#x60;404&#x60; with &#x60;MANAGED_USER_NOT_FOUND&#x60;. An empty, repeated or malformed header is &#x60;400&#x60; with &#x60;MANAGED_USER_SCOPE_INVALID&#x60;; an empty header is never read as no header. A call that is about the whole account, such as the list of your managed users, is refused with &#x60;403&#x60; and &#x60;MANAGED_USER_SCOPE_ROUTE_NOT_AVAILABLE&#x60;: send it without the header. Only your API key can send it. The header is a limit the call asks for: whoever holds the key can leave it out, so for a credential that a customer&#39;s browser holds, use an editor session. An &#x60;Idempotency-Key&#x60; is kept apart for each managed user. | 
-
-### Return type
-
-[**CreateCompositionFromWidget201Response**](CreateCompositionFromWidget201Response.md)
-
-### Authorization
-
-[apiKeyAuth](../README.md#apiKeyAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ValidateCompositionContent_0
-
-> ValidateCompositionContentResponse ValidateCompositionContent_0(ctx, id).IdempotencyKey(idempotencyKey).RequestBody(requestBody).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+> ValidateCompositionContentResponse ValidateCompositionContent(ctx, id).IdempotencyKey(idempotencyKey).RequestBody(requestBody).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 
 Validate Content
 
@@ -2772,13 +3042,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.CompositionsAPI.ValidateCompositionContent_0(context.Background(), id).IdempotencyKey(idempotencyKey).RequestBody(requestBody).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
+	resp, r, err := apiClient.CompositionsAPI.ValidateCompositionContent(context.Background(), id).IdempotencyKey(idempotencyKey).RequestBody(requestBody).XManagedUserId(xManagedUserId).XManagedUserExternalId(xManagedUserExternalId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ValidateCompositionContent_0``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `CompositionsAPI.ValidateCompositionContent``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ValidateCompositionContent_0`: ValidateCompositionContentResponse
-	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ValidateCompositionContent_0`: %v\n", resp)
+	// response from `ValidateCompositionContent`: ValidateCompositionContentResponse
+	fmt.Fprintf(os.Stdout, "Response from `CompositionsAPI.ValidateCompositionContent`: %v\n", resp)
 }
 ```
 

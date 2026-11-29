@@ -92,16 +92,16 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/1.11.111/go",
+		UserAgent:        "OpenAPI-Generator/1.11.151/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
 				URL: "https://api.widgetic.com/v1",
-				Description: "Production server",
+				Description: "Development server",
 				Variables: map[string]ServerVariable{
 					"env": ServerVariable{
 						Description: "Environment",
-						DefaultValue: "production",
+						DefaultValue: "development",
 					},
 					"apiUrl": ServerVariable{
 						Description: "API URL",
@@ -115,67 +115,13 @@ func NewConfiguration() *Configuration {
 			},
 		},
 		OperationServers: map[string]ServerConfigurations{
-			"PartnerAPIService.CallPublicCompositionAdapter": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.CreatePublicCompositionEntry": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.GetPublicCompositionEmbed": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.GetPublicCompositionIframe": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.GetPublicWorkflow": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.GetPublicWorkflowFrame": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.GetPublicWorkflowVersion": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.PostPublicCompositionEmbedStatus": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.ReportPublicWorkflowEvents": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PartnerAPIService.UploadPublicCompositionAdapterFile": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
 			"PublicEmbedAPIService.CallPublicCompositionAdapter": {
+				{
+					URL: "https://api.widgetic.com",
+					Description: "The public embed routes are served at the root of the API host, not under /v1.",
+				},
+			},
+			"PublicEmbedAPIService.ClearPublicCompositionEntries": {
 				{
 					URL: "https://api.widgetic.com",
 					Description: "The public embed routes are served at the root of the API host, not under /v1.",
@@ -199,6 +145,12 @@ func NewConfiguration() *Configuration {
 					Description: "The public embed routes are served at the root of the API host, not under /v1.",
 				},
 			},
+			"PublicEmbedAPIService.GetPublicWorkflow": {
+				{
+					URL: "https://api.widgetic.com",
+					Description: "The public embed routes are served at the root of the API host, not under /v1.",
+				},
+			},
 			"PublicEmbedAPIService.GetPublicWorkflowFrame": {
 				{
 					URL: "https://api.widgetic.com",
@@ -206,12 +158,6 @@ func NewConfiguration() *Configuration {
 				},
 			},
 			"PublicEmbedAPIService.GetPublicWorkflowVersion": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PublicEmbedAPIService.GetPublicWorkflow": {
 				{
 					URL: "https://api.widgetic.com",
 					Description: "The public embed routes are served at the root of the API host, not under /v1.",

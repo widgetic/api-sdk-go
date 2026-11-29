@@ -24,7 +24,7 @@ import (
 // PartnersAPIService PartnersAPI service
 type PartnersAPIService service
 
-type ApiConfirmPartnerAdapterConnection_0Request struct {
+type ApiConfirmPartnerAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -33,17 +33,17 @@ type ApiConfirmPartnerAdapterConnection_0Request struct {
 	confirmAdapterConnectionRequest *ConfirmAdapterConnectionRequest
 }
 
-func (r ApiConfirmPartnerAdapterConnection_0Request) ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest ConfirmAdapterConnectionRequest) ApiConfirmPartnerAdapterConnection_0Request {
+func (r ApiConfirmPartnerAdapterConnectionRequest) ConfirmAdapterConnectionRequest(confirmAdapterConnectionRequest ConfirmAdapterConnectionRequest) ApiConfirmPartnerAdapterConnectionRequest {
 	r.confirmAdapterConnectionRequest = &confirmAdapterConnectionRequest
 	return r
 }
 
-func (r ApiConfirmPartnerAdapterConnection_0Request) Execute() (*SetUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiConfirmPartnerAdapterConnectionRequest) Execute() (*AdapterConnectionResponse, *http.Response, error) {
 	return r.ApiService.ConfirmPartnerAdapterConnectionExecute(r)
 }
 
 /*
-ConfirmPartnerAdapterConnection_0 Confirm a partner's adapter address with the code that was emailed to it
+ConfirmPartnerAdapterConnection Confirm a partner's adapter address with the code that was emailed to it
 
 Some credentials are an email address Widgetic sends a widget's messages to (`confirmation: email_code` in
 `getPartnerAdapterConnections`). Saving one with `setPartnerAdapterConnection` emails a six-digit code to it; this
@@ -65,10 +65,10 @@ Widgetic administrator.
  @param partnerId The partner that keeps the address
  @param adapterId The adapter the address is for
  @param credentialKey The credential's name within the adapter
- @return ApiConfirmPartnerAdapterConnection_0Request
+ @return ApiConfirmPartnerAdapterConnectionRequest
 */
-func (a *PartnersAPIService) ConfirmPartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiConfirmPartnerAdapterConnection_0Request {
-	return ApiConfirmPartnerAdapterConnection_0Request{
+func (a *PartnersAPIService) ConfirmPartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiConfirmPartnerAdapterConnectionRequest {
+	return ApiConfirmPartnerAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -78,13 +78,13 @@ func (a *PartnersAPIService) ConfirmPartnerAdapterConnection(ctx context.Context
 }
 
 // Execute executes the request
-//  @return SetUserAdapterConnection200Response
-func (a *PartnersAPIService) ConfirmPartnerAdapterConnectionExecute(r ApiConfirmPartnerAdapterConnection_0Request) (*SetUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionResponse
+func (a *PartnersAPIService) ConfirmPartnerAdapterConnectionExecute(r ApiConfirmPartnerAdapterConnectionRequest) (*AdapterConnectionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *SetUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.ConfirmPartnerAdapterConnection")
@@ -253,7 +253,7 @@ func (a *PartnersAPIService) ConfirmPartnerAdapterConnectionExecute(r ApiConfirm
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiCreatePartnerExtraCreditsInvoice_0Request struct {
+type ApiCreatePartnerExtraCreditsInvoiceRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -262,22 +262,22 @@ type ApiCreatePartnerExtraCreditsInvoice_0Request struct {
 }
 
 // A key of your own for this purchase, so that a retry cannot make a second invoice
-func (r ApiCreatePartnerExtraCreditsInvoice_0Request) IdempotencyKey(idempotencyKey string) ApiCreatePartnerExtraCreditsInvoice_0Request {
+func (r ApiCreatePartnerExtraCreditsInvoiceRequest) IdempotencyKey(idempotencyKey string) ApiCreatePartnerExtraCreditsInvoiceRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiCreatePartnerExtraCreditsInvoice_0Request) RequestExtraCredits(requestExtraCredits RequestExtraCredits) ApiCreatePartnerExtraCreditsInvoice_0Request {
+func (r ApiCreatePartnerExtraCreditsInvoiceRequest) RequestExtraCredits(requestExtraCredits RequestExtraCredits) ApiCreatePartnerExtraCreditsInvoiceRequest {
 	r.requestExtraCredits = &requestExtraCredits
 	return r
 }
 
-func (r ApiCreatePartnerExtraCreditsInvoice_0Request) Execute() (*PartnerExtraCreditsInvoiceResponse, *http.Response, error) {
+func (r ApiCreatePartnerExtraCreditsInvoiceRequest) Execute() (*PartnerExtraCreditsInvoiceResponse, *http.Response, error) {
 	return r.ApiService.CreatePartnerExtraCreditsInvoiceExecute(r)
 }
 
 /*
-CreatePartnerExtraCreditsInvoice_0 Buy extra credits for a partner
+CreatePartnerExtraCreditsInvoice Buy extra credits for a partner
 
 Asks Widgetic for an invoice for extra credits, on top of the credits of the contract. Name the dollars; the
 invoice is for the most whole credits they buy at the **list price** of a credit (the price a contract may
@@ -306,10 +306,10 @@ needs `billing:write`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId Partner ID
- @return ApiCreatePartnerExtraCreditsInvoice_0Request
+ @return ApiCreatePartnerExtraCreditsInvoiceRequest
 */
-func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoice(ctx context.Context, partnerId string) ApiCreatePartnerExtraCreditsInvoice_0Request {
-	return ApiCreatePartnerExtraCreditsInvoice_0Request{
+func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoice(ctx context.Context, partnerId string) ApiCreatePartnerExtraCreditsInvoiceRequest {
+	return ApiCreatePartnerExtraCreditsInvoiceRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -318,7 +318,7 @@ func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoice(ctx context.Contex
 
 // Execute executes the request
 //  @return PartnerExtraCreditsInvoiceResponse
-func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoiceExecute(r ApiCreatePartnerExtraCreditsInvoice_0Request) (*PartnerExtraCreditsInvoiceResponse, *http.Response, error) {
+func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoiceExecute(r ApiCreatePartnerExtraCreditsInvoiceRequest) (*PartnerExtraCreditsInvoiceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -494,23 +494,24 @@ func (a *PartnersAPIService) CreatePartnerExtraCreditsInvoiceExecute(r ApiCreate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetMyPartners_0Request struct {
+type ApiGetMyPartnersRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 }
 
-func (r ApiGetMyPartners_0Request) Execute() (*MyPartnersResponse, *http.Response, error) {
+func (r ApiGetMyPartnersRequest) Execute() (*MyPartnersResponse, *http.Response, error) {
 	return r.ApiService.GetMyPartnersExecute(r)
 }
 
 /*
-GetMyPartners_0 Find the partner you administer
+GetMyPartners Find the partner you administer
 
 Returns the partner (nearly always one) that the signed-in account administers, with the id every other
 partner route asks for and the standing it is in: `active`, `inactive` (not activated yet), `suspended`
 (paused, with the reason Widgetic gave) or `payment_arrears` (a contract invoice is past its due date and
-unpaid, since `overdueSince`; the partner is stopped until it is paid). A partner API key is that account's
-key, so it reads its own partner here.
+unpaid, since `overdueSince`; the partner is stopped until it is paid). A partner API key (`wgt_prt_`) is that
+account's key, and so is a workspace key (`wdg_org_`) of the partner's home workspace, so either reads its own
+partner here.
 
 An account that administers no partner is not refused: it gets `standing: not_a_partner` and an empty
 list, so a dashboard can tell "this is not a partner account" from "something failed".
@@ -520,10 +521,10 @@ dashboard has to say why.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetMyPartners_0Request
+ @return ApiGetMyPartnersRequest
 */
-func (a *PartnersAPIService) GetMyPartners(ctx context.Context) ApiGetMyPartners_0Request {
-	return ApiGetMyPartners_0Request{
+func (a *PartnersAPIService) GetMyPartners(ctx context.Context) ApiGetMyPartnersRequest {
+	return ApiGetMyPartnersRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -531,7 +532,7 @@ func (a *PartnersAPIService) GetMyPartners(ctx context.Context) ApiGetMyPartners
 
 // Execute executes the request
 //  @return MyPartnersResponse
-func (a *PartnersAPIService) GetMyPartnersExecute(r ApiGetMyPartners_0Request) (*MyPartnersResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetMyPartnersExecute(r ApiGetMyPartnersRequest) (*MyPartnersResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -625,18 +626,18 @@ func (a *PartnersAPIService) GetMyPartnersExecute(r ApiGetMyPartners_0Request) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerAdapterConnections_0Request struct {
+type ApiGetPartnerAdapterConnectionsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerAdapterConnections_0Request) Execute() (*GetUserAdapterConnections200Response, *http.Response, error) {
+func (r ApiGetPartnerAdapterConnectionsRequest) Execute() (*AdapterConnectionListResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerAdapterConnectionsExecute(r)
 }
 
 /*
-GetPartnerAdapterConnections_0 See which adapter keys a partner has connected
+GetPartnerAdapterConnections See which adapter keys a partner has connected
 
 Widget adapters are capabilities a widget can use, and some of them act through a service the account that
 made the widget has with a provider: an adapter that sends email needs an email provider key, one that sends
@@ -656,10 +657,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose adapter keys to list
- @return ApiGetPartnerAdapterConnections_0Request
+ @return ApiGetPartnerAdapterConnectionsRequest
 */
-func (a *PartnersAPIService) GetPartnerAdapterConnections(ctx context.Context, partnerId string) ApiGetPartnerAdapterConnections_0Request {
-	return ApiGetPartnerAdapterConnections_0Request{
+func (a *PartnersAPIService) GetPartnerAdapterConnections(ctx context.Context, partnerId string) ApiGetPartnerAdapterConnectionsRequest {
+	return ApiGetPartnerAdapterConnectionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -667,13 +668,13 @@ func (a *PartnersAPIService) GetPartnerAdapterConnections(ctx context.Context, p
 }
 
 // Execute executes the request
-//  @return GetUserAdapterConnections200Response
-func (a *PartnersAPIService) GetPartnerAdapterConnectionsExecute(r ApiGetPartnerAdapterConnections_0Request) (*GetUserAdapterConnections200Response, *http.Response, error) {
+//  @return AdapterConnectionListResponse
+func (a *PartnersAPIService) GetPartnerAdapterConnectionsExecute(r ApiGetPartnerAdapterConnectionsRequest) (*AdapterConnectionListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetUserAdapterConnections200Response
+		localVarReturnValue  *AdapterConnectionListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.GetPartnerAdapterConnections")
@@ -796,7 +797,7 @@ func (a *PartnersAPIService) GetPartnerAdapterConnectionsExecute(r ApiGetPartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerAnalyticsByManagedUser_0Request struct {
+type ApiGetPartnerAnalyticsByManagedUserRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -807,35 +808,35 @@ type ApiGetPartnerAnalyticsByManagedUser_0Request struct {
 }
 
 // Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. 
-func (r ApiGetPartnerAnalyticsByManagedUser_0Request) StartDate(startDate string) ApiGetPartnerAnalyticsByManagedUser_0Request {
+func (r ApiGetPartnerAnalyticsByManagedUserRequest) StartDate(startDate string) ApiGetPartnerAnalyticsByManagedUserRequest {
 	r.startDate = &startDate
 	return r
 }
 
 // End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;.
-func (r ApiGetPartnerAnalyticsByManagedUser_0Request) EndDate(endDate string) ApiGetPartnerAnalyticsByManagedUser_0Request {
+func (r ApiGetPartnerAnalyticsByManagedUserRequest) EndDate(endDate string) ApiGetPartnerAnalyticsByManagedUserRequest {
 	r.endDate = &endDate
 	return r
 }
 
 // How many managed users to list at most
-func (r ApiGetPartnerAnalyticsByManagedUser_0Request) Limit(limit int32) ApiGetPartnerAnalyticsByManagedUser_0Request {
+func (r ApiGetPartnerAnalyticsByManagedUserRequest) Limit(limit int32) ApiGetPartnerAnalyticsByManagedUserRequest {
 	r.limit = &limit
 	return r
 }
 
 // How many managed users to skip
-func (r ApiGetPartnerAnalyticsByManagedUser_0Request) Offset(offset int32) ApiGetPartnerAnalyticsByManagedUser_0Request {
+func (r ApiGetPartnerAnalyticsByManagedUserRequest) Offset(offset int32) ApiGetPartnerAnalyticsByManagedUserRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiGetPartnerAnalyticsByManagedUser_0Request) Execute() (*PartnerAnalyticsByManagedUserResponse, *http.Response, error) {
+func (r ApiGetPartnerAnalyticsByManagedUserRequest) Execute() (*PartnerAnalyticsByManagedUserResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerAnalyticsByManagedUserExecute(r)
 }
 
 /*
-GetPartnerAnalyticsByManagedUser_0 What each managed user's widgets did
+GetPartnerAnalyticsByManagedUser What each managed user's widgets did
 
 Lists every one of your managed users with what their widgets and compositions did in a period: views,
 interactions and visitors, and how many widgets and compositions they have made. A managed user whose widgets
@@ -853,10 +854,10 @@ partner (an API key of that account works, with the `partner:read` scope), or a 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose managed users to report on
- @return ApiGetPartnerAnalyticsByManagedUser_0Request
+ @return ApiGetPartnerAnalyticsByManagedUserRequest
 */
-func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUser(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsByManagedUser_0Request {
-	return ApiGetPartnerAnalyticsByManagedUser_0Request{
+func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUser(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsByManagedUserRequest {
+	return ApiGetPartnerAnalyticsByManagedUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -865,7 +866,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUser(ctx context.Contex
 
 // Execute executes the request
 //  @return PartnerAnalyticsByManagedUserResponse
-func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUserExecute(r ApiGetPartnerAnalyticsByManagedUser_0Request) (*PartnerAnalyticsByManagedUserResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUserExecute(r ApiGetPartnerAnalyticsByManagedUserRequest) (*PartnerAnalyticsByManagedUserResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1022,7 +1023,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsByManagedUserExecute(r ApiGetPar
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerAnalyticsSummary_0Request struct {
+type ApiGetPartnerAnalyticsSummaryRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -1033,35 +1034,35 @@ type ApiGetPartnerAnalyticsSummary_0Request struct {
 }
 
 // Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset (&#x60;2026-10-01T08:00:00Z&#x60;). Default 30 days before &#x60;endDate&#x60;. 
-func (r ApiGetPartnerAnalyticsSummary_0Request) StartDate(startDate string) ApiGetPartnerAnalyticsSummary_0Request {
+func (r ApiGetPartnerAnalyticsSummaryRequest) StartDate(startDate string) ApiGetPartnerAnalyticsSummaryRequest {
 	r.startDate = &startDate
 	return r
 }
 
 // End of the period, not included, in the same forms. Default now. It must be after &#x60;startDate&#x60;, by at most 366 days. 
-func (r ApiGetPartnerAnalyticsSummary_0Request) EndDate(endDate string) ApiGetPartnerAnalyticsSummary_0Request {
+func (r ApiGetPartnerAnalyticsSummaryRequest) EndDate(endDate string) ApiGetPartnerAnalyticsSummaryRequest {
 	r.endDate = &endDate
 	return r
 }
 
 // Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsSummary_0Request) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsSummary_0Request {
+func (r ApiGetPartnerAnalyticsSummaryRequest) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsSummaryRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // Report only on the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsSummary_0Request) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsSummary_0Request {
+func (r ApiGetPartnerAnalyticsSummaryRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsSummaryRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
-func (r ApiGetPartnerAnalyticsSummary_0Request) Execute() (*PartnerAnalyticsSummaryResponse, *http.Response, error) {
+func (r ApiGetPartnerAnalyticsSummaryRequest) Execute() (*PartnerAnalyticsSummaryResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerAnalyticsSummaryExecute(r)
 }
 
 /*
-GetPartnerAnalyticsSummary_0 What was done with a partner's published widgets
+GetPartnerAnalyticsSummary What was done with a partner's published widgets
 
 Counts what the visitors of the compositions made through your account did in a period: how many times a
 composition was **viewed**, how many times a visitor **interacted** with one, and how many different visitors
@@ -1082,10 +1083,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose widgets to report on
- @return ApiGetPartnerAnalyticsSummary_0Request
+ @return ApiGetPartnerAnalyticsSummaryRequest
 */
-func (a *PartnersAPIService) GetPartnerAnalyticsSummary(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsSummary_0Request {
-	return ApiGetPartnerAnalyticsSummary_0Request{
+func (a *PartnersAPIService) GetPartnerAnalyticsSummary(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsSummaryRequest {
+	return ApiGetPartnerAnalyticsSummaryRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1094,7 +1095,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsSummary(ctx context.Context, par
 
 // Execute executes the request
 //  @return PartnerAnalyticsSummaryResponse
-func (a *PartnersAPIService) GetPartnerAnalyticsSummaryExecute(r ApiGetPartnerAnalyticsSummary_0Request) (*PartnerAnalyticsSummaryResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerAnalyticsSummaryExecute(r ApiGetPartnerAnalyticsSummaryRequest) (*PartnerAnalyticsSummaryResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1245,7 +1246,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsSummaryExecute(r ApiGetPartnerAn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerAnalyticsTimeline_0Request struct {
+type ApiGetPartnerAnalyticsTimelineRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -1256,35 +1257,35 @@ type ApiGetPartnerAnalyticsTimeline_0Request struct {
 }
 
 // Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. 
-func (r ApiGetPartnerAnalyticsTimeline_0Request) StartDate(startDate string) ApiGetPartnerAnalyticsTimeline_0Request {
+func (r ApiGetPartnerAnalyticsTimelineRequest) StartDate(startDate string) ApiGetPartnerAnalyticsTimelineRequest {
 	r.startDate = &startDate
 	return r
 }
 
 // End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;.
-func (r ApiGetPartnerAnalyticsTimeline_0Request) EndDate(endDate string) ApiGetPartnerAnalyticsTimeline_0Request {
+func (r ApiGetPartnerAnalyticsTimelineRequest) EndDate(endDate string) ApiGetPartnerAnalyticsTimelineRequest {
 	r.endDate = &endDate
 	return r
 }
 
 // Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsTimeline_0Request) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsTimeline_0Request {
+func (r ApiGetPartnerAnalyticsTimelineRequest) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsTimelineRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsTimeline_0Request) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsTimeline_0Request {
+func (r ApiGetPartnerAnalyticsTimelineRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsTimelineRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
-func (r ApiGetPartnerAnalyticsTimeline_0Request) Execute() (*PartnerAnalyticsTimelineResponse, *http.Response, error) {
+func (r ApiGetPartnerAnalyticsTimelineRequest) Execute() (*PartnerAnalyticsTimelineResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerAnalyticsTimelineExecute(r)
 }
 
 /*
-GetPartnerAnalyticsTimeline_0 What was done with a partner's widgets, day by day
+GetPartnerAnalyticsTimeline What was done with a partner's widgets, day by day
 
 Counts views, interactions and visitors for each day of a period (UTC days), oldest first, for a chart. Every
 day of the period is in the list, also one on which nothing happened (all zeros), so the list can be drawn as
@@ -1297,10 +1298,10 @@ so that the first and the last day are whole days. The caller must be the person
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose widgets to report on
- @return ApiGetPartnerAnalyticsTimeline_0Request
+ @return ApiGetPartnerAnalyticsTimelineRequest
 */
-func (a *PartnersAPIService) GetPartnerAnalyticsTimeline(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsTimeline_0Request {
-	return ApiGetPartnerAnalyticsTimeline_0Request{
+func (a *PartnersAPIService) GetPartnerAnalyticsTimeline(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsTimelineRequest {
+	return ApiGetPartnerAnalyticsTimelineRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1309,7 +1310,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsTimeline(ctx context.Context, pa
 
 // Execute executes the request
 //  @return PartnerAnalyticsTimelineResponse
-func (a *PartnersAPIService) GetPartnerAnalyticsTimelineExecute(r ApiGetPartnerAnalyticsTimeline_0Request) (*PartnerAnalyticsTimelineResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerAnalyticsTimelineExecute(r ApiGetPartnerAnalyticsTimelineRequest) (*PartnerAnalyticsTimelineResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1460,7 +1461,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsTimelineExecute(r ApiGetPartnerA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerAnalyticsTopWidgets_0Request struct {
+type ApiGetPartnerAnalyticsTopWidgetsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -1472,41 +1473,41 @@ type ApiGetPartnerAnalyticsTopWidgets_0Request struct {
 }
 
 // Start of the period, included. An ISO 8601 date (&#x60;2026-10-01&#x60;) or date-time with its offset. Default 30 days before &#x60;endDate&#x60;. 
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) StartDate(startDate string) ApiGetPartnerAnalyticsTopWidgets_0Request {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) StartDate(startDate string) ApiGetPartnerAnalyticsTopWidgetsRequest {
 	r.startDate = &startDate
 	return r
 }
 
 // End of the period, not included, in the same forms. Default now. At most 366 days after &#x60;startDate&#x60;.
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) EndDate(endDate string) ApiGetPartnerAnalyticsTopWidgets_0Request {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) EndDate(endDate string) ApiGetPartnerAnalyticsTopWidgetsRequest {
 	r.endDate = &endDate
 	return r
 }
 
 // Report only on this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsTopWidgets_0Request {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) ManagedUserId(managedUserId string) ApiGetPartnerAnalyticsTopWidgetsRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // Report only on the managed user you registered with this &#x60;externalId&#x60;. Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsTopWidgets_0Request {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetPartnerAnalyticsTopWidgetsRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
 // How many widgets to list at most
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) Limit(limit int32) ApiGetPartnerAnalyticsTopWidgets_0Request {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) Limit(limit int32) ApiGetPartnerAnalyticsTopWidgetsRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiGetPartnerAnalyticsTopWidgets_0Request) Execute() (*PartnerAnalyticsTopWidgetsResponse, *http.Response, error) {
+func (r ApiGetPartnerAnalyticsTopWidgetsRequest) Execute() (*PartnerAnalyticsTopWidgetsResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerAnalyticsTopWidgetsExecute(r)
 }
 
 /*
-GetPartnerAnalyticsTopWidgets_0 Which widgets were viewed the most
+GetPartnerAnalyticsTopWidgets Which widgets were viewed the most
 
 Lists the widgets whose compositions were viewed the most in a period, with their views, interactions,
 visitors and how many of their compositions were viewed. A widget that nobody viewed or used is not listed. The
@@ -1519,10 +1520,10 @@ partner (an API key of that account works, with the `partner:read` scope), or a 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose widgets to report on
- @return ApiGetPartnerAnalyticsTopWidgets_0Request
+ @return ApiGetPartnerAnalyticsTopWidgetsRequest
 */
-func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgets(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsTopWidgets_0Request {
-	return ApiGetPartnerAnalyticsTopWidgets_0Request{
+func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgets(ctx context.Context, partnerId string) ApiGetPartnerAnalyticsTopWidgetsRequest {
+	return ApiGetPartnerAnalyticsTopWidgetsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1531,7 +1532,7 @@ func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgets(ctx context.Context, 
 
 // Execute executes the request
 //  @return PartnerAnalyticsTopWidgetsResponse
-func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgetsExecute(r ApiGetPartnerAnalyticsTopWidgets_0Request) (*PartnerAnalyticsTopWidgetsResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgetsExecute(r ApiGetPartnerAnalyticsTopWidgetsRequest) (*PartnerAnalyticsTopWidgetsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1688,29 +1689,29 @@ func (a *PartnersAPIService) GetPartnerAnalyticsTopWidgetsExecute(r ApiGetPartne
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerBillingOverview_0Request struct {
+type ApiGetPartnerBillingOverviewRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerBillingOverview_0Request) Execute() (*GetPartnerBillingOverview200Response, *http.Response, error) {
+func (r ApiGetPartnerBillingOverviewRequest) Execute() (*GetPartnerBillingOverview200Response, *http.Response, error) {
 	return r.ApiService.GetPartnerBillingOverviewExecute(r)
 }
 
 /*
-GetPartnerBillingOverview_0 Get comprehensive partner billing overview
+GetPartnerBillingOverview Get comprehensive partner billing overview
 
 Retrieves the partner's credits (`operationalCredits`), the partner's contract terms (`partnerCustomization`, the same fields as `getPartnerContract`) and billing integration status. Internal negotiation notes are not part of it.
-`operationalCredits` is the one account a partner has for its credits: the account of the person who administers it. It holds `balance` (the same balance `getPartnerCreditBalance` reads), `reservedBalance`, `availableBalance` (what a new operation can use) and `recentTransactions` (the ten newest entries of the ledger `getPartnerCreditTransactions` lists). A partner with no administrator has no account, and reads 0 and an empty list.
+`operationalCredits` is the credits of the partner's workspace, held in the one account a partner has for its credits: the account of the person who administers it. It holds `balance` (the same balance `getPartnerCreditBalance` reads), `reservedBalance`, `availableBalance` (what a new operation can use) and `recentTransactions` (the ten newest entries of the ledger `getPartnerCreditTransactions` lists). A partner with no administrator has no account, and reads 0 and an empty list.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId Partner ID
- @return ApiGetPartnerBillingOverview_0Request
+ @return ApiGetPartnerBillingOverviewRequest
 */
-func (a *PartnersAPIService) GetPartnerBillingOverview(ctx context.Context, partnerId string) ApiGetPartnerBillingOverview_0Request {
-	return ApiGetPartnerBillingOverview_0Request{
+func (a *PartnersAPIService) GetPartnerBillingOverview(ctx context.Context, partnerId string) ApiGetPartnerBillingOverviewRequest {
+	return ApiGetPartnerBillingOverviewRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1719,7 +1720,7 @@ func (a *PartnersAPIService) GetPartnerBillingOverview(ctx context.Context, part
 
 // Execute executes the request
 //  @return GetPartnerBillingOverview200Response
-func (a *PartnersAPIService) GetPartnerBillingOverviewExecute(r ApiGetPartnerBillingOverview_0Request) (*GetPartnerBillingOverview200Response, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerBillingOverviewExecute(r ApiGetPartnerBillingOverviewRequest) (*GetPartnerBillingOverview200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1793,18 +1794,18 @@ func (a *PartnersAPIService) GetPartnerBillingOverviewExecute(r ApiGetPartnerBil
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerContract_0Request struct {
+type ApiGetPartnerContractRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerContract_0Request) Execute() (*PartnerContractResponse, *http.Response, error) {
+func (r ApiGetPartnerContractRequest) Execute() (*PartnerContractResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerContractExecute(r)
 }
 
 /*
-GetPartnerContract_0 Get a partner's contract
+GetPartnerContract Get a partner's contract
 
 Returns the commercial terms agreed with the partner: price, included credits and storage, billing
 cycle, commitment, support level, and the dates the contract runs between.
@@ -1817,10 +1818,10 @@ partner, which is the case until Widgetic sets its terms.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose contract to read
- @return ApiGetPartnerContract_0Request
+ @return ApiGetPartnerContractRequest
 */
-func (a *PartnersAPIService) GetPartnerContract(ctx context.Context, partnerId string) ApiGetPartnerContract_0Request {
-	return ApiGetPartnerContract_0Request{
+func (a *PartnersAPIService) GetPartnerContract(ctx context.Context, partnerId string) ApiGetPartnerContractRequest {
+	return ApiGetPartnerContractRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1829,7 +1830,7 @@ func (a *PartnersAPIService) GetPartnerContract(ctx context.Context, partnerId s
 
 // Execute executes the request
 //  @return PartnerContractResponse
-func (a *PartnersAPIService) GetPartnerContractExecute(r ApiGetPartnerContract_0Request) (*PartnerContractResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerContractExecute(r ApiGetPartnerContractRequest) (*PartnerContractResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1935,24 +1936,26 @@ func (a *PartnersAPIService) GetPartnerContractExecute(r ApiGetPartnerContract_0
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerCreditBalance_0Request struct {
+type ApiGetPartnerCreditBalanceRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerCreditBalance_0Request) Execute() (*AccountCreditBalanceResponse, *http.Response, error) {
+func (r ApiGetPartnerCreditBalanceRequest) Execute() (*AccountCreditBalanceResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerCreditBalanceExecute(r)
 }
 
 /*
-GetPartnerCreditBalance_0 Get partner credit balance
+GetPartnerCreditBalance Get partner credit balance
 
 Returns the credits the partner has, and how much of that is reserved by operations that are still running.
-A partner has ONE account for its credits: the account of the person who administers it, the same account
-its API key acts as. There is nothing else to create or to fund. What its customers' editor sessions and its
-own API calls spend comes out of that account, and the credits a paid invoice carries are added to it, so
-this is the same balance `getUserCreditBalance` reads for that person.
+A partner's credits belong to its own workspace, the one that is made with the partner, and are all held in
+ONE account: the account of the person who administers it, the same account its API key acts as. There is
+nothing else to create or to fund. What its customers' editor sessions and its own API calls spend comes out of that
+workspace, and the credits a paid invoice carries are added to it, so this is the balance of the partner's
+workspace, where `getUserCreditBalance` reads the workspace the request acts in. The other workspaces its
+administrator may own hold credits of their own, which are not the partner's and are not in this balance.
 
 A partner with no administrator has no account to hold credits, and reads a balance of 0.
 
@@ -1961,10 +1964,10 @@ Access: the person who administers the partner, or a Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId Partner ID
- @return ApiGetPartnerCreditBalance_0Request
+ @return ApiGetPartnerCreditBalanceRequest
 */
-func (a *PartnersAPIService) GetPartnerCreditBalance(ctx context.Context, partnerId string) ApiGetPartnerCreditBalance_0Request {
-	return ApiGetPartnerCreditBalance_0Request{
+func (a *PartnersAPIService) GetPartnerCreditBalance(ctx context.Context, partnerId string) ApiGetPartnerCreditBalanceRequest {
+	return ApiGetPartnerCreditBalanceRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -1973,7 +1976,7 @@ func (a *PartnersAPIService) GetPartnerCreditBalance(ctx context.Context, partne
 
 // Execute executes the request
 //  @return AccountCreditBalanceResponse
-func (a *PartnersAPIService) GetPartnerCreditBalanceExecute(r ApiGetPartnerCreditBalance_0Request) (*AccountCreditBalanceResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerCreditBalanceExecute(r ApiGetPartnerCreditBalanceRequest) (*AccountCreditBalanceResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2079,7 +2082,7 @@ func (a *PartnersAPIService) GetPartnerCreditBalanceExecute(r ApiGetPartnerCredi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerCreditTransactions_0Request struct {
+type ApiGetPartnerCreditTransactionsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -2089,35 +2092,37 @@ type ApiGetPartnerCreditTransactions_0Request struct {
 }
 
 // Number of transactions to return
-func (r ApiGetPartnerCreditTransactions_0Request) Limit(limit int32) ApiGetPartnerCreditTransactions_0Request {
+func (r ApiGetPartnerCreditTransactionsRequest) Limit(limit int32) ApiGetPartnerCreditTransactionsRequest {
 	r.limit = &limit
 	return r
 }
 
 // Number of transactions to skip
-func (r ApiGetPartnerCreditTransactions_0Request) Offset(offset int32) ApiGetPartnerCreditTransactions_0Request {
+func (r ApiGetPartnerCreditTransactionsRequest) Offset(offset int32) ApiGetPartnerCreditTransactionsRequest {
 	r.offset = &offset
 	return r
 }
 
 // Only entries of this type, for instance &#x60;debit&#x60; for the credits spent. The types are listed on &#x60;AccountCreditTransaction&#x60;. 
-func (r ApiGetPartnerCreditTransactions_0Request) Type_(type_ string) ApiGetPartnerCreditTransactions_0Request {
+func (r ApiGetPartnerCreditTransactionsRequest) Type_(type_ string) ApiGetPartnerCreditTransactionsRequest {
 	r.type_ = &type_
 	return r
 }
 
-func (r ApiGetPartnerCreditTransactions_0Request) Execute() (*GetPartnerCreditTransactions200Response, *http.Response, error) {
+func (r ApiGetPartnerCreditTransactionsRequest) Execute() (*AccountCreditTransactionListResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerCreditTransactionsExecute(r)
 }
 
 /*
-GetPartnerCreditTransactions_0 Get partner credit transaction history
+GetPartnerCreditTransactions Get partner credit transaction history
 
-Lists what happened to the partner's credits, newest first: the entries of the credit ledger of the account of
-the person who administers it, the one account a partner has for its credits. Every operation that spends
-credits is a `debit` entry, and the credits an invoice carried arrive as `credit` entries when the invoice is
-paid, so this is also how the partner's usage is read. It is the same ledger `getUserCreditTransactions`
-reads for that person.
+Lists what happened to the partner's credits, newest first: the entries of the credit ledger of the partner's
+workspace, held in the account of the person who administers it, the one account a partner has for its credits.
+Every operation that spends credits is a `debit` entry, the credits an invoice carried arrive as `credit`
+entries when the invoice is paid, and the credits of a contract period that end are an `expiration` entry, so
+this is also how the partner's usage is read. It is the statement of the partner's workspace, where
+`getUserCreditTransactions` reads the workspace the request acts in; the entries of the other workspaces its
+administrator may own are not in it.
 
 A partner with no administrator has no account, and an empty ledger.
 
@@ -2128,10 +2133,10 @@ Access: the person who administers the partner, or a Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId Partner ID
- @return ApiGetPartnerCreditTransactions_0Request
+ @return ApiGetPartnerCreditTransactionsRequest
 */
-func (a *PartnersAPIService) GetPartnerCreditTransactions(ctx context.Context, partnerId string) ApiGetPartnerCreditTransactions_0Request {
-	return ApiGetPartnerCreditTransactions_0Request{
+func (a *PartnersAPIService) GetPartnerCreditTransactions(ctx context.Context, partnerId string) ApiGetPartnerCreditTransactionsRequest {
+	return ApiGetPartnerCreditTransactionsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2139,13 +2144,13 @@ func (a *PartnersAPIService) GetPartnerCreditTransactions(ctx context.Context, p
 }
 
 // Execute executes the request
-//  @return GetPartnerCreditTransactions200Response
-func (a *PartnersAPIService) GetPartnerCreditTransactionsExecute(r ApiGetPartnerCreditTransactions_0Request) (*GetPartnerCreditTransactions200Response, *http.Response, error) {
+//  @return AccountCreditTransactionListResponse
+func (a *PartnersAPIService) GetPartnerCreditTransactionsExecute(r ApiGetPartnerCreditTransactionsRequest) (*AccountCreditTransactionListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerCreditTransactions200Response
+		localVarReturnValue  *AccountCreditTransactionListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.GetPartnerCreditTransactions")
@@ -2261,18 +2266,18 @@ func (a *PartnersAPIService) GetPartnerCreditTransactionsExecute(r ApiGetPartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerDataDatabase_0Request struct {
+type ApiGetPartnerDataDatabaseRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerDataDatabase_0Request) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (r ApiGetPartnerDataDatabaseRequest) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerDataDatabaseExecute(r)
 }
 
 /*
-GetPartnerDataDatabase_0 See the Neon database a partner keeps the data of its compositions in
+GetPartnerDataDatabase See the Neon database a partner keeps the data of its compositions in
 
 Returns the database set with `setPartnerDataDatabase`, without its password: the host, the database and the
 role, when it last passed the check, and why the latest re-check failed if it did. Responds 404 while the
@@ -2284,10 +2289,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose database to read
- @return ApiGetPartnerDataDatabase_0Request
+ @return ApiGetPartnerDataDatabaseRequest
 */
-func (a *PartnersAPIService) GetPartnerDataDatabase(ctx context.Context, partnerId string) ApiGetPartnerDataDatabase_0Request {
-	return ApiGetPartnerDataDatabase_0Request{
+func (a *PartnersAPIService) GetPartnerDataDatabase(ctx context.Context, partnerId string) ApiGetPartnerDataDatabaseRequest {
+	return ApiGetPartnerDataDatabaseRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2296,7 +2301,7 @@ func (a *PartnersAPIService) GetPartnerDataDatabase(ctx context.Context, partner
 
 // Execute executes the request
 //  @return PartnerDataDatabaseResponse
-func (a *PartnersAPIService) GetPartnerDataDatabaseExecute(r ApiGetPartnerDataDatabase_0Request) (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerDataDatabaseExecute(r ApiGetPartnerDataDatabaseRequest) (*PartnerDataDatabaseResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2413,25 +2418,25 @@ func (a *PartnersAPIService) GetPartnerDataDatabaseExecute(r ApiGetPartnerDataDa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerDesignDefaults_0Request struct {
+type ApiGetPartnerDesignDefaultsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerDesignDefaults_0Request) Execute() (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+func (r ApiGetPartnerDesignDefaultsRequest) Execute() (*DesignDefaultsResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerDesignDefaultsExecute(r)
 }
 
 /*
-GetPartnerDesignDefaults_0 Read partner-wide design defaults
+GetPartnerDesignDefaults Read partner-wide design defaults
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId
- @return ApiGetPartnerDesignDefaults_0Request
+ @return ApiGetPartnerDesignDefaultsRequest
 */
-func (a *PartnersAPIService) GetPartnerDesignDefaults(ctx context.Context, partnerId string) ApiGetPartnerDesignDefaults_0Request {
-	return ApiGetPartnerDesignDefaults_0Request{
+func (a *PartnersAPIService) GetPartnerDesignDefaults(ctx context.Context, partnerId string) ApiGetPartnerDesignDefaultsRequest {
+	return ApiGetPartnerDesignDefaultsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2439,13 +2444,13 @@ func (a *PartnersAPIService) GetPartnerDesignDefaults(ctx context.Context, partn
 }
 
 // Execute executes the request
-//  @return GetPartnerDesignDefaults200Response
-func (a *PartnersAPIService) GetPartnerDesignDefaultsExecute(r ApiGetPartnerDesignDefaults_0Request) (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+//  @return DesignDefaultsResponse
+func (a *PartnersAPIService) GetPartnerDesignDefaultsExecute(r ApiGetPartnerDesignDefaultsRequest) (*DesignDefaultsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerDesignDefaults200Response
+		localVarReturnValue  *DesignDefaultsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.GetPartnerDesignDefaults")
@@ -2546,18 +2551,18 @@ func (a *PartnersAPIService) GetPartnerDesignDefaultsExecute(r ApiGetPartnerDesi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerEntryContextSigning_0Request struct {
+type ApiGetPartnerEntryContextSigningRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerEntryContextSigning_0Request) Execute() (*PartnerEntryContextSigningResponse, *http.Response, error) {
+func (r ApiGetPartnerEntryContextSigningRequest) Execute() (*PartnerEntryContextSigningResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerEntryContextSigningExecute(r)
 }
 
 /*
-GetPartnerEntryContextSigning_0 See how the context of your embeds is signed
+GetPartnerEntryContextSigning See how the context of your embeds is signed
 
 Says whether you have a secret to sign the `context` of your embeds with, when it was made, whether the secret
 it replaced is still accepted, and whether an entry without a valid signature is refused (`required`). The
@@ -2571,10 +2576,10 @@ account works, with the `partner:read` scope), or a Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose context signing to read
- @return ApiGetPartnerEntryContextSigning_0Request
+ @return ApiGetPartnerEntryContextSigningRequest
 */
-func (a *PartnersAPIService) GetPartnerEntryContextSigning(ctx context.Context, partnerId string) ApiGetPartnerEntryContextSigning_0Request {
-	return ApiGetPartnerEntryContextSigning_0Request{
+func (a *PartnersAPIService) GetPartnerEntryContextSigning(ctx context.Context, partnerId string) ApiGetPartnerEntryContextSigningRequest {
+	return ApiGetPartnerEntryContextSigningRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2583,7 +2588,7 @@ func (a *PartnersAPIService) GetPartnerEntryContextSigning(ctx context.Context, 
 
 // Execute executes the request
 //  @return PartnerEntryContextSigningResponse
-func (a *PartnersAPIService) GetPartnerEntryContextSigningExecute(r ApiGetPartnerEntryContextSigning_0Request) (*PartnerEntryContextSigningResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerEntryContextSigningExecute(r ApiGetPartnerEntryContextSigningRequest) (*PartnerEntryContextSigningResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2711,18 +2716,18 @@ func (a *PartnersAPIService) GetPartnerEntryContextSigningExecute(r ApiGetPartne
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerNotificationSettings_0Request struct {
+type ApiGetPartnerNotificationSettingsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerNotificationSettings_0Request) Execute() (*PartnerNotificationSettingsResponse, *http.Response, error) {
+func (r ApiGetPartnerNotificationSettingsRequest) Execute() (*PartnerNotificationSettingsResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerNotificationSettingsExecute(r)
 }
 
 /*
-GetPartnerNotificationSettings_0 Where your notifications go
+GetPartnerNotificationSettings Where your notifications go
 
 Returns who gets the emails, which events you want by email and by webhook, the address of your webhook, and
 whether it has a secret to sign with. The secret itself is never returned: it is shown once, when it is made.
@@ -2734,10 +2739,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose notification settings to read
- @return ApiGetPartnerNotificationSettings_0Request
+ @return ApiGetPartnerNotificationSettingsRequest
 */
-func (a *PartnersAPIService) GetPartnerNotificationSettings(ctx context.Context, partnerId string) ApiGetPartnerNotificationSettings_0Request {
-	return ApiGetPartnerNotificationSettings_0Request{
+func (a *PartnersAPIService) GetPartnerNotificationSettings(ctx context.Context, partnerId string) ApiGetPartnerNotificationSettingsRequest {
+	return ApiGetPartnerNotificationSettingsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2746,7 +2751,7 @@ func (a *PartnersAPIService) GetPartnerNotificationSettings(ctx context.Context,
 
 // Execute executes the request
 //  @return PartnerNotificationSettingsResponse
-func (a *PartnersAPIService) GetPartnerNotificationSettingsExecute(r ApiGetPartnerNotificationSettings_0Request) (*PartnerNotificationSettingsResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerNotificationSettingsExecute(r ApiGetPartnerNotificationSettingsRequest) (*PartnerNotificationSettingsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2863,18 +2868,18 @@ func (a *PartnersAPIService) GetPartnerNotificationSettingsExecute(r ApiGetPartn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerStorageDestination_0Request struct {
+type ApiGetPartnerStorageDestinationRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiGetPartnerStorageDestination_0Request) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (r ApiGetPartnerStorageDestinationRequest) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerStorageDestinationExecute(r)
 }
 
 /*
-GetPartnerStorageDestination_0 Get where a partner's uploaded files are stored
+GetPartnerStorageDestination Get where a partner's uploaded files are stored
 
 Returns the partner's storage destination without its secret: the endpoint, bucket, folder and public
 address, the last four characters of the access key id, when the destination last passed the check, and
@@ -2887,10 +2892,10 @@ The caller must be the person who administers the partner, or a Widgetic adminis
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose storage destination to read
- @return ApiGetPartnerStorageDestination_0Request
+ @return ApiGetPartnerStorageDestinationRequest
 */
-func (a *PartnersAPIService) GetPartnerStorageDestination(ctx context.Context, partnerId string) ApiGetPartnerStorageDestination_0Request {
-	return ApiGetPartnerStorageDestination_0Request{
+func (a *PartnersAPIService) GetPartnerStorageDestination(ctx context.Context, partnerId string) ApiGetPartnerStorageDestinationRequest {
+	return ApiGetPartnerStorageDestinationRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -2899,7 +2904,7 @@ func (a *PartnersAPIService) GetPartnerStorageDestination(ctx context.Context, p
 
 // Execute executes the request
 //  @return PartnerStorageDestinationResponse
-func (a *PartnersAPIService) GetPartnerStorageDestinationExecute(r ApiGetPartnerStorageDestination_0Request) (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerStorageDestinationExecute(r ApiGetPartnerStorageDestinationRequest) (*PartnerStorageDestinationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3005,7 +3010,7 @@ func (a *PartnersAPIService) GetPartnerStorageDestinationExecute(r ApiGetPartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetPartnerStorageUsage_0Request struct {
+type ApiGetPartnerStorageUsageRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -3014,34 +3019,34 @@ type ApiGetPartnerStorageUsage_0Request struct {
 }
 
 // How many managed users to list at most
-func (r ApiGetPartnerStorageUsage_0Request) Limit(limit int32) ApiGetPartnerStorageUsage_0Request {
+func (r ApiGetPartnerStorageUsageRequest) Limit(limit int32) ApiGetPartnerStorageUsageRequest {
 	r.limit = &limit
 	return r
 }
 
 // How many managed users to skip
-func (r ApiGetPartnerStorageUsage_0Request) Offset(offset int32) ApiGetPartnerStorageUsage_0Request {
+func (r ApiGetPartnerStorageUsageRequest) Offset(offset int32) ApiGetPartnerStorageUsageRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiGetPartnerStorageUsage_0Request) Execute() (*PartnerStorageUsageResponse, *http.Response, error) {
+func (r ApiGetPartnerStorageUsageRequest) Execute() (*PartnerStorageUsageResponse, *http.Response, error) {
 	return r.ApiService.GetPartnerStorageUsageExecute(r)
 }
 
 /*
-GetPartnerStorageUsage_0 What a partner's customers store
+GetPartnerStorageUsage What a partner's customers store
 
 Says how many files, and how many bytes, your account keeps, in total and for each of your managed users, and
 how much of it is in Widgetic's storage and how much in your own storage destination
 (`setPartnerStorageDestination`). Use it to see which customers store the most, or to charge them for it.
 
 A file is counted for a managed user when it was filed under that user: by naming `managed_user_id` or
-`managed_user_external_id` when you upload it (`uploadsPost`, or the metadata of a resumable upload), or
+`managed_user_external_id` when you upload it (`uploadFile`, or the metadata of a resumable upload), or
 because it was uploaded through that user's editor session, which files everything under its user. The files
 that are not filed under anyone (your own, and the ones uploaded without naming a managed user) are the row
 whose `managedUserId` is null. Deleted files are not counted. To list the files of one managed user, use the
-`managed_user_id` filter of `uploadsGet`.
+`managed_user_id` filter of `listUploads`.
 
 The answer is counted when you ask, so it is always current. The groups are ordered by size, the heaviest
 first, and `page.hasMore` says whether more follow.
@@ -3052,10 +3057,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose storage to report on
- @return ApiGetPartnerStorageUsage_0Request
+ @return ApiGetPartnerStorageUsageRequest
 */
-func (a *PartnersAPIService) GetPartnerStorageUsage(ctx context.Context, partnerId string) ApiGetPartnerStorageUsage_0Request {
-	return ApiGetPartnerStorageUsage_0Request{
+func (a *PartnersAPIService) GetPartnerStorageUsage(ctx context.Context, partnerId string) ApiGetPartnerStorageUsageRequest {
+	return ApiGetPartnerStorageUsageRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3064,7 +3069,7 @@ func (a *PartnersAPIService) GetPartnerStorageUsage(ctx context.Context, partner
 
 // Execute executes the request
 //  @return PartnerStorageUsageResponse
-func (a *PartnersAPIService) GetPartnerStorageUsageExecute(r ApiGetPartnerStorageUsage_0Request) (*PartnerStorageUsageResponse, *http.Response, error) {
+func (a *PartnersAPIService) GetPartnerStorageUsageExecute(r ApiGetPartnerStorageUsageRequest) (*PartnerStorageUsageResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3215,7 +3220,7 @@ func (a *PartnersAPIService) GetPartnerStorageUsageExecute(r ApiGetPartnerStorag
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiListPartnerNotificationDeliveries_0Request struct {
+type ApiListPartnerNotificationDeliveriesRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -3223,17 +3228,17 @@ type ApiListPartnerNotificationDeliveries_0Request struct {
 }
 
 // How many deliveries to list at most
-func (r ApiListPartnerNotificationDeliveries_0Request) Limit(limit int32) ApiListPartnerNotificationDeliveries_0Request {
+func (r ApiListPartnerNotificationDeliveriesRequest) Limit(limit int32) ApiListPartnerNotificationDeliveriesRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiListPartnerNotificationDeliveries_0Request) Execute() (*PartnerNotificationDeliveryLogResponse, *http.Response, error) {
+func (r ApiListPartnerNotificationDeliveriesRequest) Execute() (*PartnerNotificationDeliveryLogResponse, *http.Response, error) {
 	return r.ApiService.ListPartnerNotificationDeliveriesExecute(r)
 }
 
 /*
-ListPartnerNotificationDeliveries_0 How your notifications reached you
+ListPartnerNotificationDeliveries How your notifications reached you
 
 Lists the sends of your notifications, the newest first: each email to one address and each call to your
 webhook, with whether it was delivered, when it is tried again if not, how many attempts it had, and why the
@@ -3251,10 +3256,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose deliveries to list
- @return ApiListPartnerNotificationDeliveries_0Request
+ @return ApiListPartnerNotificationDeliveriesRequest
 */
-func (a *PartnersAPIService) ListPartnerNotificationDeliveries(ctx context.Context, partnerId string) ApiListPartnerNotificationDeliveries_0Request {
-	return ApiListPartnerNotificationDeliveries_0Request{
+func (a *PartnersAPIService) ListPartnerNotificationDeliveries(ctx context.Context, partnerId string) ApiListPartnerNotificationDeliveriesRequest {
+	return ApiListPartnerNotificationDeliveriesRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3263,7 +3268,7 @@ func (a *PartnersAPIService) ListPartnerNotificationDeliveries(ctx context.Conte
 
 // Execute executes the request
 //  @return PartnerNotificationDeliveryLogResponse
-func (a *PartnersAPIService) ListPartnerNotificationDeliveriesExecute(r ApiListPartnerNotificationDeliveries_0Request) (*PartnerNotificationDeliveryLogResponse, *http.Response, error) {
+func (a *PartnersAPIService) ListPartnerNotificationDeliveriesExecute(r ApiListPartnerNotificationDeliveriesRequest) (*PartnerNotificationDeliveryLogResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3386,7 +3391,7 @@ func (a *PartnersAPIService) ListPartnerNotificationDeliveriesExecute(r ApiListP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiListPartnerNotifications_0Request struct {
+type ApiListPartnerNotificationsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -3395,23 +3400,23 @@ type ApiListPartnerNotifications_0Request struct {
 }
 
 // How many notifications to list at most
-func (r ApiListPartnerNotifications_0Request) Limit(limit int32) ApiListPartnerNotifications_0Request {
+func (r ApiListPartnerNotificationsRequest) Limit(limit int32) ApiListPartnerNotificationsRequest {
 	r.limit = &limit
 	return r
 }
 
 // Only the notifications made before this moment. Give the &#x60;nextBefore&#x60; of the previous page.
-func (r ApiListPartnerNotifications_0Request) Before(before time.Time) ApiListPartnerNotifications_0Request {
+func (r ApiListPartnerNotificationsRequest) Before(before time.Time) ApiListPartnerNotificationsRequest {
 	r.before = &before
 	return r
 }
 
-func (r ApiListPartnerNotifications_0Request) Execute() (*PartnerNotificationPageResponse, *http.Response, error) {
+func (r ApiListPartnerNotificationsRequest) Execute() (*PartnerNotificationPageResponse, *http.Response, error) {
 	return r.ApiService.ListPartnerNotificationsExecute(r)
 }
 
 /*
-ListPartnerNotifications_0 What your partner account was told
+ListPartnerNotifications What your partner account was told
 
 Lists the notifications of a partner, the newest first: the invoices Widgetic issued and their payments, the
 reminders to pay them, a warning when your credits run low, and the changes to the standing of the account
@@ -3427,10 +3432,10 @@ The caller must be the person who administers the partner (an API key of that ac
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose notifications to list
- @return ApiListPartnerNotifications_0Request
+ @return ApiListPartnerNotificationsRequest
 */
-func (a *PartnersAPIService) ListPartnerNotifications(ctx context.Context, partnerId string) ApiListPartnerNotifications_0Request {
-	return ApiListPartnerNotifications_0Request{
+func (a *PartnersAPIService) ListPartnerNotifications(ctx context.Context, partnerId string) ApiListPartnerNotificationsRequest {
+	return ApiListPartnerNotificationsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3439,7 +3444,7 @@ func (a *PartnersAPIService) ListPartnerNotifications(ctx context.Context, partn
 
 // Execute executes the request
 //  @return PartnerNotificationPageResponse
-func (a *PartnersAPIService) ListPartnerNotificationsExecute(r ApiListPartnerNotifications_0Request) (*PartnerNotificationPageResponse, *http.Response, error) {
+func (a *PartnersAPIService) ListPartnerNotificationsExecute(r ApiListPartnerNotificationsRequest) (*PartnerNotificationPageResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3565,18 +3570,18 @@ func (a *PartnersAPIService) ListPartnerNotificationsExecute(r ApiListPartnerNot
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiListPartnerPresets_0Request struct {
+type ApiListPartnerPresetsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiListPartnerPresets_0Request) Execute() (*ListPartnerPresets200Response, *http.Response, error) {
+func (r ApiListPartnerPresetsRequest) Execute() (*ListPartnerPresets200Response, *http.Response, error) {
 	return r.ApiService.ListPartnerPresetsExecute(r)
 }
 
 /*
-ListPartnerPresets_0 List the widgets a partner offers as presets
+ListPartnerPresets List the widgets a partner offers as presets
 
 Returns the partner's presets, ordered by `position` and then by `key`: the widgets it offers its managed
 users as starting points. The list is the same for every managed user.
@@ -3596,10 +3601,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose presets to list
- @return ApiListPartnerPresets_0Request
+ @return ApiListPartnerPresetsRequest
 */
-func (a *PartnersAPIService) ListPartnerPresets(ctx context.Context, partnerId string) ApiListPartnerPresets_0Request {
-	return ApiListPartnerPresets_0Request{
+func (a *PartnersAPIService) ListPartnerPresets(ctx context.Context, partnerId string) ApiListPartnerPresetsRequest {
+	return ApiListPartnerPresetsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3608,7 +3613,7 @@ func (a *PartnersAPIService) ListPartnerPresets(ctx context.Context, partnerId s
 
 // Execute executes the request
 //  @return ListPartnerPresets200Response
-func (a *PartnersAPIService) ListPartnerPresetsExecute(r ApiListPartnerPresets_0Request) (*ListPartnerPresets200Response, *http.Response, error) {
+func (a *PartnersAPIService) ListPartnerPresetsExecute(r ApiListPartnerPresetsRequest) (*ListPartnerPresets200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3725,18 +3730,18 @@ func (a *PartnersAPIService) ListPartnerPresetsExecute(r ApiListPartnerPresets_0
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiListPartnerWorkflowPresets_0Request struct {
+type ApiListPartnerWorkflowPresetsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiListPartnerWorkflowPresets_0Request) Execute() (*ListPartnerWorkflowPresets200Response, *http.Response, error) {
+func (r ApiListPartnerWorkflowPresetsRequest) Execute() (*ListPartnerWorkflowPresets200Response, *http.Response, error) {
 	return r.ApiService.ListPartnerWorkflowPresetsExecute(r)
 }
 
 /*
-ListPartnerWorkflowPresets_0 List the workflows a partner offers as places to start
+ListPartnerWorkflowPresets List the workflows a partner offers as places to start
 
 The partner's starting points, ordered by `position` and then by `key`: the published workflows it offers its managed
 users when they make a new workflow. Each says whether people can start from it now and, when they cannot, why. The
@@ -3752,10 +3757,10 @@ administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose starting points to list
- @return ApiListPartnerWorkflowPresets_0Request
+ @return ApiListPartnerWorkflowPresetsRequest
 */
-func (a *PartnersAPIService) ListPartnerWorkflowPresets(ctx context.Context, partnerId string) ApiListPartnerWorkflowPresets_0Request {
-	return ApiListPartnerWorkflowPresets_0Request{
+func (a *PartnersAPIService) ListPartnerWorkflowPresets(ctx context.Context, partnerId string) ApiListPartnerWorkflowPresetsRequest {
+	return ApiListPartnerWorkflowPresetsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3764,7 +3769,7 @@ func (a *PartnersAPIService) ListPartnerWorkflowPresets(ctx context.Context, par
 
 // Execute executes the request
 //  @return ListPartnerWorkflowPresets200Response
-func (a *PartnersAPIService) ListPartnerWorkflowPresetsExecute(r ApiListPartnerWorkflowPresets_0Request) (*ListPartnerWorkflowPresets200Response, *http.Response, error) {
+func (a *PartnersAPIService) ListPartnerWorkflowPresetsExecute(r ApiListPartnerWorkflowPresetsRequest) (*ListPartnerWorkflowPresets200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3903,7 +3908,7 @@ func (a *PartnersAPIService) ListPartnerWorkflowPresetsExecute(r ApiListPartnerW
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemovePartnerAdapterConnection_0Request struct {
+type ApiRemovePartnerAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -3911,12 +3916,12 @@ type ApiRemovePartnerAdapterConnection_0Request struct {
 	credentialKey string
 }
 
-func (r ApiRemovePartnerAdapterConnection_0Request) Execute() (*RemoveUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiRemovePartnerAdapterConnectionRequest) Execute() (*AdapterConnectionRemovalResponse, *http.Response, error) {
 	return r.ApiService.RemovePartnerAdapterConnectionExecute(r)
 }
 
 /*
-RemovePartnerAdapterConnection_0 Remove an adapter key from a partner
+RemovePartnerAdapterConnection Remove an adapter key from a partner
 
 Removes a key an adapter was given. The adapter stops working for the widgets of the partner's customers that
 need it: their visitors are told the feature is unavailable. Nothing else of the widgets changes, and connecting
@@ -3933,10 +3938,10 @@ Widgetic administrator.
  @param partnerId The partner that keeps the key
  @param adapterId The adapter the key is for
  @param credentialKey The key's name within the adapter
- @return ApiRemovePartnerAdapterConnection_0Request
+ @return ApiRemovePartnerAdapterConnectionRequest
 */
-func (a *PartnersAPIService) RemovePartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiRemovePartnerAdapterConnection_0Request {
-	return ApiRemovePartnerAdapterConnection_0Request{
+func (a *PartnersAPIService) RemovePartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiRemovePartnerAdapterConnectionRequest {
+	return ApiRemovePartnerAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -3946,13 +3951,13 @@ func (a *PartnersAPIService) RemovePartnerAdapterConnection(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return RemoveUserAdapterConnection200Response
-func (a *PartnersAPIService) RemovePartnerAdapterConnectionExecute(r ApiRemovePartnerAdapterConnection_0Request) (*RemoveUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionRemovalResponse
+func (a *PartnersAPIService) RemovePartnerAdapterConnectionExecute(r ApiRemovePartnerAdapterConnectionRequest) (*AdapterConnectionRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *RemoveUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionRemovalResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.RemovePartnerAdapterConnection")
@@ -4083,18 +4088,18 @@ func (a *PartnersAPIService) RemovePartnerAdapterConnectionExecute(r ApiRemovePa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemovePartnerDataDatabase_0Request struct {
+type ApiRemovePartnerDataDatabaseRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiRemovePartnerDataDatabase_0Request) Execute() (*PartnerDataDatabaseRemovalResponse, *http.Response, error) {
+func (r ApiRemovePartnerDataDatabaseRequest) Execute() (*PartnerDataDatabaseRemovalResponse, *http.Response, error) {
 	return r.ApiService.RemovePartnerDataDatabaseExecute(r)
 }
 
 /*
-RemovePartnerDataDatabase_0 Stop keeping the data of a partner's compositions in its own database
+RemovePartnerDataDatabase Stop keeping the data of a partner's compositions in its own database
 
 Removes the partner's database from Widgetic: Widgetic forgets the connection string, and from then on the data
 of the partner's compositions is kept in Widgetic's database again. Nothing in your database is deleted.
@@ -4113,10 +4118,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose database to remove
- @return ApiRemovePartnerDataDatabase_0Request
+ @return ApiRemovePartnerDataDatabaseRequest
 */
-func (a *PartnersAPIService) RemovePartnerDataDatabase(ctx context.Context, partnerId string) ApiRemovePartnerDataDatabase_0Request {
-	return ApiRemovePartnerDataDatabase_0Request{
+func (a *PartnersAPIService) RemovePartnerDataDatabase(ctx context.Context, partnerId string) ApiRemovePartnerDataDatabaseRequest {
+	return ApiRemovePartnerDataDatabaseRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -4125,7 +4130,7 @@ func (a *PartnersAPIService) RemovePartnerDataDatabase(ctx context.Context, part
 
 // Execute executes the request
 //  @return PartnerDataDatabaseRemovalResponse
-func (a *PartnersAPIService) RemovePartnerDataDatabaseExecute(r ApiRemovePartnerDataDatabase_0Request) (*PartnerDataDatabaseRemovalResponse, *http.Response, error) {
+func (a *PartnersAPIService) RemovePartnerDataDatabaseExecute(r ApiRemovePartnerDataDatabaseRequest) (*PartnerDataDatabaseRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -4253,19 +4258,19 @@ func (a *PartnersAPIService) RemovePartnerDataDatabaseExecute(r ApiRemovePartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemovePartnerPreset_0Request struct {
+type ApiRemovePartnerPresetRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 	key string
 }
 
-func (r ApiRemovePartnerPreset_0Request) Execute() (*PartnerPresetRemovalResponse, *http.Response, error) {
+func (r ApiRemovePartnerPresetRequest) Execute() (*PartnerPresetRemovalResponse, *http.Response, error) {
 	return r.ApiService.RemovePartnerPresetExecute(r)
 }
 
 /*
-RemovePartnerPreset_0 Take a widget off the partner's presets
+RemovePartnerPreset Take a widget off the partner's presets
 
 Removes the preset under `key`. The widget itself is not touched, and neither are the copies and the
 compositions already made from it.
@@ -4276,10 +4281,10 @@ Removing a preset the partner does not have is not an error: the answer is `remo
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose preset to remove
  @param key The key of the preset to remove
- @return ApiRemovePartnerPreset_0Request
+ @return ApiRemovePartnerPresetRequest
 */
-func (a *PartnersAPIService) RemovePartnerPreset(ctx context.Context, partnerId string, key string) ApiRemovePartnerPreset_0Request {
-	return ApiRemovePartnerPreset_0Request{
+func (a *PartnersAPIService) RemovePartnerPreset(ctx context.Context, partnerId string, key string) ApiRemovePartnerPresetRequest {
+	return ApiRemovePartnerPresetRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -4289,7 +4294,7 @@ func (a *PartnersAPIService) RemovePartnerPreset(ctx context.Context, partnerId 
 
 // Execute executes the request
 //  @return PartnerPresetRemovalResponse
-func (a *PartnersAPIService) RemovePartnerPresetExecute(r ApiRemovePartnerPreset_0Request) (*PartnerPresetRemovalResponse, *http.Response, error) {
+func (a *PartnersAPIService) RemovePartnerPresetExecute(r ApiRemovePartnerPresetRequest) (*PartnerPresetRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -4407,18 +4412,18 @@ func (a *PartnersAPIService) RemovePartnerPresetExecute(r ApiRemovePartnerPreset
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemovePartnerStorageDestination_0Request struct {
+type ApiRemovePartnerStorageDestinationRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiRemovePartnerStorageDestination_0Request) Execute() (*PartnerStorageRemovalResponse, *http.Response, error) {
+func (r ApiRemovePartnerStorageDestinationRequest) Execute() (*PartnerStorageRemovalResponse, *http.Response, error) {
 	return r.ApiService.RemovePartnerStorageDestinationExecute(r)
 }
 
 /*
-RemovePartnerStorageDestination_0 Stop storing a partner's uploaded files in its own bucket
+RemovePartnerStorageDestination Stop storing a partner's uploaded files in its own bucket
 
 Removes the partner's storage destination. Partner storage is not optional, so after this every upload of
 the account, on any route, and the uploads of your customers' editor sessions are refused (409
@@ -4433,10 +4438,10 @@ The caller must be the person who administers the partner, or a Widgetic adminis
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose storage destination to remove
- @return ApiRemovePartnerStorageDestination_0Request
+ @return ApiRemovePartnerStorageDestinationRequest
 */
-func (a *PartnersAPIService) RemovePartnerStorageDestination(ctx context.Context, partnerId string) ApiRemovePartnerStorageDestination_0Request {
-	return ApiRemovePartnerStorageDestination_0Request{
+func (a *PartnersAPIService) RemovePartnerStorageDestination(ctx context.Context, partnerId string) ApiRemovePartnerStorageDestinationRequest {
+	return ApiRemovePartnerStorageDestinationRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -4445,7 +4450,7 @@ func (a *PartnersAPIService) RemovePartnerStorageDestination(ctx context.Context
 
 // Execute executes the request
 //  @return PartnerStorageRemovalResponse
-func (a *PartnersAPIService) RemovePartnerStorageDestinationExecute(r ApiRemovePartnerStorageDestination_0Request) (*PartnerStorageRemovalResponse, *http.Response, error) {
+func (a *PartnersAPIService) RemovePartnerStorageDestinationExecute(r ApiRemovePartnerStorageDestinationRequest) (*PartnerStorageRemovalResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -4551,19 +4556,19 @@ func (a *PartnersAPIService) RemovePartnerStorageDestinationExecute(r ApiRemoveP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRemovePartnerWorkflowPreset_0Request struct {
+type ApiRemovePartnerWorkflowPresetRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 	key string
 }
 
-func (r ApiRemovePartnerWorkflowPreset_0Request) Execute() (*RemovePartnerWorkflowPreset200Response, *http.Response, error) {
+func (r ApiRemovePartnerWorkflowPresetRequest) Execute() (*RemovePartnerWorkflowPreset200Response, *http.Response, error) {
 	return r.ApiService.RemovePartnerWorkflowPresetExecute(r)
 }
 
 /*
-RemovePartnerWorkflowPreset_0 Stop offering a workflow as a place to start
+RemovePartnerWorkflowPreset Stop offering a workflow as a place to start
 
 Removes the starting point under `key`. The workflow itself is not touched, and neither are the workflows people
 already started from it.
@@ -4574,10 +4579,10 @@ Removing a starting point the partner does not offer is not an error: the answer
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose starting point to remove
  @param key The key of the starting point to remove
- @return ApiRemovePartnerWorkflowPreset_0Request
+ @return ApiRemovePartnerWorkflowPresetRequest
 */
-func (a *PartnersAPIService) RemovePartnerWorkflowPreset(ctx context.Context, partnerId string, key string) ApiRemovePartnerWorkflowPreset_0Request {
-	return ApiRemovePartnerWorkflowPreset_0Request{
+func (a *PartnersAPIService) RemovePartnerWorkflowPreset(ctx context.Context, partnerId string, key string) ApiRemovePartnerWorkflowPresetRequest {
+	return ApiRemovePartnerWorkflowPresetRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -4587,7 +4592,7 @@ func (a *PartnersAPIService) RemovePartnerWorkflowPreset(ctx context.Context, pa
 
 // Execute executes the request
 //  @return RemovePartnerWorkflowPreset200Response
-func (a *PartnersAPIService) RemovePartnerWorkflowPresetExecute(r ApiRemovePartnerWorkflowPreset_0Request) (*RemovePartnerWorkflowPreset200Response, *http.Response, error) {
+func (a *PartnersAPIService) RemovePartnerWorkflowPresetExecute(r ApiRemovePartnerWorkflowPresetRequest) (*RemovePartnerWorkflowPreset200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -4727,7 +4732,7 @@ func (a *PartnersAPIService) RemovePartnerWorkflowPresetExecute(r ApiRemovePartn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiReplayPartnerNotificationDelivery_0Request struct {
+type ApiReplayPartnerNotificationDeliveryRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -4736,17 +4741,17 @@ type ApiReplayPartnerNotificationDelivery_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiReplayPartnerNotificationDelivery_0Request) IdempotencyKey(idempotencyKey string) ApiReplayPartnerNotificationDelivery_0Request {
+func (r ApiReplayPartnerNotificationDeliveryRequest) IdempotencyKey(idempotencyKey string) ApiReplayPartnerNotificationDeliveryRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiReplayPartnerNotificationDelivery_0Request) Execute() (*PartnerNotificationDeliveryResponse, *http.Response, error) {
+func (r ApiReplayPartnerNotificationDeliveryRequest) Execute() (*PartnerNotificationDeliveryResponse, *http.Response, error) {
 	return r.ApiService.ReplayPartnerNotificationDeliveryExecute(r)
 }
 
 /*
-ReplayPartnerNotificationDelivery_0 Send a webhook delivery again
+ReplayPartnerNotificationDelivery Send a webhook delivery again
 
 Sends one earlier **webhook** delivery again to your **current** webhook address, with the same event `id`
 (`webhook-id`) as the original notification so a receiver that remembers ids can ignore a duplicate, and a
@@ -4761,10 +4766,10 @@ administrator.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose delivery to replay
  @param deliveryId The delivery to send again (must be a webhook delivery of this partner)
- @return ApiReplayPartnerNotificationDelivery_0Request
+ @return ApiReplayPartnerNotificationDeliveryRequest
 */
-func (a *PartnersAPIService) ReplayPartnerNotificationDelivery(ctx context.Context, partnerId string, deliveryId string) ApiReplayPartnerNotificationDelivery_0Request {
-	return ApiReplayPartnerNotificationDelivery_0Request{
+func (a *PartnersAPIService) ReplayPartnerNotificationDelivery(ctx context.Context, partnerId string, deliveryId string) ApiReplayPartnerNotificationDeliveryRequest {
+	return ApiReplayPartnerNotificationDeliveryRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -4774,7 +4779,7 @@ func (a *PartnersAPIService) ReplayPartnerNotificationDelivery(ctx context.Conte
 
 // Execute executes the request
 //  @return PartnerNotificationDeliveryResponse
-func (a *PartnersAPIService) ReplayPartnerNotificationDeliveryExecute(r ApiReplayPartnerNotificationDelivery_0Request) (*PartnerNotificationDeliveryResponse, *http.Response, error) {
+func (a *PartnersAPIService) ReplayPartnerNotificationDeliveryExecute(r ApiReplayPartnerNotificationDeliveryRequest) (*PartnerNotificationDeliveryResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -4913,7 +4918,7 @@ func (a *PartnersAPIService) ReplayPartnerNotificationDeliveryExecute(r ApiRepla
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRotatePartnerEntryContextSecret_0Request struct {
+type ApiRotatePartnerEntryContextSecretRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -4921,17 +4926,17 @@ type ApiRotatePartnerEntryContextSecret_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiRotatePartnerEntryContextSecret_0Request) IdempotencyKey(idempotencyKey string) ApiRotatePartnerEntryContextSecret_0Request {
+func (r ApiRotatePartnerEntryContextSecretRequest) IdempotencyKey(idempotencyKey string) ApiRotatePartnerEntryContextSecretRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiRotatePartnerEntryContextSecret_0Request) Execute() (*PartnerEntryContextSecretResponse, *http.Response, error) {
+func (r ApiRotatePartnerEntryContextSecretRequest) Execute() (*PartnerEntryContextSecretResponse, *http.Response, error) {
 	return r.ApiService.RotatePartnerEntryContextSecretExecute(r)
 }
 
 /*
-RotatePartnerEntryContextSecret_0 Make a secret to sign the context of your embeds
+RotatePartnerEntryContextSecret Make a secret to sign the context of your embeds
 
 Makes a secret to sign the `context` of your embeds with, and returns it in `secret`: **keep it now, it is
 shown once** and cannot be read again. Keep it on your server only: whoever holds it can write contexts your
@@ -4992,10 +4997,10 @@ person who administers the partner, or a Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose secret to make
- @return ApiRotatePartnerEntryContextSecret_0Request
+ @return ApiRotatePartnerEntryContextSecretRequest
 */
-func (a *PartnersAPIService) RotatePartnerEntryContextSecret(ctx context.Context, partnerId string) ApiRotatePartnerEntryContextSecret_0Request {
-	return ApiRotatePartnerEntryContextSecret_0Request{
+func (a *PartnersAPIService) RotatePartnerEntryContextSecret(ctx context.Context, partnerId string) ApiRotatePartnerEntryContextSecretRequest {
+	return ApiRotatePartnerEntryContextSecretRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -5004,7 +5009,7 @@ func (a *PartnersAPIService) RotatePartnerEntryContextSecret(ctx context.Context
 
 // Execute executes the request
 //  @return PartnerEntryContextSecretResponse
-func (a *PartnersAPIService) RotatePartnerEntryContextSecretExecute(r ApiRotatePartnerEntryContextSecret_0Request) (*PartnerEntryContextSecretResponse, *http.Response, error) {
+func (a *PartnersAPIService) RotatePartnerEntryContextSecretExecute(r ApiRotatePartnerEntryContextSecretRequest) (*PartnerEntryContextSecretResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -5153,7 +5158,7 @@ func (a *PartnersAPIService) RotatePartnerEntryContextSecretExecute(r ApiRotateP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiRotatePartnerWebhookSecret_0Request struct {
+type ApiRotatePartnerWebhookSecretRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -5161,17 +5166,17 @@ type ApiRotatePartnerWebhookSecret_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiRotatePartnerWebhookSecret_0Request) IdempotencyKey(idempotencyKey string) ApiRotatePartnerWebhookSecret_0Request {
+func (r ApiRotatePartnerWebhookSecretRequest) IdempotencyKey(idempotencyKey string) ApiRotatePartnerWebhookSecretRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiRotatePartnerWebhookSecret_0Request) Execute() (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
+func (r ApiRotatePartnerWebhookSecretRequest) Execute() (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
 	return r.ApiService.RotatePartnerWebhookSecretExecute(r)
 }
 
 /*
-RotatePartnerWebhookSecret_0 Make a new secret for your webhook
+RotatePartnerWebhookSecret Make a new secret for your webhook
 
 Makes a new secret to sign your webhook with, and returns it in `webhookSecret`: **keep it now, it is shown
 once** and cannot be read again. Use it when the secret was lost, or may have leaked.
@@ -5189,10 +5194,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose webhook secret to replace
- @return ApiRotatePartnerWebhookSecret_0Request
+ @return ApiRotatePartnerWebhookSecretRequest
 */
-func (a *PartnersAPIService) RotatePartnerWebhookSecret(ctx context.Context, partnerId string) ApiRotatePartnerWebhookSecret_0Request {
-	return ApiRotatePartnerWebhookSecret_0Request{
+func (a *PartnersAPIService) RotatePartnerWebhookSecret(ctx context.Context, partnerId string) ApiRotatePartnerWebhookSecretRequest {
+	return ApiRotatePartnerWebhookSecretRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -5201,7 +5206,7 @@ func (a *PartnersAPIService) RotatePartnerWebhookSecret(ctx context.Context, par
 
 // Execute executes the request
 //  @return PartnerNotificationSettingsChangeResponse
-func (a *PartnersAPIService) RotatePartnerWebhookSecretExecute(r ApiRotatePartnerWebhookSecret_0Request) (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
+func (a *PartnersAPIService) RotatePartnerWebhookSecretExecute(r ApiRotatePartnerWebhookSecretRequest) (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -5350,7 +5355,7 @@ func (a *PartnersAPIService) RotatePartnerWebhookSecretExecute(r ApiRotatePartne
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSendPartnerNotificationTestEvent_0Request struct {
+type ApiSendPartnerNotificationTestEventRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -5359,22 +5364,22 @@ type ApiSendPartnerNotificationTestEvent_0Request struct {
 }
 
 // Required: a call without it is refused with &#x60;400&#x60;. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiSendPartnerNotificationTestEvent_0Request) IdempotencyKey(idempotencyKey string) ApiSendPartnerNotificationTestEvent_0Request {
+func (r ApiSendPartnerNotificationTestEventRequest) IdempotencyKey(idempotencyKey string) ApiSendPartnerNotificationTestEventRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiSendPartnerNotificationTestEvent_0Request) PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest PartnerNotificationTestEventRequest) ApiSendPartnerNotificationTestEvent_0Request {
+func (r ApiSendPartnerNotificationTestEventRequest) PartnerNotificationTestEventRequest(partnerNotificationTestEventRequest PartnerNotificationTestEventRequest) ApiSendPartnerNotificationTestEventRequest {
 	r.partnerNotificationTestEventRequest = &partnerNotificationTestEventRequest
 	return r
 }
 
-func (r ApiSendPartnerNotificationTestEvent_0Request) Execute() (*PartnerNotificationTestEventResultResponse, *http.Response, error) {
+func (r ApiSendPartnerNotificationTestEventRequest) Execute() (*PartnerNotificationTestEventResultResponse, *http.Response, error) {
 	return r.ApiService.SendPartnerNotificationTestEventExecute(r)
 }
 
 /*
-SendPartnerNotificationTestEvent_0 Send a test event to your webhook
+SendPartnerNotificationTestEvent Send a test event to your webhook
 
 Sends ONE signed call, right now, to the webhook address you saved under notification settings, with a sample
 of what an event of the type you name carries, and answers how it went: whether your receiver answered with a
@@ -5402,10 +5407,10 @@ administers the partner, or a Widgetic administrator. Five tests a minute.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose webhook to try
- @return ApiSendPartnerNotificationTestEvent_0Request
+ @return ApiSendPartnerNotificationTestEventRequest
 */
-func (a *PartnersAPIService) SendPartnerNotificationTestEvent(ctx context.Context, partnerId string) ApiSendPartnerNotificationTestEvent_0Request {
-	return ApiSendPartnerNotificationTestEvent_0Request{
+func (a *PartnersAPIService) SendPartnerNotificationTestEvent(ctx context.Context, partnerId string) ApiSendPartnerNotificationTestEventRequest {
+	return ApiSendPartnerNotificationTestEventRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -5414,7 +5419,7 @@ func (a *PartnersAPIService) SendPartnerNotificationTestEvent(ctx context.Contex
 
 // Execute executes the request
 //  @return PartnerNotificationTestEventResultResponse
-func (a *PartnersAPIService) SendPartnerNotificationTestEventExecute(r ApiSendPartnerNotificationTestEvent_0Request) (*PartnerNotificationTestEventResultResponse, *http.Response, error) {
+func (a *PartnersAPIService) SendPartnerNotificationTestEventExecute(r ApiSendPartnerNotificationTestEventRequest) (*PartnerNotificationTestEventResultResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -5568,7 +5573,7 @@ func (a *PartnersAPIService) SendPartnerNotificationTestEventExecute(r ApiSendPa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerAdapterConnection_0Request struct {
+type ApiSetPartnerAdapterConnectionRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -5577,17 +5582,17 @@ type ApiSetPartnerAdapterConnection_0Request struct {
 	setAdapterConnectionRequest *SetAdapterConnectionRequest
 }
 
-func (r ApiSetPartnerAdapterConnection_0Request) SetAdapterConnectionRequest(setAdapterConnectionRequest SetAdapterConnectionRequest) ApiSetPartnerAdapterConnection_0Request {
+func (r ApiSetPartnerAdapterConnectionRequest) SetAdapterConnectionRequest(setAdapterConnectionRequest SetAdapterConnectionRequest) ApiSetPartnerAdapterConnectionRequest {
 	r.setAdapterConnectionRequest = &setAdapterConnectionRequest
 	return r
 }
 
-func (r ApiSetPartnerAdapterConnection_0Request) Execute() (*SetUserAdapterConnection200Response, *http.Response, error) {
+func (r ApiSetPartnerAdapterConnectionRequest) Execute() (*AdapterConnectionResponse, *http.Response, error) {
 	return r.ApiService.SetPartnerAdapterConnectionExecute(r)
 }
 
 /*
-SetPartnerAdapterConnection_0 Connect an adapter key to a partner
+SetPartnerAdapterConnection Connect an adapter key to a partner
 
 Gives an adapter the key it needs to act through a service the partner has an account with, for the widgets of
 the customers the partner manages. Take the `adapterId` and `credentialKey` from
@@ -5621,10 +5626,10 @@ Widgetic administrator. A retry is harmless: saving the same key twice only refr
  @param partnerId The partner that keeps the key
  @param adapterId The adapter the key is for
  @param credentialKey The key's name within the adapter
- @return ApiSetPartnerAdapterConnection_0Request
+ @return ApiSetPartnerAdapterConnectionRequest
 */
-func (a *PartnersAPIService) SetPartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiSetPartnerAdapterConnection_0Request {
-	return ApiSetPartnerAdapterConnection_0Request{
+func (a *PartnersAPIService) SetPartnerAdapterConnection(ctx context.Context, partnerId string, adapterId string, credentialKey string) ApiSetPartnerAdapterConnectionRequest {
+	return ApiSetPartnerAdapterConnectionRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -5634,13 +5639,13 @@ func (a *PartnersAPIService) SetPartnerAdapterConnection(ctx context.Context, pa
 }
 
 // Execute executes the request
-//  @return SetUserAdapterConnection200Response
-func (a *PartnersAPIService) SetPartnerAdapterConnectionExecute(r ApiSetPartnerAdapterConnection_0Request) (*SetUserAdapterConnection200Response, *http.Response, error) {
+//  @return AdapterConnectionResponse
+func (a *PartnersAPIService) SetPartnerAdapterConnectionExecute(r ApiSetPartnerAdapterConnectionRequest) (*AdapterConnectionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *SetUserAdapterConnection200Response
+		localVarReturnValue  *AdapterConnectionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.SetPartnerAdapterConnection")
@@ -5798,24 +5803,24 @@ func (a *PartnersAPIService) SetPartnerAdapterConnectionExecute(r ApiSetPartnerA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerDataDatabase_0Request struct {
+type ApiSetPartnerDataDatabaseRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 	setPartnerDataDatabaseRequest *SetPartnerDataDatabaseRequest
 }
 
-func (r ApiSetPartnerDataDatabase_0Request) SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest SetPartnerDataDatabaseRequest) ApiSetPartnerDataDatabase_0Request {
+func (r ApiSetPartnerDataDatabaseRequest) SetPartnerDataDatabaseRequest(setPartnerDataDatabaseRequest SetPartnerDataDatabaseRequest) ApiSetPartnerDataDatabaseRequest {
 	r.setPartnerDataDatabaseRequest = &setPartnerDataDatabaseRequest
 	return r
 }
 
-func (r ApiSetPartnerDataDatabase_0Request) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (r ApiSetPartnerDataDatabaseRequest) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
 	return r.ApiService.SetPartnerDataDatabaseExecute(r)
 }
 
 /*
-SetPartnerDataDatabase_0 Keep the data of a partner's compositions in a Neon database of its own
+SetPartnerDataDatabase Keep the data of a partner's compositions in a Neon database of its own
 
 Points the partner at a Neon database of its own. From then on, what visitors leave in the compositions of
 the partner's managed users, and of the compositions made in the partner's own account (the votes, ratings,
@@ -5871,10 +5876,10 @@ checked and saved.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose database to set
- @return ApiSetPartnerDataDatabase_0Request
+ @return ApiSetPartnerDataDatabaseRequest
 */
-func (a *PartnersAPIService) SetPartnerDataDatabase(ctx context.Context, partnerId string) ApiSetPartnerDataDatabase_0Request {
-	return ApiSetPartnerDataDatabase_0Request{
+func (a *PartnersAPIService) SetPartnerDataDatabase(ctx context.Context, partnerId string) ApiSetPartnerDataDatabaseRequest {
+	return ApiSetPartnerDataDatabaseRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -5883,7 +5888,7 @@ func (a *PartnersAPIService) SetPartnerDataDatabase(ctx context.Context, partner
 
 // Execute executes the request
 //  @return PartnerDataDatabaseResponse
-func (a *PartnersAPIService) SetPartnerDataDatabaseExecute(r ApiSetPartnerDataDatabase_0Request) (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (a *PartnersAPIService) SetPartnerDataDatabaseExecute(r ApiSetPartnerDataDatabaseRequest) (*PartnerDataDatabaseResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -6049,24 +6054,24 @@ func (a *PartnersAPIService) SetPartnerDataDatabaseExecute(r ApiSetPartnerDataDa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerDesignDefaults_0Request struct {
+type ApiSetPartnerDesignDefaultsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 	setPartnerDesignDefaultsRequest *SetPartnerDesignDefaultsRequest
 }
 
-func (r ApiSetPartnerDesignDefaults_0Request) SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest SetPartnerDesignDefaultsRequest) ApiSetPartnerDesignDefaults_0Request {
+func (r ApiSetPartnerDesignDefaultsRequest) SetPartnerDesignDefaultsRequest(setPartnerDesignDefaultsRequest SetPartnerDesignDefaultsRequest) ApiSetPartnerDesignDefaultsRequest {
 	r.setPartnerDesignDefaultsRequest = &setPartnerDesignDefaultsRequest
 	return r
 }
 
-func (r ApiSetPartnerDesignDefaults_0Request) Execute() (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+func (r ApiSetPartnerDesignDefaultsRequest) Execute() (*DesignDefaultsResponse, *http.Response, error) {
 	return r.ApiService.SetPartnerDesignDefaultsExecute(r)
 }
 
 /*
-SetPartnerDesignDefaults_0 Set or clear partner-wide design defaults
+SetPartnerDesignDefaults Set or clear partner-wide design defaults
 
 Send `{ "design": { ... } }` or `{ "design": null }` to remove. New compositions merge this layer over the
 widget base and under each managed user's default and the request body.
@@ -6074,10 +6079,10 @@ widget base and under each managed user's default and the request body.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId
- @return ApiSetPartnerDesignDefaults_0Request
+ @return ApiSetPartnerDesignDefaultsRequest
 */
-func (a *PartnersAPIService) SetPartnerDesignDefaults(ctx context.Context, partnerId string) ApiSetPartnerDesignDefaults_0Request {
-	return ApiSetPartnerDesignDefaults_0Request{
+func (a *PartnersAPIService) SetPartnerDesignDefaults(ctx context.Context, partnerId string) ApiSetPartnerDesignDefaultsRequest {
+	return ApiSetPartnerDesignDefaultsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -6085,13 +6090,13 @@ func (a *PartnersAPIService) SetPartnerDesignDefaults(ctx context.Context, partn
 }
 
 // Execute executes the request
-//  @return GetPartnerDesignDefaults200Response
-func (a *PartnersAPIService) SetPartnerDesignDefaultsExecute(r ApiSetPartnerDesignDefaults_0Request) (*GetPartnerDesignDefaults200Response, *http.Response, error) {
+//  @return DesignDefaultsResponse
+func (a *PartnersAPIService) SetPartnerDesignDefaultsExecute(r ApiSetPartnerDesignDefaultsRequest) (*DesignDefaultsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GetPartnerDesignDefaults200Response
+		localVarReturnValue  *DesignDefaultsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PartnersAPIService.SetPartnerDesignDefaults")
@@ -6208,7 +6213,7 @@ func (a *PartnersAPIService) SetPartnerDesignDefaultsExecute(r ApiSetPartnerDesi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerPreset_0Request struct {
+type ApiSetPartnerPresetRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -6216,17 +6221,17 @@ type ApiSetPartnerPreset_0Request struct {
 	setPartnerPresetRequest *SetPartnerPresetRequest
 }
 
-func (r ApiSetPartnerPreset_0Request) SetPartnerPresetRequest(setPartnerPresetRequest SetPartnerPresetRequest) ApiSetPartnerPreset_0Request {
+func (r ApiSetPartnerPresetRequest) SetPartnerPresetRequest(setPartnerPresetRequest SetPartnerPresetRequest) ApiSetPartnerPresetRequest {
 	r.setPartnerPresetRequest = &setPartnerPresetRequest
 	return r
 }
 
-func (r ApiSetPartnerPreset_0Request) Execute() (*PartnerPresetResponse, *http.Response, error) {
+func (r ApiSetPartnerPresetRequest) Execute() (*PartnerPresetResponse, *http.Response, error) {
 	return r.ApiService.SetPartnerPresetExecute(r)
 }
 
 /*
-SetPartnerPreset_0 Make a widget a preset, or replace a preset
+SetPartnerPreset Make a widget a preset, or replace a preset
 
 Offers one of the partner's own widgets as a preset under `key`. If the partner already has a preset under
 that key it is replaced, so sending the same request twice is safe. Saving replaces the whole preset: a
@@ -6247,10 +6252,10 @@ Deleting the widget removes its preset.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose preset to set
  @param key The name your code uses for the preset
- @return ApiSetPartnerPreset_0Request
+ @return ApiSetPartnerPresetRequest
 */
-func (a *PartnersAPIService) SetPartnerPreset(ctx context.Context, partnerId string, key string) ApiSetPartnerPreset_0Request {
-	return ApiSetPartnerPreset_0Request{
+func (a *PartnersAPIService) SetPartnerPreset(ctx context.Context, partnerId string, key string) ApiSetPartnerPresetRequest {
+	return ApiSetPartnerPresetRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -6260,7 +6265,7 @@ func (a *PartnersAPIService) SetPartnerPreset(ctx context.Context, partnerId str
 
 // Execute executes the request
 //  @return PartnerPresetResponse
-func (a *PartnersAPIService) SetPartnerPresetExecute(r ApiSetPartnerPreset_0Request) (*PartnerPresetResponse, *http.Response, error) {
+func (a *PartnersAPIService) SetPartnerPresetExecute(r ApiSetPartnerPresetRequest) (*PartnerPresetResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -6394,29 +6399,29 @@ func (a *PartnersAPIService) SetPartnerPresetExecute(r ApiSetPartnerPreset_0Requ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerStorageDestination_0Request struct {
+type ApiSetPartnerStorageDestinationRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 	setPartnerStorageDestinationRequest *SetPartnerStorageDestinationRequest
 }
 
-func (r ApiSetPartnerStorageDestination_0Request) SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest SetPartnerStorageDestinationRequest) ApiSetPartnerStorageDestination_0Request {
+func (r ApiSetPartnerStorageDestinationRequest) SetPartnerStorageDestinationRequest(setPartnerStorageDestinationRequest SetPartnerStorageDestinationRequest) ApiSetPartnerStorageDestinationRequest {
 	r.setPartnerStorageDestinationRequest = &setPartnerStorageDestinationRequest
 	return r
 }
 
-func (r ApiSetPartnerStorageDestination_0Request) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (r ApiSetPartnerStorageDestinationRequest) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
 	return r.ApiService.SetPartnerStorageDestinationExecute(r)
 }
 
 /*
-SetPartnerStorageDestination_0 Set where a partner's uploaded files are stored
+SetPartnerStorageDestination Set where a partner's uploaded files are stored
 
 Points the partner at a bucket of its own on an S3-compatible service (Cloudflare R2, Amazon S3,
 Wasabi, MinIO and the like). From then on, every file the account that administers the
 partner stores is kept in that bucket instead of with Widgetic, whichever way it arrives: a file sent with
-`uploadsPost` (with an API key, an SDK token, an editor session or from the Widgetic website), a resumable
+`uploadFile` (with an API key, an SDK token, an editor session or from the Widgetic website), a resumable
 upload, the media library, and the files the agent tools and the MCP server save. It takes none of the
 account's storage allowance, and its `url` is served from `publicBaseUrl`. The chunks of a resumable
 upload wait in Widgetic's temporary staging area until it is completed and are removed then: the finished
@@ -6456,10 +6461,10 @@ is refused with 403 whether or not the partner exists. Widgetic administrators c
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose storage destination to set
- @return ApiSetPartnerStorageDestination_0Request
+ @return ApiSetPartnerStorageDestinationRequest
 */
-func (a *PartnersAPIService) SetPartnerStorageDestination(ctx context.Context, partnerId string) ApiSetPartnerStorageDestination_0Request {
-	return ApiSetPartnerStorageDestination_0Request{
+func (a *PartnersAPIService) SetPartnerStorageDestination(ctx context.Context, partnerId string) ApiSetPartnerStorageDestinationRequest {
+	return ApiSetPartnerStorageDestinationRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -6468,7 +6473,7 @@ func (a *PartnersAPIService) SetPartnerStorageDestination(ctx context.Context, p
 
 // Execute executes the request
 //  @return PartnerStorageDestinationResponse
-func (a *PartnersAPIService) SetPartnerStorageDestinationExecute(r ApiSetPartnerStorageDestination_0Request) (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (a *PartnersAPIService) SetPartnerStorageDestinationExecute(r ApiSetPartnerStorageDestinationRequest) (*PartnerStorageDestinationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -6623,7 +6628,7 @@ func (a *PartnersAPIService) SetPartnerStorageDestinationExecute(r ApiSetPartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiSetPartnerWorkflowPreset_0Request struct {
+type ApiSetPartnerWorkflowPresetRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -6631,17 +6636,17 @@ type ApiSetPartnerWorkflowPreset_0Request struct {
 	offerWorkflowPresetRequest *OfferWorkflowPresetRequest
 }
 
-func (r ApiSetPartnerWorkflowPreset_0Request) OfferWorkflowPresetRequest(offerWorkflowPresetRequest OfferWorkflowPresetRequest) ApiSetPartnerWorkflowPreset_0Request {
+func (r ApiSetPartnerWorkflowPresetRequest) OfferWorkflowPresetRequest(offerWorkflowPresetRequest OfferWorkflowPresetRequest) ApiSetPartnerWorkflowPresetRequest {
 	r.offerWorkflowPresetRequest = &offerWorkflowPresetRequest
 	return r
 }
 
-func (r ApiSetPartnerWorkflowPreset_0Request) Execute() (*SetPartnerWorkflowPreset200Response, *http.Response, error) {
+func (r ApiSetPartnerWorkflowPresetRequest) Execute() (*SetPartnerWorkflowPreset200Response, *http.Response, error) {
 	return r.ApiService.SetPartnerWorkflowPresetExecute(r)
 }
 
 /*
-SetPartnerWorkflowPreset_0 Offer a workflow as a place to start, or replace what a key offers
+SetPartnerWorkflowPreset Offer a workflow as a place to start, or replace what a key offers
 
 Offers one of the partner account's own published workflows to its managed users under `key`. If the partner already
 offers something under that key it is replaced, so sending the same request twice is safe. Saving replaces the whole
@@ -6671,10 +6676,10 @@ administrator, who offers the partner's workflow on its behalf.
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose starting point to set
  @param key The name your code and the picker use for the starting point
- @return ApiSetPartnerWorkflowPreset_0Request
+ @return ApiSetPartnerWorkflowPresetRequest
 */
-func (a *PartnersAPIService) SetPartnerWorkflowPreset(ctx context.Context, partnerId string, key string) ApiSetPartnerWorkflowPreset_0Request {
-	return ApiSetPartnerWorkflowPreset_0Request{
+func (a *PartnersAPIService) SetPartnerWorkflowPreset(ctx context.Context, partnerId string, key string) ApiSetPartnerWorkflowPresetRequest {
+	return ApiSetPartnerWorkflowPresetRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -6684,7 +6689,7 @@ func (a *PartnersAPIService) SetPartnerWorkflowPreset(ctx context.Context, partn
 
 // Execute executes the request
 //  @return SetPartnerWorkflowPreset200Response
-func (a *PartnersAPIService) SetPartnerWorkflowPresetExecute(r ApiSetPartnerWorkflowPreset_0Request) (*SetPartnerWorkflowPreset200Response, *http.Response, error) {
+func (a *PartnersAPIService) SetPartnerWorkflowPresetExecute(r ApiSetPartnerWorkflowPresetRequest) (*SetPartnerWorkflowPreset200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -6840,7 +6845,7 @@ func (a *PartnersAPIService) SetPartnerWorkflowPresetExecute(r ApiSetPartnerWork
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdatePartnerEntryContextSigning_0Request struct {
+type ApiUpdatePartnerEntryContextSigningRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -6848,23 +6853,23 @@ type ApiUpdatePartnerEntryContextSigning_0Request struct {
 	idempotencyKey *string
 }
 
-func (r ApiUpdatePartnerEntryContextSigning_0Request) UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest UpdatePartnerEntryContextSigningRequest) ApiUpdatePartnerEntryContextSigning_0Request {
+func (r ApiUpdatePartnerEntryContextSigningRequest) UpdatePartnerEntryContextSigningRequest(updatePartnerEntryContextSigningRequest UpdatePartnerEntryContextSigningRequest) ApiUpdatePartnerEntryContextSigningRequest {
 	r.updatePartnerEntryContextSigningRequest = &updatePartnerEntryContextSigningRequest
 	return r
 }
 
 // Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdatePartnerEntryContextSigning_0Request) IdempotencyKey(idempotencyKey string) ApiUpdatePartnerEntryContextSigning_0Request {
+func (r ApiUpdatePartnerEntryContextSigningRequest) IdempotencyKey(idempotencyKey string) ApiUpdatePartnerEntryContextSigningRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiUpdatePartnerEntryContextSigning_0Request) Execute() (*PartnerEntryContextSigningResponse, *http.Response, error) {
+func (r ApiUpdatePartnerEntryContextSigningRequest) Execute() (*PartnerEntryContextSigningResponse, *http.Response, error) {
 	return r.ApiService.UpdatePartnerEntryContextSigningExecute(r)
 }
 
 /*
-UpdatePartnerEntryContextSigning_0 Require a signed context, or stop requiring it
+UpdatePartnerEntryContextSigning Require a signed context, or stop requiring it
 
 Chooses what the gateway does with an entry whose `context` carries no valid signature.
 
@@ -6884,10 +6889,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose context signing to change
- @return ApiUpdatePartnerEntryContextSigning_0Request
+ @return ApiUpdatePartnerEntryContextSigningRequest
 */
-func (a *PartnersAPIService) UpdatePartnerEntryContextSigning(ctx context.Context, partnerId string) ApiUpdatePartnerEntryContextSigning_0Request {
-	return ApiUpdatePartnerEntryContextSigning_0Request{
+func (a *PartnersAPIService) UpdatePartnerEntryContextSigning(ctx context.Context, partnerId string) ApiUpdatePartnerEntryContextSigningRequest {
+	return ApiUpdatePartnerEntryContextSigningRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -6896,7 +6901,7 @@ func (a *PartnersAPIService) UpdatePartnerEntryContextSigning(ctx context.Contex
 
 // Execute executes the request
 //  @return PartnerEntryContextSigningResponse
-func (a *PartnersAPIService) UpdatePartnerEntryContextSigningExecute(r ApiUpdatePartnerEntryContextSigning_0Request) (*PartnerEntryContextSigningResponse, *http.Response, error) {
+func (a *PartnersAPIService) UpdatePartnerEntryContextSigningExecute(r ApiUpdatePartnerEntryContextSigningRequest) (*PartnerEntryContextSigningResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -7054,7 +7059,7 @@ func (a *PartnersAPIService) UpdatePartnerEntryContextSigningExecute(r ApiUpdate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdatePartnerNotificationSettings_0Request struct {
+type ApiUpdatePartnerNotificationSettingsRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
@@ -7062,23 +7067,23 @@ type ApiUpdatePartnerNotificationSettings_0Request struct {
 	idempotencyKey *string
 }
 
-func (r ApiUpdatePartnerNotificationSettings_0Request) UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest UpdatePartnerNotificationSettingsRequest) ApiUpdatePartnerNotificationSettings_0Request {
+func (r ApiUpdatePartnerNotificationSettingsRequest) UpdatePartnerNotificationSettingsRequest(updatePartnerNotificationSettingsRequest UpdatePartnerNotificationSettingsRequest) ApiUpdatePartnerNotificationSettingsRequest {
 	r.updatePartnerNotificationSettingsRequest = &updatePartnerNotificationSettingsRequest
 	return r
 }
 
 // Optional: without it the call is carried out every time it is sent. A key of your own that names this one request; a UUID is ideal. It is 8 to 50 characters of letters, digits, &#x60;-&#x60; and &#x60;_&#x60;. Send the same key again when you retry (after a timeout, a dropped connection or a &#x60;5xx&#x60;) and the call is carried out once: the retry gets the first answer back, marked &#x60;X-Idempotency-Cached: true&#x60;. The same key with a different body is refused with &#x60;422&#x60;, and a retry that arrives while the first call is still running with &#x60;409&#x60; (see &#x60;Retry-After&#x60;).
-func (r ApiUpdatePartnerNotificationSettings_0Request) IdempotencyKey(idempotencyKey string) ApiUpdatePartnerNotificationSettings_0Request {
+func (r ApiUpdatePartnerNotificationSettingsRequest) IdempotencyKey(idempotencyKey string) ApiUpdatePartnerNotificationSettingsRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
 }
 
-func (r ApiUpdatePartnerNotificationSettings_0Request) Execute() (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
+func (r ApiUpdatePartnerNotificationSettingsRequest) Execute() (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
 	return r.ApiService.UpdatePartnerNotificationSettingsExecute(r)
 }
 
 /*
-UpdatePartnerNotificationSettings_0 Choose where your notifications go
+UpdatePartnerNotificationSettings Choose where your notifications go
 
 Changes who gets the emails, which events you want by email and by webhook, and the address of your webhook.
 A key you leave out of the body is left as it was; send only what changes.
@@ -7113,10 +7118,10 @@ The caller must be the person who administers the partner, or a Widgetic adminis
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose notification settings to change
- @return ApiUpdatePartnerNotificationSettings_0Request
+ @return ApiUpdatePartnerNotificationSettingsRequest
 */
-func (a *PartnersAPIService) UpdatePartnerNotificationSettings(ctx context.Context, partnerId string) ApiUpdatePartnerNotificationSettings_0Request {
-	return ApiUpdatePartnerNotificationSettings_0Request{
+func (a *PartnersAPIService) UpdatePartnerNotificationSettings(ctx context.Context, partnerId string) ApiUpdatePartnerNotificationSettingsRequest {
+	return ApiUpdatePartnerNotificationSettingsRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -7125,7 +7130,7 @@ func (a *PartnersAPIService) UpdatePartnerNotificationSettings(ctx context.Conte
 
 // Execute executes the request
 //  @return PartnerNotificationSettingsChangeResponse
-func (a *PartnersAPIService) UpdatePartnerNotificationSettingsExecute(r ApiUpdatePartnerNotificationSettings_0Request) (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
+func (a *PartnersAPIService) UpdatePartnerNotificationSettingsExecute(r ApiUpdatePartnerNotificationSettingsRequest) (*PartnerNotificationSettingsChangeResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -7272,18 +7277,18 @@ func (a *PartnersAPIService) UpdatePartnerNotificationSettingsExecute(r ApiUpdat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiVerifyPartnerDataDatabase_0Request struct {
+type ApiVerifyPartnerDataDatabaseRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiVerifyPartnerDataDatabase_0Request) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (r ApiVerifyPartnerDataDatabaseRequest) Execute() (*PartnerDataDatabaseResponse, *http.Response, error) {
 	return r.ApiService.VerifyPartnerDataDatabaseExecute(r)
 }
 
 /*
-VerifyPartnerDataDatabase_0 Check that a partner's own database still works
+VerifyPartnerDataDatabase Check that a partner's own database still works
 
 Runs the same check as `setPartnerDataDatabase` against the database already saved: a schema is made in it, a
 table created, a row written and read back, and the schema removed again. Use it after changing the role's
@@ -7302,10 +7307,10 @@ Widgetic administrator.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose database to check
- @return ApiVerifyPartnerDataDatabase_0Request
+ @return ApiVerifyPartnerDataDatabaseRequest
 */
-func (a *PartnersAPIService) VerifyPartnerDataDatabase(ctx context.Context, partnerId string) ApiVerifyPartnerDataDatabase_0Request {
-	return ApiVerifyPartnerDataDatabase_0Request{
+func (a *PartnersAPIService) VerifyPartnerDataDatabase(ctx context.Context, partnerId string) ApiVerifyPartnerDataDatabaseRequest {
+	return ApiVerifyPartnerDataDatabaseRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -7314,7 +7319,7 @@ func (a *PartnersAPIService) VerifyPartnerDataDatabase(ctx context.Context, part
 
 // Execute executes the request
 //  @return PartnerDataDatabaseResponse
-func (a *PartnersAPIService) VerifyPartnerDataDatabaseExecute(r ApiVerifyPartnerDataDatabase_0Request) (*PartnerDataDatabaseResponse, *http.Response, error) {
+func (a *PartnersAPIService) VerifyPartnerDataDatabaseExecute(r ApiVerifyPartnerDataDatabaseRequest) (*PartnerDataDatabaseResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -7453,18 +7458,18 @@ func (a *PartnersAPIService) VerifyPartnerDataDatabaseExecute(r ApiVerifyPartner
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiVerifyPartnerStorageDestination_0Request struct {
+type ApiVerifyPartnerStorageDestinationRequest struct {
 	ctx context.Context
 	ApiService *PartnersAPIService
 	partnerId string
 }
 
-func (r ApiVerifyPartnerStorageDestination_0Request) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (r ApiVerifyPartnerStorageDestinationRequest) Execute() (*PartnerStorageDestinationResponse, *http.Response, error) {
 	return r.ApiService.VerifyPartnerStorageDestinationExecute(r)
 }
 
 /*
-VerifyPartnerStorageDestination_0 Check that a partner's storage destination still works
+VerifyPartnerStorageDestination Check that a partner's storage destination still works
 
 Runs the same check as `setPartnerStorageDestination` against the destination already saved: a test
 file is written, read back from the public address and deleted. Use it after rotating a key or changing
@@ -7480,10 +7485,10 @@ The caller must be the person who administers the partner, or a Widgetic adminis
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param partnerId The partner whose storage destination to check
- @return ApiVerifyPartnerStorageDestination_0Request
+ @return ApiVerifyPartnerStorageDestinationRequest
 */
-func (a *PartnersAPIService) VerifyPartnerStorageDestination(ctx context.Context, partnerId string) ApiVerifyPartnerStorageDestination_0Request {
-	return ApiVerifyPartnerStorageDestination_0Request{
+func (a *PartnersAPIService) VerifyPartnerStorageDestination(ctx context.Context, partnerId string) ApiVerifyPartnerStorageDestinationRequest {
+	return ApiVerifyPartnerStorageDestinationRequest{
 		ApiService: a,
 		ctx: ctx,
 		partnerId: partnerId,
@@ -7492,7 +7497,7 @@ func (a *PartnersAPIService) VerifyPartnerStorageDestination(ctx context.Context
 
 // Execute executes the request
 //  @return PartnerStorageDestinationResponse
-func (a *PartnersAPIService) VerifyPartnerStorageDestinationExecute(r ApiVerifyPartnerStorageDestination_0Request) (*PartnerStorageDestinationResponse, *http.Response, error) {
+func (a *PartnersAPIService) VerifyPartnerStorageDestinationExecute(r ApiVerifyPartnerStorageDestinationRequest) (*PartnerStorageDestinationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}

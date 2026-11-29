@@ -22,13 +22,11 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test BrandKitAPIService DeleteBrandKitAsset", func(t *testing.T) {
+	t.Run("Test BrandKitAPIService DeleteBrandKit", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var assetId string
-
-		resp, httpRes, err := apiClient.BrandKitAPI.DeleteBrandKitAsset_0(context.Background(), assetId).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.DeleteBrandKit(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,11 +34,13 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BrandKitAPIService DeleteBrandKit", func(t *testing.T) {
+	t.Run("Test BrandKitAPIService DeleteBrandKitAsset", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.BrandKitAPI.DeleteBrandKit_0(context.Background()).Execute()
+		var assetId string
+
+		resp, httpRes, err := apiClient.BrandKitAPI.DeleteBrandKitAsset(context.Background(), assetId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -52,7 +52,19 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.BrandKitAPI.GetBrandKit_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.GetBrandKit(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BrandKitAPIService PatchBrandKit", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BrandKitAPI.PatchBrandKit(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -66,19 +78,7 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 		var assetId string
 
-		resp, httpRes, err := apiClient.BrandKitAPI.PatchBrandKitAsset_0(context.Background(), assetId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test BrandKitAPIService PatchBrandKit", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.BrandKitAPI.PatchBrandKit_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.PatchBrandKitAsset(context.Background(), assetId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -90,7 +90,7 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.BrandKitAPI.PostBrandKitFont_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.PostBrandKitFont(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -102,7 +102,7 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.BrandKitAPI.PostBrandKitIcon_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.PostBrandKitIcon(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -114,7 +114,7 @@ func Test_widgetic_BrandKitAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.BrandKitAPI.PutBrandKit_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.BrandKitAPI.PutBrandKit(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

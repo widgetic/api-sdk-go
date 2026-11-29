@@ -24,23 +24,23 @@ import (
 // CanvasesAPIService CanvasesAPI service
 type CanvasesAPIService service
 
-type ApiCreateCanvas_0Request struct {
+type ApiCreateCanvasRequest struct {
 	ctx context.Context
 	ApiService *CanvasesAPIService
 	createCanvasRequest *CreateCanvasRequest
 }
 
-func (r ApiCreateCanvas_0Request) CreateCanvasRequest(createCanvasRequest CreateCanvasRequest) ApiCreateCanvas_0Request {
+func (r ApiCreateCanvasRequest) CreateCanvasRequest(createCanvasRequest CreateCanvasRequest) ApiCreateCanvasRequest {
 	r.createCanvasRequest = &createCanvasRequest
 	return r
 }
 
-func (r ApiCreateCanvas_0Request) Execute() (*CanvasResponse, *http.Response, error) {
+func (r ApiCreateCanvasRequest) Execute() (*CanvasResponse, *http.Response, error) {
 	return r.ApiService.CreateCanvasExecute(r)
 }
 
 /*
-CreateCanvas_0 Create Canvas
+CreateCanvas Create Canvas
 
 Creates a new canvas with the specified properties.
 
@@ -53,10 +53,10 @@ session's managed user.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateCanvas_0Request
+ @return ApiCreateCanvasRequest
 */
-func (a *CanvasesAPIService) CreateCanvas(ctx context.Context) ApiCreateCanvas_0Request {
-	return ApiCreateCanvas_0Request{
+func (a *CanvasesAPIService) CreateCanvas(ctx context.Context) ApiCreateCanvasRequest {
+	return ApiCreateCanvasRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -64,7 +64,7 @@ func (a *CanvasesAPIService) CreateCanvas(ctx context.Context) ApiCreateCanvas_0
 
 // Execute executes the request
 //  @return CanvasResponse
-func (a *CanvasesAPIService) CreateCanvasExecute(r ApiCreateCanvas_0Request) (*CanvasResponse, *http.Response, error) {
+func (a *CanvasesAPIService) CreateCanvasExecute(r ApiCreateCanvasRequest) (*CanvasResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -185,18 +185,18 @@ func (a *CanvasesAPIService) CreateCanvasExecute(r ApiCreateCanvas_0Request) (*C
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteCanvas_0Request struct {
+type ApiDeleteCanvasRequest struct {
 	ctx context.Context
 	ApiService *CanvasesAPIService
 	id string
 }
 
-func (r ApiDeleteCanvas_0Request) Execute() (*CanvasResponse, *http.Response, error) {
+func (r ApiDeleteCanvasRequest) Execute() (*CanvasResponse, *http.Response, error) {
 	return r.ApiService.DeleteCanvasExecute(r)
 }
 
 /*
-DeleteCanvas_0 Delete Canvas
+DeleteCanvas Delete Canvas
 
 Deletes a canvas together with every widget on it.
 
@@ -207,10 +207,10 @@ and nothing is deleted. Delete such a canvas with your API key.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the canvas
- @return ApiDeleteCanvas_0Request
+ @return ApiDeleteCanvasRequest
 */
-func (a *CanvasesAPIService) DeleteCanvas(ctx context.Context, id string) ApiDeleteCanvas_0Request {
-	return ApiDeleteCanvas_0Request{
+func (a *CanvasesAPIService) DeleteCanvas(ctx context.Context, id string) ApiDeleteCanvasRequest {
+	return ApiDeleteCanvasRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -219,7 +219,7 @@ func (a *CanvasesAPIService) DeleteCanvas(ctx context.Context, id string) ApiDel
 
 // Execute executes the request
 //  @return CanvasResponse
-func (a *CanvasesAPIService) DeleteCanvasExecute(r ApiDeleteCanvas_0Request) (*CanvasResponse, *http.Response, error) {
+func (a *CanvasesAPIService) DeleteCanvasExecute(r ApiDeleteCanvasRequest) (*CanvasResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -325,7 +325,7 @@ func (a *CanvasesAPIService) DeleteCanvasExecute(r ApiDeleteCanvas_0Request) (*C
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetAllCanvases_0Request struct {
+type ApiGetAllCanvasesRequest struct {
 	ctx context.Context
 	ApiService *CanvasesAPIService
 	page *int32
@@ -340,65 +340,65 @@ type ApiGetAllCanvases_0Request struct {
 }
 
 // Page number for pagination
-func (r ApiGetAllCanvases_0Request) Page(page int32) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) Page(page int32) ApiGetAllCanvasesRequest {
 	r.page = &page
 	return r
 }
 
 // Number of items per page
-func (r ApiGetAllCanvases_0Request) Size(size int32) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) Size(size int32) ApiGetAllCanvasesRequest {
 	r.size = &size
 	return r
 }
 
 // Sort field and direction (e.g., \&quot;created_at:desc\&quot;)
-func (r ApiGetAllCanvases_0Request) Sort(sort string) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) Sort(sort string) ApiGetAllCanvasesRequest {
 	r.sort = &sort
 	return r
 }
 
 // Filter canvases created after the specified date (ISO 8601 format)
-func (r ApiGetAllCanvases_0Request) CreatedAfter(createdAfter time.Time) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) CreatedAfter(createdAfter time.Time) ApiGetAllCanvasesRequest {
 	r.createdAfter = &createdAfter
 	return r
 }
 
 // Filter canvases created before the specified date (ISO 8601 format)
-func (r ApiGetAllCanvases_0Request) CreatedBefore(createdBefore time.Time) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) CreatedBefore(createdBefore time.Time) ApiGetAllCanvasesRequest {
 	r.createdBefore = &createdBefore
 	return r
 }
 
 // Filter canvases updated after the specified date (ISO 8601 format)
-func (r ApiGetAllCanvases_0Request) UpdatedAfter(updatedAfter time.Time) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) UpdatedAfter(updatedAfter time.Time) ApiGetAllCanvasesRequest {
 	r.updatedAfter = &updatedAfter
 	return r
 }
 
 // Filter canvases updated before the specified date (ISO 8601 format)
-func (r ApiGetAllCanvases_0Request) UpdatedBefore(updatedBefore time.Time) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) UpdatedBefore(updatedBefore time.Time) ApiGetAllCanvasesRequest {
 	r.updatedBefore = &updatedBefore
 	return r
 }
 
 // List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
-func (r ApiGetAllCanvases_0Request) ManagedUserId(managedUserId string) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) ManagedUserId(managedUserId string) ApiGetAllCanvasesRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
 // List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
-func (r ApiGetAllCanvases_0Request) ManagedUserExternalId(managedUserExternalId string) ApiGetAllCanvases_0Request {
+func (r ApiGetAllCanvasesRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetAllCanvasesRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
 }
 
-func (r ApiGetAllCanvases_0Request) Execute() (*GetAllCanvasesResponse, *http.Response, error) {
+func (r ApiGetAllCanvasesRequest) Execute() (*GetAllCanvasesResponse, *http.Response, error) {
 	return r.ApiService.GetAllCanvasesExecute(r)
 }
 
 /*
-GetAllCanvases_0 Get All Canvases
+GetAllCanvases Get All Canvases
 
 Retrieves all canvases with pagination support and filtering options.
 
@@ -410,10 +410,10 @@ managed user's.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetAllCanvases_0Request
+ @return ApiGetAllCanvasesRequest
 */
-func (a *CanvasesAPIService) GetAllCanvases(ctx context.Context) ApiGetAllCanvases_0Request {
-	return ApiGetAllCanvases_0Request{
+func (a *CanvasesAPIService) GetAllCanvases(ctx context.Context) ApiGetAllCanvasesRequest {
+	return ApiGetAllCanvasesRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -421,7 +421,7 @@ func (a *CanvasesAPIService) GetAllCanvases(ctx context.Context) ApiGetAllCanvas
 
 // Execute executes the request
 //  @return GetAllCanvasesResponse
-func (a *CanvasesAPIService) GetAllCanvasesExecute(r ApiGetAllCanvases_0Request) (*GetAllCanvasesResponse, *http.Response, error) {
+func (a *CanvasesAPIService) GetAllCanvasesExecute(r ApiGetAllCanvasesRequest) (*GetAllCanvasesResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -562,27 +562,27 @@ func (a *CanvasesAPIService) GetAllCanvasesExecute(r ApiGetAllCanvases_0Request)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetCanvas_0Request struct {
+type ApiGetCanvasRequest struct {
 	ctx context.Context
 	ApiService *CanvasesAPIService
 	id string
 }
 
-func (r ApiGetCanvas_0Request) Execute() (*CanvasResponse, *http.Response, error) {
+func (r ApiGetCanvasRequest) Execute() (*CanvasResponse, *http.Response, error) {
 	return r.ApiService.GetCanvasExecute(r)
 }
 
 /*
-GetCanvas_0 Get Canvas
+GetCanvas Get Canvas
 
 Retrieves a specific canvas by ID.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the canvas
- @return ApiGetCanvas_0Request
+ @return ApiGetCanvasRequest
 */
-func (a *CanvasesAPIService) GetCanvas(ctx context.Context, id string) ApiGetCanvas_0Request {
-	return ApiGetCanvas_0Request{
+func (a *CanvasesAPIService) GetCanvas(ctx context.Context, id string) ApiGetCanvasRequest {
+	return ApiGetCanvasRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -591,7 +591,7 @@ func (a *CanvasesAPIService) GetCanvas(ctx context.Context, id string) ApiGetCan
 
 // Execute executes the request
 //  @return CanvasResponse
-func (a *CanvasesAPIService) GetCanvasExecute(r ApiGetCanvas_0Request) (*CanvasResponse, *http.Response, error) {
+func (a *CanvasesAPIService) GetCanvasExecute(r ApiGetCanvasRequest) (*CanvasResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -686,33 +686,33 @@ func (a *CanvasesAPIService) GetCanvasExecute(r ApiGetCanvas_0Request) (*CanvasR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdateCanvas_0Request struct {
+type ApiUpdateCanvasRequest struct {
 	ctx context.Context
 	ApiService *CanvasesAPIService
 	id string
 	updateCanvasRequest *UpdateCanvasRequest
 }
 
-func (r ApiUpdateCanvas_0Request) UpdateCanvasRequest(updateCanvasRequest UpdateCanvasRequest) ApiUpdateCanvas_0Request {
+func (r ApiUpdateCanvasRequest) UpdateCanvasRequest(updateCanvasRequest UpdateCanvasRequest) ApiUpdateCanvasRequest {
 	r.updateCanvasRequest = &updateCanvasRequest
 	return r
 }
 
-func (r ApiUpdateCanvas_0Request) Execute() (*CanvasResponse, *http.Response, error) {
+func (r ApiUpdateCanvasRequest) Execute() (*CanvasResponse, *http.Response, error) {
 	return r.ApiService.UpdateCanvasExecute(r)
 }
 
 /*
-UpdateCanvas_0 Update Canvas
+UpdateCanvas Update Canvas
 
 Updates an existing canvas with the specified properties.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the canvas to update
- @return ApiUpdateCanvas_0Request
+ @return ApiUpdateCanvasRequest
 */
-func (a *CanvasesAPIService) UpdateCanvas(ctx context.Context, id string) ApiUpdateCanvas_0Request {
-	return ApiUpdateCanvas_0Request{
+func (a *CanvasesAPIService) UpdateCanvas(ctx context.Context, id string) ApiUpdateCanvasRequest {
+	return ApiUpdateCanvasRequest{
 		ApiService: a,
 		ctx: ctx,
 		id: id,
@@ -721,7 +721,7 @@ func (a *CanvasesAPIService) UpdateCanvas(ctx context.Context, id string) ApiUpd
 
 // Execute executes the request
 //  @return CanvasResponse
-func (a *CanvasesAPIService) UpdateCanvasExecute(r ApiUpdateCanvas_0Request) (*CanvasResponse, *http.Response, error) {
+func (a *CanvasesAPIService) UpdateCanvasExecute(r ApiUpdateCanvasRequest) (*CanvasResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}

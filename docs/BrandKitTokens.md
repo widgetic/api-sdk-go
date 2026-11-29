@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Colors** | [**[]BrandColor**](BrandColor.md) |  | 
 **Fonts** | [**BrandKitTokensFonts**](BrandKitTokensFonts.md) |  | 
+**TextStyles** | Pointer to [**[]BrandTextStyle**](BrandTextStyle.md) | The owner&#39;s text styles (family, weight and size). When there are some, they are what every widget made with the kit is told about type and the fonts by role are not used; with none, the fonts by role apply. A font file that is deleted takes the text styles made from it with it. Left out when the kit has none. | [optional] 
 **Spacing** | [**BrandSpacing**](BrandSpacing.md) |  | 
 **Instructions** | Pointer to **string** | The kit owner&#39;s own style notes, taken into account in every widget made with the kit, for example \&quot;Use the dark color as the background always and the light color for titles\&quot;. They are about how a widget looks and never about what it holds, and what a request names itself wins over them. Left out, Widgetic&#39;s default note applies (\&quot;Widget backgrounds to be white whenever possible.\&quot;); an empty string means none. | [optional] 
 
@@ -67,6 +68,31 @@ and a boolean to check if the value has been set.
 
 SetFonts sets Fonts field to given value.
 
+
+### GetTextStyles
+
+`func (o *BrandKitTokens) GetTextStyles() []BrandTextStyle`
+
+GetTextStyles returns the TextStyles field if non-nil, zero value otherwise.
+
+### GetTextStylesOk
+
+`func (o *BrandKitTokens) GetTextStylesOk() (*[]BrandTextStyle, bool)`
+
+GetTextStylesOk returns a tuple with the TextStyles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTextStyles
+
+`func (o *BrandKitTokens) SetTextStyles(v []BrandTextStyle)`
+
+SetTextStyles sets TextStyles field to given value.
+
+### HasTextStyles
+
+`func (o *BrandKitTokens) HasTextStyles() bool`
+
+HasTextStyles returns a boolean if a field has been set.
 
 ### GetSpacing
 

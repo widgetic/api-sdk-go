@@ -30,7 +30,22 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 		var adapterId string
 		var operation string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.CallPublicCompositionAdapter_0(context.Background(), compositionId, adapterId, operation).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.CallPublicCompositionAdapter(context.Background(), compositionId, adapterId, operation).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PublicEmbedAPIService ClearPublicCompositionEntries", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var compositionId string
+		var table string
+
+		resp, httpRes, err := apiClient.PublicEmbedAPI.ClearPublicCompositionEntries(context.Background(), compositionId, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -45,7 +60,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 		var compositionId string
 		var table string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.CreatePublicCompositionEntry_0(context.Background(), compositionId, table).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.CreatePublicCompositionEntry(context.Background(), compositionId, table).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,7 +74,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 		var compositionId string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicCompositionEmbed_0(context.Background(), compositionId).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicCompositionEmbed(context.Background(), compositionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -73,7 +88,21 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 		var compositionId string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicCompositionIframe_0(context.Background(), compositionId).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicCompositionIframe(context.Background(), compositionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PublicEmbedAPIService GetPublicWorkflow", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var workflowId string
+
+		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflow(context.Background(), workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -87,7 +116,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 		var workflowId string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflowFrame_0(context.Background(), workflowId).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflowFrame(context.Background(), workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -102,21 +131,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 		var workflowId string
 		var versionId string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflowVersion_0(context.Background(), workflowId, versionId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test PublicEmbedAPIService GetPublicWorkflow", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var workflowId string
-
-		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflow_0(context.Background(), workflowId).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.GetPublicWorkflowVersion(context.Background(), workflowId, versionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -128,7 +143,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.PostPublicCompositionEmbedStatus_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.PostPublicCompositionEmbedStatus(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -142,7 +157,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 		var workflowId string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.ReportPublicWorkflowEvents_0(context.Background(), workflowId).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.ReportPublicWorkflowEvents(context.Background(), workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -157,7 +172,7 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 		var compositionId string
 		var ticket string
 
-		resp, httpRes, err := apiClient.PublicEmbedAPI.UploadPublicCompositionAdapterFile_0(context.Background(), compositionId, ticket).Execute()
+		resp, httpRes, err := apiClient.PublicEmbedAPI.UploadPublicCompositionAdapterFile(context.Background(), compositionId, ticket).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

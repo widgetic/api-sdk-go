@@ -26,7 +26,7 @@ func Test_widgetic_CanvasesAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.CanvasesAPI.CreateCanvas_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.CanvasesAPI.CreateCanvas(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -40,7 +40,7 @@ func Test_widgetic_CanvasesAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CanvasesAPI.DeleteCanvas_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CanvasesAPI.DeleteCanvas(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -52,7 +52,7 @@ func Test_widgetic_CanvasesAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.CanvasesAPI.GetAllCanvases_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.CanvasesAPI.GetAllCanvases(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -66,7 +66,7 @@ func Test_widgetic_CanvasesAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CanvasesAPI.GetCanvas_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CanvasesAPI.GetCanvas(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -80,7 +80,7 @@ func Test_widgetic_CanvasesAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.CanvasesAPI.UpdateCanvas_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.CanvasesAPI.UpdateCanvas(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

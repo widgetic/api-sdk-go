@@ -28,7 +28,7 @@ func Test_widgetic_WidgetsAPIService(t *testing.T) {
 
 		var id string
 
-		resp, httpRes, err := apiClient.WidgetsAPI.CreateCompositionFromWidget_0(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.WidgetsAPI.CreateCompositionFromWidget(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -40,19 +40,7 @@ func Test_widgetic_WidgetsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.WidgetsAPI.CreateWidget_0(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WidgetsAPIService GetWidgetsBatch", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.WidgetsAPI.GetWidgetsBatch_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.WidgetsAPI.CreateWidget(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -64,7 +52,19 @@ func Test_widgetic_WidgetsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.WidgetsAPI.GetWidgets_0(context.Background()).Execute()
+		resp, httpRes, err := apiClient.WidgetsAPI.GetWidgets(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WidgetsAPIService GetWidgetsBatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.WidgetsAPI.GetWidgetsBatch(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

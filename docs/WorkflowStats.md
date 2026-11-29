@@ -11,7 +11,8 @@ Name | Type | Description | Notes
 **Started** | Pointer to **NullableInt32** | Visitors who started the workflow in the range; null when all versions are counted. | [optional] 
 **Nodes** | [**[]WorkflowCounter**](WorkflowCounter.md) | Visitors who reached each block. | 
 **Edges** | [**[]WorkflowCounter**](WorkflowCounter.md) | Visitors who took each connection. | 
-**Failed** | [**[]WorkflowCounter**](WorkflowCounter.md) | Times moving on to a block failed (it did not load in time) and the visitor stayed. | 
+**Failed** | [**[]WorkflowCounter**](WorkflowCounter.md) | Times moving on to a block failed and the visitor stayed, whatever the reason: every failure is counted here, including the ones whose browser did not say why. A try is counted, not a visitor: a step is tried once more after 30 seconds, so one visitor can count twice.  | 
+**FailedReasons** | Pointer to [**[]WorkflowFailureReasonCounter**](WorkflowFailureReasonCounter.md) | Why those failed, where the visitor&#39;s browser said why: one entry for each block and reason that has a count. The reasons of a block add up to at most its &#x60;failed&#x60; total, never more: a failure reported by an embed that does not say why (an older one) is in &#x60;failed&#x60; and in none of these, so a block whose reasons add up to less has some of unknown reason. Empty when no failure in the range had a reason. Sent by gateways that keep reasons; a client that reads a gateway without them treats a missing list as empty.  | [optional] 
 
 ## Methods
 
@@ -221,6 +222,31 @@ and a boolean to check if the value has been set.
 
 SetFailed sets Failed field to given value.
 
+
+### GetFailedReasons
+
+`func (o *WorkflowStats) GetFailedReasons() []WorkflowFailureReasonCounter`
+
+GetFailedReasons returns the FailedReasons field if non-nil, zero value otherwise.
+
+### GetFailedReasonsOk
+
+`func (o *WorkflowStats) GetFailedReasonsOk() (*[]WorkflowFailureReasonCounter, bool)`
+
+GetFailedReasonsOk returns a tuple with the FailedReasons field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailedReasons
+
+`func (o *WorkflowStats) SetFailedReasons(v []WorkflowFailureReasonCounter)`
+
+SetFailedReasons sets FailedReasons field to given value.
+
+### HasFailedReasons
+
+`func (o *WorkflowStats) HasFailedReasons() bool`
+
+HasFailedReasons returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

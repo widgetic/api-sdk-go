@@ -22,23 +22,31 @@ import (
 // TokensAPIService TokensAPI service
 type TokensAPIService service
 
-type ApiValidateToken_0Request struct {
+type ApiValidateTokenRequest struct {
 	ctx context.Context
 	ApiService *TokensAPIService
 }
 
-func (r ApiValidateToken_0Request) Execute() (*ValidateToken200Response, *http.Response, error) {
+func (r ApiValidateTokenRequest) Execute() (*ValidateToken200Response, *http.Response, error) {
 	return r.ApiService.ValidateTokenExecute(r)
 }
 
 /*
-ValidateToken_0 Validate current authentication token
+ValidateToken Validate current authentication token
+
+Describes the credential the request was made with: how it signs in (`tokenType`), what it may do (`scopes`), the
+account it belongs to (`userId`) and the workspace it works in (`workspace`). An API key works in the one workspace it
+was made for, whichever workspace its owner is looking at on widgetic.com; a signed-in session names none (`workspace`
+is null), and follows the workspace the person has chosen. A credential that belongs to the platform itself, and not to
+a customer's account, is held to no scope: it is answered with `tokenType` `service_key`, `scopes` `["*:*"]`, no `userId`
+and no `workspace`.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiValidateToken_0Request
+ @return ApiValidateTokenRequest
 */
-func (a *TokensAPIService) ValidateToken(ctx context.Context) ApiValidateToken_0Request {
-	return ApiValidateToken_0Request{
+func (a *TokensAPIService) ValidateToken(ctx context.Context) ApiValidateTokenRequest {
+	return ApiValidateTokenRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -46,7 +54,7 @@ func (a *TokensAPIService) ValidateToken(ctx context.Context) ApiValidateToken_0
 
 // Execute executes the request
 //  @return ValidateToken200Response
-func (a *TokensAPIService) ValidateTokenExecute(r ApiValidateToken_0Request) (*ValidateToken200Response, *http.Response, error) {
+func (a *TokensAPIService) ValidateTokenExecute(r ApiValidateTokenRequest) (*ValidateToken200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
