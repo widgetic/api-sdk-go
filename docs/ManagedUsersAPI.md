@@ -391,7 +391,7 @@ Name | Type | Description  | Notes
 
 ## GetAllManagedUsers
 
-> GetAllManagedUsers200Response GetAllManagedUsers(ctx).Page(page).Size(size).Sort(sort).Execute()
+> GetAllManagedUsers200Response GetAllManagedUsers(ctx).Page(page).Size(size).Sort(sort).Search(search).Cursor(cursor).Include(include).ExternalId(externalId).Execute()
 
 Get Managed Users
 
@@ -412,11 +412,15 @@ import (
 func main() {
 	page := int32(56) // int32 | Page number for pagination (optional) (default to 1)
 	size := int32(56) // int32 | Number of items per page (optional) (default to 10)
-	sort := "sort_example" // string | Sort field and direction, `<field>:<asc|desc>`. The field is `createdAt`, `updatedAt` or `externalId` (the snake_case spellings `created_at`, `updated_at` and `external_id` work too); `asc` or `desc` alone sorts by `createdAt`. Any other field is a 400. (optional) (default to "createdAt:desc")
+	sort := "sort_example" // string | Sort field and direction, `<field>:<asc|desc>`. The field is `createdAt`, `updatedAt`, `externalId` or `lastActivityAt` (the snake_case spellings `created_at`, `updated_at`, `external_id` and `last_activity_at` work too); `asc` or `desc` alone sorts by `createdAt`. Any other field is a 400. (optional) (default to "createdAt:desc")
+	search := "search_example" // string | Text the managed user's `externalId`, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. (optional)
+	cursor := "cursor_example" // string | Where the page before ended: the `nextCursor` that page answered. A request with a cursor returns the page that follows it and ignores `page`. The cursor is made for one `sort` and one `search`; use it with the same ones (a cursor made for another sort is a 400). (optional)
+	include := "include_example" // string | `counts` adds what each managed user has made (`counts`: widgets, compositions, workflows) to every row of the page. (optional)
+	externalId := "externalId_example" // string | Only the managed user registered with this `externalId`, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (`meta.total` is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetAllManagedUsers(context.Background()).Page(page).Size(size).Sort(sort).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetAllManagedUsers(context.Background()).Page(page).Size(size).Sort(sort).Search(search).Cursor(cursor).Include(include).ExternalId(externalId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetAllManagedUsers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -439,7 +443,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int32** | Page number for pagination | [default to 1]
  **size** | **int32** | Number of items per page | [default to 10]
- **sort** | **string** | Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. | [default to &quot;createdAt:desc&quot;]
+ **sort** | **string** | Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. | [default to &quot;createdAt:desc&quot;]
+ **search** | **string** | Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search. | 
+ **cursor** | **string** | Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400). | 
+ **include** | **string** | &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page. | 
+ **externalId** | **string** | Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. | 
 
 ### Return type
 
@@ -809,7 +817,7 @@ Name | Type | Description  | Notes
 
 ## GetManagedUsersByManagerId
 
-> GetManagedUsersByManagerIdResponse GetManagedUsersByManagerId(ctx, managerId).Page(page).Size(size).Sort(sort).Execute()
+> GetManagedUsersByManagerIdResponse GetManagedUsersByManagerId(ctx, managerId).Page(page).Size(size).Sort(sort).ExternalId(externalId).Execute()
 
 Get Managed Users By Manager
 
@@ -832,10 +840,11 @@ func main() {
 	page := int32(56) // int32 | Page number for pagination (optional) (default to 1)
 	size := int32(56) // int32 | Number of items per page (optional) (default to 10)
 	sort := "sort_example" // string | Sort field and direction, `<field>:<asc|desc>`. The field is `createdAt`, `updatedAt` or `externalId` (the snake_case spellings `created_at`, `updated_at` and `external_id` work too); `asc` or `desc` alone sorts by `createdAt`. Any other field is a 400. (optional) (default to "createdAt:desc")
+	externalId := "externalId_example" // string | Only the managed user registered with this `externalId`, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (`total` is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId(context.Background(), managerId).Page(page).Size(size).Sort(sort).Execute()
+	resp, r, err := apiClient.ManagedUsersAPI.GetManagedUsersByManagerId(context.Background(), managerId).Page(page).Size(size).Sort(sort).ExternalId(externalId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ManagedUsersAPI.GetManagedUsersByManagerId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -864,6 +873,7 @@ Name | Type | Description  | Notes
  **page** | **int32** | Page number for pagination | [default to 1]
  **size** | **int32** | Number of items per page | [default to 10]
  **sort** | **string** | Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400. | [default to &quot;createdAt:desc&quot;]
+ **externalId** | **string** | Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone. | 
 
 ### Return type
 

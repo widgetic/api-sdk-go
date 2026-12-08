@@ -24,8 +24,12 @@ var _ MappedNullable = &WorkflowDetail{}
 type WorkflowDetail struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
+	// The project the workflow is in. Who may open, change or delete the workflow is that project's access, and every composition it chains is in the same project. It is set when the workflow is made and never changes. 
+	ProjectId NullableString `json:"projectId"`
 	// The customer of a partner (a managed user) this workflow was made for, or null when it is its workspace's own. A customer's editor session lists and opens only the workflows filed under that customer; the partner's own account sees every customer's and tells them apart by this. It is set when the workflow is made and never changes. 
 	ManagedUserId NullableString `json:"managedUserId,omitempty"`
+	// Your own id for that customer (the `externalId` you registered it with), so a workflow can be matched to your own records without a second call. Only in the list of a partner's own workspace (`listWorkflows`); null for a workflow that is the workspace's own, and not part of the answer for one workflow. 
+	ManagedUserExternalId NullableString `json:"managedUserExternalId,omitempty"`
 	Status WorkflowStatus `json:"status"`
 	// Rises by one with every save. A save, a publish, a discard and a restore each name the revision they started from.
 	Revision int32 `json:"revision"`
@@ -60,10 +64,11 @@ type _WorkflowDetail WorkflowDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkflowDetail(id string, name string, status WorkflowStatus, revision int32, unpublishedChanges bool, compositionIds []string, blockCount int32, timezone string, runsCount int32, createdAt time.Time, updatedAt time.Time, graph WorkflowGraph, everPublished bool) *WorkflowDetail {
+func NewWorkflowDetail(id string, name string, projectId NullableString, status WorkflowStatus, revision int32, unpublishedChanges bool, compositionIds []string, blockCount int32, timezone string, runsCount int32, createdAt time.Time, updatedAt time.Time, graph WorkflowGraph, everPublished bool) *WorkflowDetail {
 	this := WorkflowDetail{}
 	this.Id = id
 	this.Name = name
+	this.ProjectId = projectId
 	this.Status = status
 	this.Revision = revision
 	this.UnpublishedChanges = unpublishedChanges
@@ -134,6 +139,32 @@ func (o *WorkflowDetail) SetName(v string) {
 	o.Name = v
 }
 
+// GetProjectId returns the ProjectId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *WorkflowDetail) GetProjectId() string {
+	if o == nil || o.ProjectId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowDetail) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// SetProjectId sets field value
+func (o *WorkflowDetail) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
+}
+
 // GetManagedUserId returns the ManagedUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkflowDetail) GetManagedUserId() string {
 	if o == nil || IsNil(o.ManagedUserId.Get()) {
@@ -174,6 +205,48 @@ func (o *WorkflowDetail) SetManagedUserIdNil() {
 // UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
 func (o *WorkflowDetail) UnsetManagedUserId() {
 	o.ManagedUserId.Unset()
+}
+
+// GetManagedUserExternalId returns the ManagedUserExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowDetail) GetManagedUserExternalId() string {
+	if o == nil || IsNil(o.ManagedUserExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ManagedUserExternalId.Get()
+}
+
+// GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowDetail) GetManagedUserExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagedUserExternalId.Get(), o.ManagedUserExternalId.IsSet()
+}
+
+// HasManagedUserExternalId returns a boolean if a field has been set.
+func (o *WorkflowDetail) HasManagedUserExternalId() bool {
+	if o != nil && o.ManagedUserExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagedUserExternalId gets a reference to the given NullableString and assigns it to the ManagedUserExternalId field.
+func (o *WorkflowDetail) SetManagedUserExternalId(v string) {
+	o.ManagedUserExternalId.Set(&v)
+}
+// SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+func (o *WorkflowDetail) SetManagedUserExternalIdNil() {
+	o.ManagedUserExternalId.Set(nil)
+}
+
+// UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
+func (o *WorkflowDetail) UnsetManagedUserExternalId() {
+	o.ManagedUserExternalId.Unset()
 }
 
 // GetStatus returns the Status field value
@@ -788,8 +861,12 @@ func (o WorkflowDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	toSerialize["projectId"] = o.ProjectId.Get()
 	if o.ManagedUserId.IsSet() {
 		toSerialize["managedUserId"] = o.ManagedUserId.Get()
+	}
+	if o.ManagedUserExternalId.IsSet() {
+		toSerialize["managedUserExternalId"] = o.ManagedUserExternalId.Get()
 	}
 	toSerialize["status"] = o.Status
 	toSerialize["revision"] = o.Revision
@@ -836,6 +913,7 @@ func (o *WorkflowDetail) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"name",
+		"projectId",
 		"status",
 		"revision",
 		"unpublishedChanges",

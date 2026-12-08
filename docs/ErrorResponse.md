@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Success** | **bool** | Always &#x60;false&#x60; on a failure. | 
-**Message** | **string** | The same text as &#x60;error.message&#x60;, for a caller that reads one line. | 
+**Message** | **string** | The same text as &#x60;error.message&#x60;, for a caller that reads one line. Written for a person and possibly translated: match on &#x60;error.code&#x60;, not on this text. | 
 **Error** | [**ErrorDetail**](ErrorDetail.md) |  | 
 
 ## Methods

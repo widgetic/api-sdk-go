@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PersistenceKey** | **string** | Key used for persistent storage and reference | 
 **CanvasContent** | Pointer to **map[string]interface{}** | JSON content of the canvas, containing layout and configuration | [optional] 
-**PrimaryWidgetId** | Pointer to **NullableString** | Optional primary widget id (usually set after widget create) | [optional] 
-**ManagedUserId** | Pointer to **NullableString** | Make the canvas for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. The tag is set here and does not change afterwards. | [optional] 
-**ManagedUserExternalId** | Pointer to **NullableString** | Make the canvas for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. | [optional] 
+**PrimaryWidgetId** | Pointer to **NullableString** | Optional. The widget the canvas is for. A canvas holds one widget, and making a widget on the canvas sets this by itself. | [optional] 
+**ManagedUserId** | Pointer to **NullableString** | Make the canvas for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. The tag is set here and does not change afterwards. | [optional] 
+**ManagedUserExternalId** | Pointer to **NullableString** | Make the canvas for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. | [optional] 
 **ProjectId** | Pointer to **NullableString** | Project this canvas belongs to. Empty canvases show on that project&#39;s list. | [optional] 
 
 ## Methods

@@ -36,6 +36,7 @@ type MyPartner struct {
 	SuspendedAt NullableTime `json:"suspendedAt"`
 	// The reason given when the partner was paused, as the partner is told it; null unless it is paused now
 	SuspensionReason NullableString `json:"suspensionReason"`
+	Partnership MyPartnership `json:"partnership"`
 	CreatedAt NullableTime `json:"createdAt,omitempty"`
 }
 
@@ -45,7 +46,7 @@ type _MyPartner MyPartner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMyPartner(id string, name string, status string, allowedDomains []string, platformDomain NullableString, suspendedAt NullableTime, suspensionReason NullableString) *MyPartner {
+func NewMyPartner(id string, name string, status string, allowedDomains []string, platformDomain NullableString, suspendedAt NullableTime, suspensionReason NullableString, partnership MyPartnership) *MyPartner {
 	this := MyPartner{}
 	this.Id = id
 	this.Name = name
@@ -54,6 +55,7 @@ func NewMyPartner(id string, name string, status string, allowedDomains []string
 	this.PlatformDomain = platformDomain
 	this.SuspendedAt = suspendedAt
 	this.SuspensionReason = suspensionReason
+	this.Partnership = partnership
 	return &this
 }
 
@@ -281,6 +283,30 @@ func (o *MyPartner) SetSuspensionReason(v string) {
 	o.SuspensionReason.Set(&v)
 }
 
+// GetPartnership returns the Partnership field value
+func (o *MyPartner) GetPartnership() MyPartnership {
+	if o == nil {
+		var ret MyPartnership
+		return ret
+	}
+
+	return o.Partnership
+}
+
+// GetPartnershipOk returns a tuple with the Partnership field value
+// and a boolean to check if the value has been set.
+func (o *MyPartner) GetPartnershipOk() (*MyPartnership, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Partnership, true
+}
+
+// SetPartnership sets field value
+func (o *MyPartner) SetPartnership(v MyPartnership) {
+	o.Partnership = v
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MyPartner) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt.Get()) {
@@ -343,6 +369,7 @@ func (o MyPartner) ToMap() (map[string]interface{}, error) {
 	toSerialize["platformDomain"] = o.PlatformDomain.Get()
 	toSerialize["suspendedAt"] = o.SuspendedAt.Get()
 	toSerialize["suspensionReason"] = o.SuspensionReason.Get()
+	toSerialize["partnership"] = o.Partnership
 	if o.CreatedAt.IsSet() {
 		toSerialize["createdAt"] = o.CreatedAt.Get()
 	}
@@ -361,6 +388,7 @@ func (o *MyPartner) UnmarshalJSON(data []byte) (err error) {
 		"platformDomain",
 		"suspendedAt",
 		"suspensionReason",
+		"partnership",
 	}
 
 	allProperties := make(map[string]interface{})

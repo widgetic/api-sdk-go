@@ -44,9 +44,10 @@ CreateCanvas Create Canvas
 
 Creates a new canvas with the specified properties.
 
-To make the canvas for one of your managed users, send `managedUserId` or `managedUserExternalId`. The canvas
-stays in your account and is yours to edit; the tag lets you list one user's canvases with `getAllCanvases`.
-The managed user must be yours and active: one that is not yours, or does not exist, is answered with 404 and
+To make the canvas for one of your managed users, send `managedUserId` or `managedUserExternalId`. Only a
+partner has managed users, so this needs an active partner API key. The canvas stays in your account and is
+yours to edit; the tag lets you list one user's canvases with `getAllCanvases`. The managed user must be
+yours and active: one that is not yours, or does not exist, is answered with 404 and
 `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`. The tag is set
 here and does not change afterwards. Called with an editor session, the canvas is always made for the
 session's managed user.
@@ -198,11 +199,11 @@ func (r ApiDeleteCanvasRequest) Execute() (*CanvasResponse, *http.Response, erro
 /*
 DeleteCanvas Delete Canvas
 
-Deletes a canvas together with every widget on it.
+Deletes a canvas together with its widget.
 
-Called with an editor session, only a canvas whose widgets were all made for the session's managed user can
-be deleted; one that also holds somebody else's widgets is refused with 409 and `CANVAS_HAS_OTHER_WIDGETS`,
-and nothing is deleted. Delete such a canvas with your API key.
+Called with an editor session, only a canvas whose widget was made for the session's managed user can be
+deleted; one that holds somebody else's widget is refused with 409 and `CANVAS_HAS_OTHER_WIDGETS`, and
+nothing is deleted. Delete such a canvas with your API key.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -381,13 +382,13 @@ func (r ApiGetAllCanvasesRequest) UpdatedBefore(updatedBefore time.Time) ApiGetA
 	return r
 }
 
-// List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
+// List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both.
 func (r ApiGetAllCanvasesRequest) ManagedUserId(managedUserId string) ApiGetAllCanvasesRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
-// List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
+// List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both.
 func (r ApiGetAllCanvasesRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetAllCanvasesRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
@@ -403,10 +404,10 @@ GetAllCanvases Get All Canvases
 Retrieves all canvases with pagination support and filtering options.
 
 Pass `managedUserId` (Widgetic's id for one of your managed users) or `managedUserExternalId` (your own
-identifier for the user) to list only the canvases made for that managed user. The canvases of your other
-managed users, and your own, are left out. A managed user that is not yours, or does not exist, is answered
-with 404 and `MANAGED_USER_NOT_FOUND`. Called with an editor session, the list is always the session's
-managed user's.
+identifier for the user) to list only the canvases made for that managed user. Only a partner has managed
+users, so this needs an active partner API key. The canvases of your other managed users, and your own, are
+left out. A managed user that is not yours, or does not exist, is answered with 404 and
+`MANAGED_USER_NOT_FOUND`. Called with an editor session, the list is always the session's managed user's.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

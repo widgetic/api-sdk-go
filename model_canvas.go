@@ -28,9 +28,7 @@ type Canvas struct {
 	PersistenceKey string `json:"persistenceKey"`
 	// JSON content of the canvas, containing layout and configuration
 	CanvasContent map[string]interface{} `json:"canvasContent,omitempty"`
-	// UUID of the user who created the canvas
-	CreatorId *string `json:"creatorId,omitempty"`
-	// Primary widget for My widgets list and canvas-only deep-link (Convert per shape may add secondary widgets on the same canvas)
+	// The widget on this canvas. A canvas holds one widget, so this is its id, or null while the canvas has none.
 	PrimaryWidgetId NullableString `json:"primaryWidgetId,omitempty"`
 	// The managed user the canvas was made for (Widgetic's id for the user); null for a canvas that is the account's own.
 	ManagedUserId NullableString `json:"managedUserId,omitempty"`
@@ -38,7 +36,6 @@ type Canvas struct {
 	CreatedAt time.Time `json:"createdAt"`
 	// Timestamp when the canvas was last updated
 	UpdatedAt time.Time `json:"updatedAt"`
-	ActiveOperation *CanvasActiveOperation `json:"activeOperation,omitempty"`
 }
 
 type _Canvas Canvas
@@ -142,38 +139,6 @@ func (o *Canvas) HasCanvasContent() bool {
 // SetCanvasContent gets a reference to the given map[string]interface{} and assigns it to the CanvasContent field.
 func (o *Canvas) SetCanvasContent(v map[string]interface{}) {
 	o.CanvasContent = v
-}
-
-// GetCreatorId returns the CreatorId field value if set, zero value otherwise.
-func (o *Canvas) GetCreatorId() string {
-	if o == nil || IsNil(o.CreatorId) {
-		var ret string
-		return ret
-	}
-	return *o.CreatorId
-}
-
-// GetCreatorIdOk returns a tuple with the CreatorId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Canvas) GetCreatorIdOk() (*string, bool) {
-	if o == nil || IsNil(o.CreatorId) {
-		return nil, false
-	}
-	return o.CreatorId, true
-}
-
-// HasCreatorId returns a boolean if a field has been set.
-func (o *Canvas) HasCreatorId() bool {
-	if o != nil && !IsNil(o.CreatorId) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatorId gets a reference to the given string and assigns it to the CreatorId field.
-func (o *Canvas) SetCreatorId(v string) {
-	o.CreatorId = &v
 }
 
 // GetPrimaryWidgetId returns the PrimaryWidgetId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -308,38 +273,6 @@ func (o *Canvas) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetActiveOperation returns the ActiveOperation field value if set, zero value otherwise.
-func (o *Canvas) GetActiveOperation() CanvasActiveOperation {
-	if o == nil || IsNil(o.ActiveOperation) {
-		var ret CanvasActiveOperation
-		return ret
-	}
-	return *o.ActiveOperation
-}
-
-// GetActiveOperationOk returns a tuple with the ActiveOperation field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Canvas) GetActiveOperationOk() (*CanvasActiveOperation, bool) {
-	if o == nil || IsNil(o.ActiveOperation) {
-		return nil, false
-	}
-	return o.ActiveOperation, true
-}
-
-// HasActiveOperation returns a boolean if a field has been set.
-func (o *Canvas) HasActiveOperation() bool {
-	if o != nil && !IsNil(o.ActiveOperation) {
-		return true
-	}
-
-	return false
-}
-
-// SetActiveOperation gets a reference to the given CanvasActiveOperation and assigns it to the ActiveOperation field.
-func (o *Canvas) SetActiveOperation(v CanvasActiveOperation) {
-	o.ActiveOperation = &v
-}
-
 func (o Canvas) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -355,9 +288,6 @@ func (o Canvas) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CanvasContent) {
 		toSerialize["canvasContent"] = o.CanvasContent
 	}
-	if !IsNil(o.CreatorId) {
-		toSerialize["creatorId"] = o.CreatorId
-	}
 	if o.PrimaryWidgetId.IsSet() {
 		toSerialize["primaryWidgetId"] = o.PrimaryWidgetId.Get()
 	}
@@ -366,9 +296,6 @@ func (o Canvas) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
-	if !IsNil(o.ActiveOperation) {
-		toSerialize["activeOperation"] = o.ActiveOperation
-	}
 	return toSerialize, nil
 }
 

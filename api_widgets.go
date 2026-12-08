@@ -54,7 +54,7 @@ managed user (when the widget is not already filed under one), and optional cont
 and locale. Every input is validated before a single insert; a failure never leaves a half-made composition.
 
 When the widget is already tagged with a managed user, you may omit `managedUserId`. When you send it, it
-must match that tag.
+must match that tag. Only a partner has managed users, so `managedUserId` needs an active partner API key.
 
 A widget that keeps what visitors send (a form, a vote, a rating) declares its tables in its own source
 (`src/lib/meta/database.json`); they are made for the composition here, in a schema of its own, as the widget
@@ -259,7 +259,8 @@ func (r ApiCreateWidgetRequest) Execute() (*CreateWidget201Response, *http.Respo
 CreateWidget Create Widget
 
 Creates a widget for your account: a named record with a type and some starting content, on a canvas of
-its own (or one of yours that you name). It costs no credits and has no code yet; the code is generated for
+its own (or on an empty canvas of yours that you name: a canvas holds one widget, and one that already has a
+widget is refused with 409 and `CANVAS_ALREADY_HAS_WIDGET`). It costs no credits and has no code yet; the code is generated for
 it afterwards. The new widget is yours, and you can list it with `getWidgets`. A widget is a draft until
 you say otherwise (`isDraft: false`).
 
@@ -268,7 +269,8 @@ If a step after the widget was saved does not go through, the widget is still cr
 
 A widget can be placed on one of your canvases (`canvasId`), in a project you can edit (`projectId`) or in a
 workspace where you may create widgets (`organizationId`). Naming anything you cannot use is refused
-with 403, and the answer is the same whether it exists or not.
+with 403, and the answer is the same whether it exists or not. Leave `projectId` out and a key or a connection that
+reaches exactly one project files the widget in that project.
 
 Every widget belongs to one workspace. It goes where its project is; with no project, in the workspace you
 name (`organizationId`); and when you name neither, in the workspace the call works in (the one your API key
@@ -276,11 +278,12 @@ or connection belongs to, or the one you last chose on widgetic.com). A project 
 the id of another is refused with 400. A person who belongs to no workspace yet is told so (403
 `NO_WORKSPACE`), and a call that acts for no person (an internal service) must name the workspace.
 
-To make the widget for one of your managed users, send `managedUserId` or `managedUserExternalId`. The widget
-stays in your account and is yours to edit; the tag lets you list one user's widgets with `getWidgets`. The
-managed user must be yours and active: one that is not yours, or does not exist, is answered with 404 and
-`MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`. The tag is set
-here and does not change afterwards.
+To make the widget for one of your managed users, send `managedUserId` or `managedUserExternalId`. Only a
+partner has managed users, so this needs an active partner API key. The widget stays in your account and is
+yours to edit; the tag lets you list one user's widgets with `getWidgets`. The managed user must be yours
+and active: one that is not yours, or does not exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`,
+and one that is switched off with 409 and `MANAGED_USER_INACTIVE`. The tag is set here and does not change
+afterwards.
 
 This call has a limit of its own: 120 per minute for each account (ask Widgetic if you need more). Past
 that the call is answered with 429 and a `Retry-After`. A widget has no database of its own: what the
@@ -470,19 +473,19 @@ func (r ApiGetWidgetsRequest) Size(size int32) ApiGetWidgetsRequest {
 	return r
 }
 
-// List only the widgets on this canvas. The list is returned whole.
+// Find the widget on this canvas. A canvas holds one widget, so the list has one widget, or none while the canvas is empty. The list is returned whole.
 func (r ApiGetWidgetsRequest) CanvasId(canvasId string) ApiGetWidgetsRequest {
 	r.canvasId = &canvasId
 	return r
 }
 
-// List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
+// List only the widgets made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both.
 func (r ApiGetWidgetsRequest) ManagedUserId(managedUserId string) ApiGetWidgetsRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
-// List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
+// List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both.
 func (r ApiGetWidgetsRequest) ManagedUserExternalId(managedUserExternalId string) ApiGetWidgetsRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
@@ -503,13 +506,14 @@ Pass `page` (counting from 1) and `size` (1 to 100, 20 when left out) to read th
 A page past the end is an empty list. Without `page` and `size` the call returns the whole list in one
 response, which only suits an account with a few widgets.
 
-Pass `canvasId` to list only the widgets on one of your canvases. That list is always returned whole,
-whatever `page` and `size` say.
+Pass `canvasId` to find the widget on one of your canvases. A canvas holds one widget, so that list has one
+widget, or none while the canvas is empty. It is always returned whole, whatever `page` and `size` say.
 
 Pass `managedUserId` (Widgetic's id for one of your managed users) or `managedUserExternalId` (your own
-identifier for the user) to list only the widgets made for that managed user. The widgets of your other
-managed users, and your own, are left out. It combines with `page`, `size` and `canvasId`. A managed user
-that is not yours, or does not exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`.
+identifier for the user) to list only the widgets made for that managed user. Only a partner has managed
+users, so this needs an active partner API key. The widgets of your other managed users, and your own, are
+left out. It combines with `page`, `size` and `canvasId`. A managed user that is not yours, or does not
+exist, is answered with 404 and `MANAGED_USER_NOT_FOUND`.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -773,6 +777,327 @@ func (a *WidgetsAPIService) GetWidgetsBatchExecute(r ApiGetWidgetsBatchRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRemoveWidgetManagedUserRequest struct {
+	ctx context.Context
+	ApiService *WidgetsAPIService
+	id string
+}
+
+func (r ApiRemoveWidgetManagedUserRequest) Execute() (*ManagedUserLabelResponse, *http.Response, error) {
+	return r.ApiService.RemoveWidgetManagedUserExecute(r)
+}
+
+/*
+RemoveWidgetManagedUser Take a Widget's Managed User Label Off
+
+Takes a widget off the managed user it is filed under, so it is your own again. Its canvas comes off the managed
+user with it. The compositions made from the widget keep the managed user each one is filed under. A widget that
+is filed under no one answers the same, so a retry is safe.
+
+Only the account that made the widget can do this (`404` for any other), and only with your own API key: a call
+made for one managed user (an editor session, or the `X-Managed-User-Id` header) is refused with `403`.
+The API key needs the `partner:write` and `content:write` scopes.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id Widget ID
+ @return ApiRemoveWidgetManagedUserRequest
+*/
+func (a *WidgetsAPIService) RemoveWidgetManagedUser(ctx context.Context, id string) ApiRemoveWidgetManagedUserRequest {
+	return ApiRemoveWidgetManagedUserRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserLabelResponse
+func (a *WidgetsAPIService) RemoveWidgetManagedUserExecute(r ApiRemoveWidgetManagedUserRequest) (*ManagedUserLabelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserLabelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WidgetsAPIService.RemoveWidgetManagedUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/widgets/{id}/managed-user"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiSetWidgetManagedUserRequest struct {
+	ctx context.Context
+	ApiService *WidgetsAPIService
+	id string
+	managedUserReference *ManagedUserReference
+}
+
+func (r ApiSetWidgetManagedUserRequest) ManagedUserReference(managedUserReference ManagedUserReference) ApiSetWidgetManagedUserRequest {
+	r.managedUserReference = &managedUserReference
+	return r
+}
+
+func (r ApiSetWidgetManagedUserRequest) Execute() (*ManagedUserLabelResponse, *http.Response, error) {
+	return r.ApiService.SetWidgetManagedUserExecute(r)
+}
+
+/*
+SetWidgetManagedUser Move a Widget to Another Managed User
+
+Files a widget you made under a managed user, or moves it to another one, after it was created. Name the managed
+user by Widgetic's id (`managedUserId`) or by your own identifier for the user (`managedUserExternalId`), never
+both. It must be one of your managed users, and switched on (`409 MANAGED_USER_INACTIVE` otherwise).
+
+The widget's canvas moves with it, because a widget made without a canvas of its own gets one filed under the same
+managed user. The compositions made from the widget do not move: each keeps the managed user it is filed under,
+so a widget can stay shared by compositions of several of your customers. Nothing else about the widget changes.
+Reports read who something is filed under when they are asked for, so the widget counts for its new managed user
+from then on. Sending the managed user it already has is not an error.
+
+Only the account that made the widget can do this (`404` for any other), and only with your own API key: a call
+made for one managed user (an editor session, or the `X-Managed-User-Id` header) is refused with `403`.
+The API key needs the `partner:write` and `content:write` scopes.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id Widget ID
+ @return ApiSetWidgetManagedUserRequest
+*/
+func (a *WidgetsAPIService) SetWidgetManagedUser(ctx context.Context, id string) ApiSetWidgetManagedUserRequest {
+	return ApiSetWidgetManagedUserRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserLabelResponse
+func (a *WidgetsAPIService) SetWidgetManagedUserExecute(r ApiSetWidgetManagedUserRequest) (*ManagedUserLabelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserLabelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WidgetsAPIService.SetWidgetManagedUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/widgets/{id}/managed-user"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.managedUserReference == nil {
+		return localVarReturnValue, nil, reportError("managedUserReference is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.managedUserReference
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

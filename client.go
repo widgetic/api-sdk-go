@@ -49,6 +49,8 @@ type APIClient struct {
 
 	// API Services
 
+	ABTestingAPI *ABTestingAPIService
+
 	BrandKitAPI *BrandKitAPIService
 
 	CanvasesAPI *CanvasesAPIService
@@ -72,6 +74,8 @@ type APIClient struct {
 	PublicEmbedAPI *PublicEmbedAPIService
 
 	TokensAPI *TokensAPIService
+
+	TranslationsAPI *TranslationsAPIService
 
 	UploadsAPI *UploadsAPIService
 
@@ -98,6 +102,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.ABTestingAPI = (*ABTestingAPIService)(&c.common)
 	c.BrandKitAPI = (*BrandKitAPIService)(&c.common)
 	c.CanvasesAPI = (*CanvasesAPIService)(&c.common)
 	c.CompositionsAPI = (*CompositionsAPIService)(&c.common)
@@ -110,6 +115,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.PartnersAPI = (*PartnersAPIService)(&c.common)
 	c.PublicEmbedAPI = (*PublicEmbedAPIService)(&c.common)
 	c.TokensAPI = (*TokensAPIService)(&c.common)
+	c.TranslationsAPI = (*TranslationsAPIService)(&c.common)
 	c.UploadsAPI = (*UploadsAPIService)(&c.common)
 	c.UsersAPI = (*UsersAPIService)(&c.common)
 	c.WidgetsAPI = (*WidgetsAPIService)(&c.common)

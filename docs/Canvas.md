@@ -7,12 +7,10 @@ Name | Type | Description | Notes
 **Id** | **string** | Unique identifier for the canvas | 
 **PersistenceKey** | **string** | Key used for persistent storage and reference | 
 **CanvasContent** | Pointer to **map[string]interface{}** | JSON content of the canvas, containing layout and configuration | [optional] 
-**CreatorId** | Pointer to **string** | UUID of the user who created the canvas | [optional] 
-**PrimaryWidgetId** | Pointer to **NullableString** | Primary widget for My widgets list and canvas-only deep-link (Convert per shape may add secondary widgets on the same canvas) | [optional] 
+**PrimaryWidgetId** | Pointer to **NullableString** | The widget on this canvas. A canvas holds one widget, so this is its id, or null while the canvas has none. | [optional] 
 **ManagedUserId** | Pointer to **NullableString** | The managed user the canvas was made for (Widgetic&#39;s id for the user); null for a canvas that is the account&#39;s own. | [optional] 
 **CreatedAt** | **time.Time** | Timestamp when the canvas was created | 
 **UpdatedAt** | **time.Time** | Timestamp when the canvas was last updated | 
-**ActiveOperation** | Pointer to [**CanvasActiveOperation**](CanvasActiveOperation.md) |  | [optional] 
 
 ## Methods
 
@@ -97,31 +95,6 @@ SetCanvasContent sets CanvasContent field to given value.
 `func (o *Canvas) HasCanvasContent() bool`
 
 HasCanvasContent returns a boolean if a field has been set.
-
-### GetCreatorId
-
-`func (o *Canvas) GetCreatorId() string`
-
-GetCreatorId returns the CreatorId field if non-nil, zero value otherwise.
-
-### GetCreatorIdOk
-
-`func (o *Canvas) GetCreatorIdOk() (*string, bool)`
-
-GetCreatorIdOk returns a tuple with the CreatorId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCreatorId
-
-`func (o *Canvas) SetCreatorId(v string)`
-
-SetCreatorId sets CreatorId field to given value.
-
-### HasCreatorId
-
-`func (o *Canvas) HasCreatorId() bool`
-
-HasCreatorId returns a boolean if a field has been set.
 
 ### GetPrimaryWidgetId
 
@@ -232,31 +205,6 @@ and a boolean to check if the value has been set.
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
-
-### GetActiveOperation
-
-`func (o *Canvas) GetActiveOperation() CanvasActiveOperation`
-
-GetActiveOperation returns the ActiveOperation field if non-nil, zero value otherwise.
-
-### GetActiveOperationOk
-
-`func (o *Canvas) GetActiveOperationOk() (*CanvasActiveOperation, bool)`
-
-GetActiveOperationOk returns a tuple with the ActiveOperation field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetActiveOperation
-
-`func (o *Canvas) SetActiveOperation(v CanvasActiveOperation)`
-
-SetActiveOperation sets ActiveOperation field to given value.
-
-### HasActiveOperation
-
-`func (o *Canvas) HasActiveOperation() bool`
-
-HasActiveOperation returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -26,6 +26,8 @@ type PartnerInvoice struct {
 	Number NullableString `json:"number,omitempty"`
 	// What the invoice is for
 	Description NullableString `json:"description,omitempty"`
+	// Which kind of invoice this is. `contract` is what the partner agreed to pay: one that is unpaid past its due day puts the partner in payment arrears. `extra_credits` is credits the partner chose to buy on top of the contract: nothing waits for it, and its credits are added when it is paid. Every invoice that does not say otherwise is a contract invoice. 
+	Purpose *string `json:"purpose,omitempty"`
 	// Total, in dollars. The price plus the tax (the same number as `total`)
 	Amount *float32 `json:"amount,omitempty"`
 	// The price, before tax, in dollars
@@ -232,6 +234,38 @@ func (o *PartnerInvoice) SetDescriptionNil() {
 // UnsetDescription ensures that no value is present for Description, not even an explicit nil
 func (o *PartnerInvoice) UnsetDescription() {
 	o.Description.Unset()
+}
+
+// GetPurpose returns the Purpose field value if set, zero value otherwise.
+func (o *PartnerInvoice) GetPurpose() string {
+	if o == nil || IsNil(o.Purpose) {
+		var ret string
+		return ret
+	}
+	return *o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PartnerInvoice) GetPurposeOk() (*string, bool) {
+	if o == nil || IsNil(o.Purpose) {
+		return nil, false
+	}
+	return o.Purpose, true
+}
+
+// HasPurpose returns a boolean if a field has been set.
+func (o *PartnerInvoice) HasPurpose() bool {
+	if o != nil && !IsNil(o.Purpose) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurpose gets a reference to the given string and assigns it to the Purpose field.
+func (o *PartnerInvoice) SetPurpose(v string) {
+	o.Purpose = &v
 }
 
 // GetAmount returns the Amount field value if set, zero value otherwise.
@@ -1036,6 +1070,9 @@ func (o PartnerInvoice) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
+	}
+	if !IsNil(o.Purpose) {
+		toSerialize["purpose"] = o.Purpose
 	}
 	if !IsNil(o.Amount) {
 		toSerialize["amount"] = o.Amount

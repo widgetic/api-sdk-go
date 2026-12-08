@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Design** | Pointer to **map[string]interface{}** |  | [optional] 
 **EmbedSettings** | Pointer to **map[string]interface{}** |  | [optional] 
 **Locale** | Pointer to **string** |  | [optional] 
-**ManagedUserId** | Pointer to **string** |  | [optional] 
+**ManagedUserId** | Pointer to **string** | The managed user the composition is made for (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Leave it out when the widget is already tagged with a managed user; when you send it, it must match that tag. | [optional] 
 
 ## Methods
 

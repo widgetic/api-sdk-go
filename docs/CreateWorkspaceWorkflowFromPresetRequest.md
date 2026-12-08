@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | **string** | The starting point, as &#x60;listWorkspaceWorkflowPresets&#x60; gives it. | 
 **Name** | Pointer to **NullableString** | The new workflow&#39;s name. The starting point&#39;s title when left out. | [optional] 
+**ProjectId** | Pointer to **NullableString** | The project the copies and the workflow are made in. You must be allowed to change it. | [optional] 
 
 ## Methods
 
@@ -81,6 +82,41 @@ HasName returns a boolean if a field has been set.
 `func (o *CreateWorkspaceWorkflowFromPresetRequest) UnsetName()`
 
 UnsetName ensures that no value is present for Name, not even an explicit nil
+### GetProjectId
+
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+### HasProjectId
+
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) HasProjectId() bool`
+
+HasProjectId returns a boolean if a field has been set.
+
+### SetProjectIdNil
+
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *CreateWorkspaceWorkflowFromPresetRequest) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

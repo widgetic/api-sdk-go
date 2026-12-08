@@ -21,7 +21,7 @@ var _ MappedNullable = &CheckCompositionAccessResponseData{}
 type CheckCompositionAccessResponseData struct {
 	// Whether the user can access the composition
 	CanAccess *bool `json:"canAccess,omitempty"`
-	// Reason for access decision
+	// Reason for access decision. `outside_scope` means the person may open the composition but this credential (an API key or an MCP connection given \"Selected projects\") does not cover its project. 
 	Reason *string `json:"reason,omitempty"`
 }
 

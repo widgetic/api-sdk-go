@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PersistenceKey** | Pointer to **string** | Updated key used for persistent storage and reference | [optional] 
 **CanvasContent** | Pointer to **map[string]interface{}** | Updated JSON content of the canvas | [optional] 
-**PrimaryWidgetId** | Pointer to **NullableString** | Primary widget for list/deep-link; omit to leave unchanged | [optional] 
+**PrimaryWidgetId** | Pointer to **NullableString** | The widget the canvas is for. A canvas holds one widget. Omit to leave unchanged. | [optional] 
 
 ## Methods
 

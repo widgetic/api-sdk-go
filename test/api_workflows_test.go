@@ -243,6 +243,21 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WorkflowsAPIService RemoveWorkspaceWorkflowManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var workspaceId string
+		var workflowId string
+
+		resp, httpRes, err := apiClient.WorkflowsAPI.RemoveWorkspaceWorkflowManagedUser(context.Background(), workspaceId, workflowId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WorkflowsAPIService RestoreWorkspaceWorkflowVersion", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -282,6 +297,21 @@ func Test_widgetic_WorkflowsAPIService(t *testing.T) {
 		var workflowId string
 
 		resp, httpRes, err := apiClient.WorkflowsAPI.SaveWorkspaceWorkflow(context.Background(), workspaceId, workflowId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WorkflowsAPIService SetWorkspaceWorkflowManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var workspaceId string
+		var workflowId string
+
+		resp, httpRes, err := apiClient.WorkflowsAPI.SetWorkspaceWorkflowManagedUser(context.Background(), workspaceId, workflowId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -19,7 +19,7 @@ import (
 // checks if the CreateWidgetRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CreateWidgetRequest{}
 
-// CreateWidgetRequest What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name one of yours). It has no database: what the visitors of a composition leave is kept in the tables of that composition. 
+// CreateWidgetRequest What a new widget starts from. Only the fields listed here are used. The widget is created without code: it is a record with a name, a type and some starting content, on a canvas (a new one, unless you name an empty one of yours: a canvas holds one widget). It has no database: what the visitors of a composition leave is kept in the tables of that composition. 
 type CreateWidgetRequest struct {
 	// Name of the widget.
 	Name string `json:"name"`
@@ -31,17 +31,15 @@ type CreateWidgetRequest struct {
 	IsPublic *bool `json:"isPublic,omitempty"`
 	// Whether the widget starts as a draft. A widget created without this is a draft.
 	IsDraft *bool `json:"isDraft,omitempty"`
-	// Put the widget on this existing canvas instead of a new one. You must own the canvas.
+	// Put the widget on this existing canvas instead of a new one. You must own the canvas, and it must have no widget yet: a canvas holds one widget, and one that already has a widget is refused with 409 (`CANVAS_ALREADY_HAS_WIDGET`).
 	CanvasId *string `json:"canvasId,omitempty"`
-	// Project to file the widget in. You must be able to edit the project.
+	// Project to file the widget in. You must be able to edit the project. Leave it out and a key, an MCP app or a CLI login given exactly one project (the session of a Shopify store has its store's) files the widget in that project. One given several projects and no `projectId` is refused (`PROJECT_REQUIRED`), and so is a `projectId` it does not cover (`API_KEY_PROJECT_SCOPE`, `PROJECT_OUT_OF_SCOPE`).
 	ProjectId *string `json:"projectId,omitempty"`
 	// The workspace the widget belongs to. You must be a member who may create widgets there. Leave it out and the widget goes where its project is, or, when it names no project, in the workspace your key, your connection or your workspace switcher is working in. Naming a project of one workspace and the id of another is refused (400).
 	OrganizationId *string `json:"organizationId,omitempty"`
-	// Always `organization`: every widget lives in a workspace, and there is no personal workspace any more. May be left out.
-	WorkspaceType *string `json:"workspaceType,omitempty"`
-	// Make the widget for one of your managed users, by Widgetic's id for the user. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The widget stays in your account; the tag lets you list one user's widgets and keeps it out of the others' lists. It is set here and does not change afterwards.
+	// Make the widget for one of your managed users, by Widgetic's id for the user. Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The widget stays in your account; the tag lets you list one user's widgets and keeps it out of the others' lists. It is set here and does not change afterwards.
 	ManagedUserId *string `json:"managedUserId,omitempty"`
-	// The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Send this or `managedUserId`, not both.
+	// The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Partners only. Send this or `managedUserId`, not both.
 	ManagedUserExternalId *string `json:"managedUserExternalId,omitempty"`
 }
 
@@ -307,38 +305,6 @@ func (o *CreateWidgetRequest) SetOrganizationId(v string) {
 	o.OrganizationId = &v
 }
 
-// GetWorkspaceType returns the WorkspaceType field value if set, zero value otherwise.
-func (o *CreateWidgetRequest) GetWorkspaceType() string {
-	if o == nil || IsNil(o.WorkspaceType) {
-		var ret string
-		return ret
-	}
-	return *o.WorkspaceType
-}
-
-// GetWorkspaceTypeOk returns a tuple with the WorkspaceType field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateWidgetRequest) GetWorkspaceTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.WorkspaceType) {
-		return nil, false
-	}
-	return o.WorkspaceType, true
-}
-
-// HasWorkspaceType returns a boolean if a field has been set.
-func (o *CreateWidgetRequest) HasWorkspaceType() bool {
-	if o != nil && !IsNil(o.WorkspaceType) {
-		return true
-	}
-
-	return false
-}
-
-// SetWorkspaceType gets a reference to the given string and assigns it to the WorkspaceType field.
-func (o *CreateWidgetRequest) SetWorkspaceType(v string) {
-	o.WorkspaceType = &v
-}
-
 // GetManagedUserId returns the ManagedUserId field value if set, zero value otherwise.
 func (o *CreateWidgetRequest) GetManagedUserId() string {
 	if o == nil || IsNil(o.ManagedUserId) {
@@ -430,9 +396,6 @@ func (o CreateWidgetRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OrganizationId) {
 		toSerialize["organizationId"] = o.OrganizationId
-	}
-	if !IsNil(o.WorkspaceType) {
-		toSerialize["workspaceType"] = o.WorkspaceType
 	}
 	if !IsNil(o.ManagedUserId) {
 		toSerialize["managedUserId"] = o.ManagedUserId

@@ -8,8 +8,10 @@ Name | Type | Description | Notes
 **TokenType** | Pointer to **string** |  | [optional] 
 **Scopes** | Pointer to **[]string** |  | [optional] 
 **UserId** | Pointer to **string** |  | [optional] 
-**ExpiresAt** | Pointer to **time.Time** |  | [optional] 
+**ExpiresAt** | Pointer to **NullableTime** | When the credential stops working. An API key made with an expiry reports it; a key that was made with none reports null, as does a signed-in session. A key that renews while it is used (the token the CLI is given when a person signs in from a browser, &#x60;renewsWhileUsed&#x60;) reports the expiry it has now, and every day it is used moves it forward, so it is reached only by a key that is left alone. | [optional] 
+**RenewsWhileUsed** | Pointer to **bool** | True for a key whose expiry moves forward every time it is used (the CLI&#39;s token: it ends 30 days after it was last used), so a program that shows &#x60;expiresAt&#x60; can say that the date is not a deadline for a key that is in use. False for every other credential. | [optional] 
 **Workspace** | Pointer to [**NullableValidateToken200ResponseDataWorkspace**](ValidateToken200ResponseDataWorkspace.md) |  | [optional] 
+**Projects** | Pointer to [**[]ValidateToken200ResponseDataProjectsInner**](ValidateToken200ResponseDataProjectsInner.md) | The projects the credential is limited to, in the order they were chosen. Null for a credential that is not limited to projects: it reaches every project its person may use. | [optional] 
 
 ## Methods
 
@@ -155,6 +157,41 @@ SetExpiresAt sets ExpiresAt field to given value.
 
 HasExpiresAt returns a boolean if a field has been set.
 
+### SetExpiresAtNil
+
+`func (o *ValidateToken200ResponseData) SetExpiresAtNil(b bool)`
+
+ SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+
+### UnsetExpiresAt
+`func (o *ValidateToken200ResponseData) UnsetExpiresAt()`
+
+UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+### GetRenewsWhileUsed
+
+`func (o *ValidateToken200ResponseData) GetRenewsWhileUsed() bool`
+
+GetRenewsWhileUsed returns the RenewsWhileUsed field if non-nil, zero value otherwise.
+
+### GetRenewsWhileUsedOk
+
+`func (o *ValidateToken200ResponseData) GetRenewsWhileUsedOk() (*bool, bool)`
+
+GetRenewsWhileUsedOk returns a tuple with the RenewsWhileUsed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRenewsWhileUsed
+
+`func (o *ValidateToken200ResponseData) SetRenewsWhileUsed(v bool)`
+
+SetRenewsWhileUsed sets RenewsWhileUsed field to given value.
+
+### HasRenewsWhileUsed
+
+`func (o *ValidateToken200ResponseData) HasRenewsWhileUsed() bool`
+
+HasRenewsWhileUsed returns a boolean if a field has been set.
+
 ### GetWorkspace
 
 `func (o *ValidateToken200ResponseData) GetWorkspace() ValidateToken200ResponseDataWorkspace`
@@ -190,6 +227,41 @@ HasWorkspace returns a boolean if a field has been set.
 `func (o *ValidateToken200ResponseData) UnsetWorkspace()`
 
 UnsetWorkspace ensures that no value is present for Workspace, not even an explicit nil
+### GetProjects
+
+`func (o *ValidateToken200ResponseData) GetProjects() []ValidateToken200ResponseDataProjectsInner`
+
+GetProjects returns the Projects field if non-nil, zero value otherwise.
+
+### GetProjectsOk
+
+`func (o *ValidateToken200ResponseData) GetProjectsOk() (*[]ValidateToken200ResponseDataProjectsInner, bool)`
+
+GetProjectsOk returns a tuple with the Projects field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjects
+
+`func (o *ValidateToken200ResponseData) SetProjects(v []ValidateToken200ResponseDataProjectsInner)`
+
+SetProjects sets Projects field to given value.
+
+### HasProjects
+
+`func (o *ValidateToken200ResponseData) HasProjects() bool`
+
+HasProjects returns a boolean if a field has been set.
+
+### SetProjectsNil
+
+`func (o *ValidateToken200ResponseData) SetProjectsNil(b bool)`
+
+ SetProjectsNil sets the value for Projects to be an explicit nil
+
+### UnsetProjects
+`func (o *ValidateToken200ResponseData) UnsetProjects()`
+
+UnsetProjects ensures that no value is present for Projects, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

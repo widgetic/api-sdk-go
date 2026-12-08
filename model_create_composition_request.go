@@ -25,8 +25,6 @@ type CreateCompositionRequest struct {
 	Name string `json:"name"`
 	// ID of the widget this composition is based on
 	WidgetId string `json:"widgetId"`
-	// ID of the user creating the composition
-	CreatorId *string `json:"creatorId,omitempty"`
 	// Content data for the composition
 	Content map[string]interface{} `json:"content,omitempty"`
 	// Initial status of the composition
@@ -37,11 +35,11 @@ type CreateCompositionRequest struct {
 	Design map[string]interface{} `json:"design,omitempty"`
 	// The tables this composition keeps what visitors send it in (votes, ratings, answers). They are made when the composition is created, in a schema of their own that no other composition can reach: in Widgetic's database, or in your own Neon database when you have set one with `setPartnerDataDatabase`. They are deleted with the composition.  The shape is `{ \"tables\": [ ... ] }`. A table has a `name`, a list of `columns` and, optionally, a list of `indexes`, and optionally `countable`. A column has a `name` and a `type`, and optionally `primaryKey`, `notNull`, `unique`, `default` and `readable`. An index has a `name` and the `columns` it covers (1 to 8), and optionally `unique`. Any other key is refused, except `source` (see below).  `countable` and `readable` are the read policy of the composition's own page: nothing the visitors sent can be read back by the page until you say so. `countable: true` on a table lets the widget show how many rows it has; `readable: true` on a column lets it show or total that column's values (a tally of votes, an average rating). Mark only what is safe to show to anyone who opens the page. A column whose name holds `email`, `phone`, `address`, `token`, `password`, `secret`, `ip` or the like, and a `json`, `jsonb` or `uuid` column, cannot be `readable`.  - Names (tables, columns, indexes) use lower-case letters, digits and underscores, start with a letter and   are at most 63 characters long. A name that starts with `_` or `pg_` is reserved. - `type` is one of `text`, `smallint`, `integer` (or `int`), `bigint`, `numeric`, `real`,   `double precision`, `boolean` (or `bool`), `date`, `timestamp`, `timestamptz` (or   `timestamp with time zone`), `uuid`, `json`, `jsonb`, `serial`, `bigserial`. - `default` is a number, `true` or `false`, a text of at most 500 characters (no backslash), a JSON value   for a `json` or `jsonb` column, or one of `now()`, `current_timestamp` and `current_date` (date and   timestamp columns) and `gen_random_uuid()` (a `uuid` column). A `serial` column numbers itself and has   no default. - A composition declares at most 20 tables, with at most 64 columns and 10 indexes each.  A declaration that cannot be used is refused with `400` and `INVALID_DATABASE_SCHEMA`; `error.details.problems` lists what to change. Tables that already exist are never changed or dropped: sending more tables later, when you update the composition, adds the ones that are missing. When the composition is saved but its tables cannot be made just now, the answer says so in `meta.warnings`: send the same `databaseSchema` again to retry.  Leave it out and the composition gets the tables its widget declares in its own source (`src/lib/meta/database.json`), if any. Send `{ \"tables\": [] }` to give the composition no tables and keep it from getting its widget's.  A composition whose tables were made from its widget's own file reads back with `\"source\": \"widget\"` next to `tables`. When the widget is published again, a table, a field or an index its file gained is added to them; nothing that exists is changed or dropped, and what a page may read does not change. Send `source` back as it was and it stays. Leave it out and the tables are yours: no widget's file adds anything to them. It is the only value `source` can have. 
 	DatabaseSchema map[string]interface{} `json:"databaseSchema,omitempty"`
-	// ID of the project this composition belongs to
+	// ID of the project to file the composition in: a project you are part of and may change, that the key or connection covers. Leave it out and the composition goes in the project of its widget. A key or an MCP app given selected projects files it in the widget's project when it covers that one, else in the one project it covers; with several and none named it is refused (`PROJECT_REQUIRED`). The session of a Shopify store files it in its store's project.
 	ProjectId *string `json:"projectId,omitempty"`
-	// Make the composition for one of your managed users, by Widgetic's id for the user. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The composition stays in your account; the tag lets you list one user's compositions and keeps it out of the others' lists. It is set here and does not change afterwards.
+	// Make the composition for one of your managed users, by Widgetic's id for the user. Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The managed user must be yours and active. The composition stays in your account; the tag lets you list one user's compositions and keeps it out of the others' lists. It is set here and does not change afterwards.
 	ManagedUserId *string `json:"managedUserId,omitempty"`
-	// The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Send this or `managedUserId`, not both.
+	// The same, by your own identifier for the user, the `externalId` you gave when you created the managed user (answers show it as `externalId`). Partners only. Send this or `managedUserId`, not both.
 	ManagedUserExternalId *string `json:"managedUserExternalId,omitempty"`
 }
 
@@ -116,38 +114,6 @@ func (o *CreateCompositionRequest) GetWidgetIdOk() (*string, bool) {
 // SetWidgetId sets field value
 func (o *CreateCompositionRequest) SetWidgetId(v string) {
 	o.WidgetId = v
-}
-
-// GetCreatorId returns the CreatorId field value if set, zero value otherwise.
-func (o *CreateCompositionRequest) GetCreatorId() string {
-	if o == nil || IsNil(o.CreatorId) {
-		var ret string
-		return ret
-	}
-	return *o.CreatorId
-}
-
-// GetCreatorIdOk returns a tuple with the CreatorId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateCompositionRequest) GetCreatorIdOk() (*string, bool) {
-	if o == nil || IsNil(o.CreatorId) {
-		return nil, false
-	}
-	return o.CreatorId, true
-}
-
-// HasCreatorId returns a boolean if a field has been set.
-func (o *CreateCompositionRequest) HasCreatorId() bool {
-	if o != nil && !IsNil(o.CreatorId) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatorId gets a reference to the given string and assigns it to the CreatorId field.
-func (o *CreateCompositionRequest) SetCreatorId(v string) {
-	o.CreatorId = &v
 }
 
 // GetContent returns the Content field value if set, zero value otherwise.
@@ -418,9 +384,6 @@ func (o CreateCompositionRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["widgetId"] = o.WidgetId
-	if !IsNil(o.CreatorId) {
-		toSerialize["creatorId"] = o.CreatorId
-	}
 	if !IsNil(o.Content) {
 		toSerialize["content"] = o.Content
 	}

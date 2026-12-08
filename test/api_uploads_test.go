@@ -74,6 +74,34 @@ func Test_widgetic_UploadsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test UploadsAPIService RemoveUploadManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.UploadsAPI.RemoveUploadManagedUser(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test UploadsAPIService SetUploadManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.UploadsAPI.SetUploadManagedUser(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test UploadsAPIService UploadFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

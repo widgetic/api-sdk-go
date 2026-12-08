@@ -23,7 +23,7 @@ type UpdateCanvasRequest struct {
 	PersistenceKey *string `json:"persistenceKey,omitempty"`
 	// Updated JSON content of the canvas
 	CanvasContent map[string]interface{} `json:"canvasContent,omitempty"`
-	// Primary widget for list/deep-link; omit to leave unchanged
+	// The widget the canvas is for. A canvas holds one widget. Omit to leave unchanged.
 	PrimaryWidgetId NullableString `json:"primaryWidgetId,omitempty"`
 }
 

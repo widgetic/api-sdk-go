@@ -12,13 +12,14 @@ Name | Type | Description | Notes
 **PlatformDomain** | **NullableString** | The website where the partner integrates Widgetic, as a bare name. It and every subdomain of it (&#x60;app.acme.com&#x60;, &#x60;learn.eu.acme.com&#x60;) can always show the partner&#39;s widgets, the ones its customers make through it included, and send entries to them, whatever &#x60;allowedDomains&#x60; and the account&#39;s own domain list say, so a list can never lock the partner&#39;s own website out. It is not an entry of &#x60;allowedDomains&#x60;, and it does not turn an empty list into a restriction: a partner that lists nothing stays unrestricted for every website. Widgetic sets it when the partner is set up; contact Widgetic to change it. &#x60;null&#x60; when none has been set.  | 
 **SuspendedAt** | **NullableTime** | When the partner was paused; null unless it is paused now | 
 **SuspensionReason** | **NullableString** | The reason given when the partner was paused, as the partner is told it; null unless it is paused now | 
+**Partnership** | [**MyPartnership**](MyPartnership.md) |  | 
 **CreatedAt** | Pointer to **NullableTime** |  | [optional] 
 
 ## Methods
 
 ### NewMyPartner
 
-`func NewMyPartner(id string, name string, status string, allowedDomains []string, platformDomain NullableString, suspendedAt NullableTime, suspensionReason NullableString, ) *MyPartner`
+`func NewMyPartner(id string, name string, status string, allowedDomains []string, platformDomain NullableString, suspendedAt NullableTime, suspensionReason NullableString, partnership MyPartnership, ) *MyPartner`
 
 NewMyPartner instantiates a new MyPartner object
 This constructor will assign default values to properties that have it defined,
@@ -238,6 +239,26 @@ SetSuspensionReason sets SuspensionReason field to given value.
 `func (o *MyPartner) UnsetSuspensionReason()`
 
 UnsetSuspensionReason ensures that no value is present for SuspensionReason, not even an explicit nil
+### GetPartnership
+
+`func (o *MyPartner) GetPartnership() MyPartnership`
+
+GetPartnership returns the Partnership field if non-nil, zero value otherwise.
+
+### GetPartnershipOk
+
+`func (o *MyPartner) GetPartnershipOk() (*MyPartnership, bool)`
+
+GetPartnershipOk returns a tuple with the Partnership field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPartnership
+
+`func (o *MyPartner) SetPartnership(v MyPartnership)`
+
+SetPartnership sets Partnership field to given value.
+
+
 ### GetCreatedAt
 
 `func (o *MyPartner) GetCreatedAt() time.Time`

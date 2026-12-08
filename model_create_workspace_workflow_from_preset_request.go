@@ -25,6 +25,8 @@ type CreateWorkspaceWorkflowFromPresetRequest struct {
 	Key string `json:"key" validate:"regexp=^[a-z0-9][a-z0-9_-]{0,63}$"`
 	// The new workflow's name. The starting point's title when left out.
 	Name NullableString `json:"name,omitempty"`
+	// The project the copies and the workflow are made in. You must be allowed to change it.
+	ProjectId NullableString `json:"projectId,omitempty"`
 }
 
 type _CreateWorkspaceWorkflowFromPresetRequest CreateWorkspaceWorkflowFromPresetRequest
@@ -113,6 +115,48 @@ func (o *CreateWorkspaceWorkflowFromPresetRequest) UnsetName() {
 	o.Name.Unset()
 }
 
+// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkspaceWorkflowFromPresetRequest) GetProjectId() string {
+	if o == nil || IsNil(o.ProjectId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkspaceWorkflowFromPresetRequest) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// HasProjectId returns a boolean if a field has been set.
+func (o *CreateWorkspaceWorkflowFromPresetRequest) HasProjectId() bool {
+	if o != nil && o.ProjectId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+func (o *CreateWorkspaceWorkflowFromPresetRequest) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
+}
+// SetProjectIdNil sets the value for ProjectId to be an explicit nil
+func (o *CreateWorkspaceWorkflowFromPresetRequest) SetProjectIdNil() {
+	o.ProjectId.Set(nil)
+}
+
+// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+func (o *CreateWorkspaceWorkflowFromPresetRequest) UnsetProjectId() {
+	o.ProjectId.Unset()
+}
+
 func (o CreateWorkspaceWorkflowFromPresetRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -126,6 +170,9 @@ func (o CreateWorkspaceWorkflowFromPresetRequest) ToMap() (map[string]interface{
 	toSerialize["key"] = o.Key
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
+	}
+	if o.ProjectId.IsSet() {
+		toSerialize["projectId"] = o.ProjectId.Get()
 	}
 	return toSerialize, nil
 }

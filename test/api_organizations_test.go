@@ -36,6 +36,49 @@ func Test_widgetic_OrganizationsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OrganizationsAPIService CreateOrganizationApiKey", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.CreateOrganizationApiKey(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OrganizationsAPIService CreateOrganizationTranslation", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.CreateOrganizationTranslation(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OrganizationsAPIService DeleteOrganizationApiKey", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var keyId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.DeleteOrganizationApiKey(context.Background(), orgId, keyId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OrganizationsAPIService DeleteOrganizationDomain", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -51,6 +94,35 @@ func Test_widgetic_OrganizationsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OrganizationsAPIService GetOrganizationApiKeyUsageLogs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var keyId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.GetOrganizationApiKeyUsageLogs(context.Background(), orgId, keyId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OrganizationsAPIService GetOrganizationApiKeys", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.GetOrganizationApiKeys(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OrganizationsAPIService GetOrganizationDomains", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -58,6 +130,35 @@ func Test_widgetic_OrganizationsAPIService(t *testing.T) {
 		var orgId string
 
 		resp, httpRes, err := apiClient.OrganizationsAPI.GetOrganizationDomains(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OrganizationsAPIService ListOrganizationTranslations", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.ListOrganizationTranslations(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OrganizationsAPIService UpdateOrganizationApiKey", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var keyId string
+
+		resp, httpRes, err := apiClient.OrganizationsAPI.UpdateOrganizationApiKey(context.Background(), orgId, keyId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -22,8 +22,6 @@ var _ MappedNullable = &CreateWidget201ResponseData{}
 type CreateWidget201ResponseData struct {
 	// Unique identifier for the widget.
 	Id *string `json:"id,omitempty"`
-	// ID of the user who created the widget.
-	CreatorId *string `json:"creatorId,omitempty"`
 	// Name of the widget.
 	Name *string `json:"name,omitempty"`
 	// Description of the widget's purpose and functionality.
@@ -36,38 +34,26 @@ type CreateWidget201ResponseData struct {
 	IsPublic *bool `json:"isPublic,omitempty"`
 	// Whether the widget is a draft.
 	IsDraft *bool `json:"isDraft,omitempty"`
-	// Unique ID for sharing the widget publicly.
-	ShareId NullableString `json:"shareId,omitempty"`
 	// When the widget was created.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 	// When the widget was last updated.
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
-	// Path to the JavaScript file for this widget.
-	JsPath NullableString `json:"jsPath,omitempty"`
-	// A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn.
+	// The widget's thumbnail: a picture of the widget, at a public address you can use as the `src` of an image. Widgetic makes it itself, a little after the widget's last build, when the widget has none. It is null until then, and for a widget that was never built. The address changes when the picture is replaced, so read it again rather than keeping it. Every composition made from the widget shows this same thumbnail.
+	ThumbnailUrl NullableString `json:"thumbnailUrl,omitempty"`
+	// A small line drawing of the widget, as an SVG on a 20 x 20 canvas (a few flat shapes only, one line of 1.33 drawn in currentColor, no script, style, text, link or image). Show it as a mask, 20 pixels wide, in the middle of the standard grey tile, in the darker grey. Widgetic draws it itself, a few minutes after the widget's last build, when the widget has none. It is null until then, for a widget that was never built and when the drawing could not be made, and a widget need not have one: when it is null, show `thumbnailUrl`. Every composition made from the widget shows this same drawing.
 	ThumbnailSvg NullableString `json:"thumbnailSvg,omitempty"`
-	// ID of the canvas associated with this widget.
+	// The canvas the widget is on. A canvas holds one widget.
 	CanvasId NullableString `json:"canvasId,omitempty"`
-	// Repository identifier for source code.
-	RepoId NullableString `json:"repoId,omitempty"`
-	// Legacy. The name of a Neon database that an earlier version made for this widget. A widget has no database now (what the visitors of a composition leave is kept in the tables of that composition), so widgets made now have none.
-	DatabaseId NullableString `json:"databaseId,omitempty"`
-	// Version number of the widget.
-	Version NullableFloat32 `json:"version,omitempty"`
-	// Latest Git commit SHA of the widget's code repository.
-	LastCommitSha NullableString `json:"lastCommitSha,omitempty"`
 	// True when the widget was published at least once and the latest saved commit differs from the published commit. Never-published drafts are false.
 	HasUnpublishedChanges *bool `json:"hasUnpublishedChanges,omitempty"`
 	// ISO timestamp of the last publish, or null when the widget was never published.
 	PublishedAt NullableTime `json:"publishedAt,omitempty"`
 	// Organization ID if created in an organization workspace.
 	OrganizationId NullableString `json:"organizationId,omitempty"`
-	// Project folder reference for organization widgets.
-	ProjectFolder NullableString `json:"projectFolder,omitempty"`
-	// Workspace type when created.
-	WorkspaceType NullableString `json:"workspaceType,omitempty"`
 	// The managed user the widget was made for, or null when it is your own. List one managed user's widgets with the `managedUserId` or `managedUserExternalId` query parameter of `getWidgets`.
 	ManagedUserId NullableString `json:"managedUserId,omitempty"`
+	// Your own id for that managed user (the `externalId` you registered it with). Only in the contents of a project of a partner's own workspace (`getProjectContents`); null for what is the account's own.
+	ManagedUserExternalId NullableString `json:"managedUserExternalId,omitempty"`
 	// What did not go through, when the widget was created without all of its parts (for example, the canvas it sits on could not be told that this is its main widget). Absent when everything did.
 	Warnings []string `json:"warnings,omitempty"`
 }
@@ -119,38 +105,6 @@ func (o *CreateWidget201ResponseData) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *CreateWidget201ResponseData) SetId(v string) {
 	o.Id = &v
-}
-
-// GetCreatorId returns the CreatorId field value if set, zero value otherwise.
-func (o *CreateWidget201ResponseData) GetCreatorId() string {
-	if o == nil || IsNil(o.CreatorId) {
-		var ret string
-		return ret
-	}
-	return *o.CreatorId
-}
-
-// GetCreatorIdOk returns a tuple with the CreatorId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateWidget201ResponseData) GetCreatorIdOk() (*string, bool) {
-	if o == nil || IsNil(o.CreatorId) {
-		return nil, false
-	}
-	return o.CreatorId, true
-}
-
-// HasCreatorId returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasCreatorId() bool {
-	if o != nil && !IsNil(o.CreatorId) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatorId gets a reference to the given string and assigns it to the CreatorId field.
-func (o *CreateWidget201ResponseData) SetCreatorId(v string) {
-	o.CreatorId = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -355,48 +309,6 @@ func (o *CreateWidget201ResponseData) SetIsDraft(v bool) {
 	o.IsDraft = &v
 }
 
-// GetShareId returns the ShareId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetShareId() string {
-	if o == nil || IsNil(o.ShareId.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.ShareId.Get()
-}
-
-// GetShareIdOk returns a tuple with the ShareId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetShareIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ShareId.Get(), o.ShareId.IsSet()
-}
-
-// HasShareId returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasShareId() bool {
-	if o != nil && o.ShareId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShareId gets a reference to the given NullableString and assigns it to the ShareId field.
-func (o *CreateWidget201ResponseData) SetShareId(v string) {
-	o.ShareId.Set(&v)
-}
-// SetShareIdNil sets the value for ShareId to be an explicit nil
-func (o *CreateWidget201ResponseData) SetShareIdNil() {
-	o.ShareId.Set(nil)
-}
-
-// UnsetShareId ensures that no value is present for ShareId, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetShareId() {
-	o.ShareId.Unset()
-}
-
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *CreateWidget201ResponseData) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt) {
@@ -461,46 +373,46 @@ func (o *CreateWidget201ResponseData) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = &v
 }
 
-// GetJsPath returns the JsPath field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetJsPath() string {
-	if o == nil || IsNil(o.JsPath.Get()) {
+// GetThumbnailUrl returns the ThumbnailUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWidget201ResponseData) GetThumbnailUrl() string {
+	if o == nil || IsNil(o.ThumbnailUrl.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.JsPath.Get()
+	return *o.ThumbnailUrl.Get()
 }
 
-// GetJsPathOk returns a tuple with the JsPath field value if set, nil otherwise
+// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetJsPathOk() (*string, bool) {
+func (o *CreateWidget201ResponseData) GetThumbnailUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.JsPath.Get(), o.JsPath.IsSet()
+	return o.ThumbnailUrl.Get(), o.ThumbnailUrl.IsSet()
 }
 
-// HasJsPath returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasJsPath() bool {
-	if o != nil && o.JsPath.IsSet() {
+// HasThumbnailUrl returns a boolean if a field has been set.
+func (o *CreateWidget201ResponseData) HasThumbnailUrl() bool {
+	if o != nil && o.ThumbnailUrl.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetJsPath gets a reference to the given NullableString and assigns it to the JsPath field.
-func (o *CreateWidget201ResponseData) SetJsPath(v string) {
-	o.JsPath.Set(&v)
+// SetThumbnailUrl gets a reference to the given NullableString and assigns it to the ThumbnailUrl field.
+func (o *CreateWidget201ResponseData) SetThumbnailUrl(v string) {
+	o.ThumbnailUrl.Set(&v)
 }
-// SetJsPathNil sets the value for JsPath to be an explicit nil
-func (o *CreateWidget201ResponseData) SetJsPathNil() {
-	o.JsPath.Set(nil)
+// SetThumbnailUrlNil sets the value for ThumbnailUrl to be an explicit nil
+func (o *CreateWidget201ResponseData) SetThumbnailUrlNil() {
+	o.ThumbnailUrl.Set(nil)
 }
 
-// UnsetJsPath ensures that no value is present for JsPath, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetJsPath() {
-	o.JsPath.Unset()
+// UnsetThumbnailUrl ensures that no value is present for ThumbnailUrl, not even an explicit nil
+func (o *CreateWidget201ResponseData) UnsetThumbnailUrl() {
+	o.ThumbnailUrl.Unset()
 }
 
 // GetThumbnailSvg returns the ThumbnailSvg field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -585,174 +497,6 @@ func (o *CreateWidget201ResponseData) SetCanvasIdNil() {
 // UnsetCanvasId ensures that no value is present for CanvasId, not even an explicit nil
 func (o *CreateWidget201ResponseData) UnsetCanvasId() {
 	o.CanvasId.Unset()
-}
-
-// GetRepoId returns the RepoId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetRepoId() string {
-	if o == nil || IsNil(o.RepoId.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.RepoId.Get()
-}
-
-// GetRepoIdOk returns a tuple with the RepoId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetRepoIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.RepoId.Get(), o.RepoId.IsSet()
-}
-
-// HasRepoId returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasRepoId() bool {
-	if o != nil && o.RepoId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRepoId gets a reference to the given NullableString and assigns it to the RepoId field.
-func (o *CreateWidget201ResponseData) SetRepoId(v string) {
-	o.RepoId.Set(&v)
-}
-// SetRepoIdNil sets the value for RepoId to be an explicit nil
-func (o *CreateWidget201ResponseData) SetRepoIdNil() {
-	o.RepoId.Set(nil)
-}
-
-// UnsetRepoId ensures that no value is present for RepoId, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetRepoId() {
-	o.RepoId.Unset()
-}
-
-// GetDatabaseId returns the DatabaseId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetDatabaseId() string {
-	if o == nil || IsNil(o.DatabaseId.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.DatabaseId.Get()
-}
-
-// GetDatabaseIdOk returns a tuple with the DatabaseId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetDatabaseIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.DatabaseId.Get(), o.DatabaseId.IsSet()
-}
-
-// HasDatabaseId returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasDatabaseId() bool {
-	if o != nil && o.DatabaseId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDatabaseId gets a reference to the given NullableString and assigns it to the DatabaseId field.
-func (o *CreateWidget201ResponseData) SetDatabaseId(v string) {
-	o.DatabaseId.Set(&v)
-}
-// SetDatabaseIdNil sets the value for DatabaseId to be an explicit nil
-func (o *CreateWidget201ResponseData) SetDatabaseIdNil() {
-	o.DatabaseId.Set(nil)
-}
-
-// UnsetDatabaseId ensures that no value is present for DatabaseId, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetDatabaseId() {
-	o.DatabaseId.Unset()
-}
-
-// GetVersion returns the Version field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetVersion() float32 {
-	if o == nil || IsNil(o.Version.Get()) {
-		var ret float32
-		return ret
-	}
-	return *o.Version.Get()
-}
-
-// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetVersionOk() (*float32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Version.Get(), o.Version.IsSet()
-}
-
-// HasVersion returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasVersion() bool {
-	if o != nil && o.Version.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVersion gets a reference to the given NullableFloat32 and assigns it to the Version field.
-func (o *CreateWidget201ResponseData) SetVersion(v float32) {
-	o.Version.Set(&v)
-}
-// SetVersionNil sets the value for Version to be an explicit nil
-func (o *CreateWidget201ResponseData) SetVersionNil() {
-	o.Version.Set(nil)
-}
-
-// UnsetVersion ensures that no value is present for Version, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetVersion() {
-	o.Version.Unset()
-}
-
-// GetLastCommitSha returns the LastCommitSha field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetLastCommitSha() string {
-	if o == nil || IsNil(o.LastCommitSha.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.LastCommitSha.Get()
-}
-
-// GetLastCommitShaOk returns a tuple with the LastCommitSha field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetLastCommitShaOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LastCommitSha.Get(), o.LastCommitSha.IsSet()
-}
-
-// HasLastCommitSha returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasLastCommitSha() bool {
-	if o != nil && o.LastCommitSha.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastCommitSha gets a reference to the given NullableString and assigns it to the LastCommitSha field.
-func (o *CreateWidget201ResponseData) SetLastCommitSha(v string) {
-	o.LastCommitSha.Set(&v)
-}
-// SetLastCommitShaNil sets the value for LastCommitSha to be an explicit nil
-func (o *CreateWidget201ResponseData) SetLastCommitShaNil() {
-	o.LastCommitSha.Set(nil)
-}
-
-// UnsetLastCommitSha ensures that no value is present for LastCommitSha, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetLastCommitSha() {
-	o.LastCommitSha.Unset()
 }
 
 // GetHasUnpublishedChanges returns the HasUnpublishedChanges field value if set, zero value otherwise.
@@ -871,90 +615,6 @@ func (o *CreateWidget201ResponseData) UnsetOrganizationId() {
 	o.OrganizationId.Unset()
 }
 
-// GetProjectFolder returns the ProjectFolder field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetProjectFolder() string {
-	if o == nil || IsNil(o.ProjectFolder.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.ProjectFolder.Get()
-}
-
-// GetProjectFolderOk returns a tuple with the ProjectFolder field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetProjectFolderOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ProjectFolder.Get(), o.ProjectFolder.IsSet()
-}
-
-// HasProjectFolder returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasProjectFolder() bool {
-	if o != nil && o.ProjectFolder.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetProjectFolder gets a reference to the given NullableString and assigns it to the ProjectFolder field.
-func (o *CreateWidget201ResponseData) SetProjectFolder(v string) {
-	o.ProjectFolder.Set(&v)
-}
-// SetProjectFolderNil sets the value for ProjectFolder to be an explicit nil
-func (o *CreateWidget201ResponseData) SetProjectFolderNil() {
-	o.ProjectFolder.Set(nil)
-}
-
-// UnsetProjectFolder ensures that no value is present for ProjectFolder, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetProjectFolder() {
-	o.ProjectFolder.Unset()
-}
-
-// GetWorkspaceType returns the WorkspaceType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWidget201ResponseData) GetWorkspaceType() string {
-	if o == nil || IsNil(o.WorkspaceType.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.WorkspaceType.Get()
-}
-
-// GetWorkspaceTypeOk returns a tuple with the WorkspaceType field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWidget201ResponseData) GetWorkspaceTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.WorkspaceType.Get(), o.WorkspaceType.IsSet()
-}
-
-// HasWorkspaceType returns a boolean if a field has been set.
-func (o *CreateWidget201ResponseData) HasWorkspaceType() bool {
-	if o != nil && o.WorkspaceType.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWorkspaceType gets a reference to the given NullableString and assigns it to the WorkspaceType field.
-func (o *CreateWidget201ResponseData) SetWorkspaceType(v string) {
-	o.WorkspaceType.Set(&v)
-}
-// SetWorkspaceTypeNil sets the value for WorkspaceType to be an explicit nil
-func (o *CreateWidget201ResponseData) SetWorkspaceTypeNil() {
-	o.WorkspaceType.Set(nil)
-}
-
-// UnsetWorkspaceType ensures that no value is present for WorkspaceType, not even an explicit nil
-func (o *CreateWidget201ResponseData) UnsetWorkspaceType() {
-	o.WorkspaceType.Unset()
-}
-
 // GetManagedUserId returns the ManagedUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWidget201ResponseData) GetManagedUserId() string {
 	if o == nil || IsNil(o.ManagedUserId.Get()) {
@@ -995,6 +655,48 @@ func (o *CreateWidget201ResponseData) SetManagedUserIdNil() {
 // UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
 func (o *CreateWidget201ResponseData) UnsetManagedUserId() {
 	o.ManagedUserId.Unset()
+}
+
+// GetManagedUserExternalId returns the ManagedUserExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWidget201ResponseData) GetManagedUserExternalId() string {
+	if o == nil || IsNil(o.ManagedUserExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ManagedUserExternalId.Get()
+}
+
+// GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWidget201ResponseData) GetManagedUserExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagedUserExternalId.Get(), o.ManagedUserExternalId.IsSet()
+}
+
+// HasManagedUserExternalId returns a boolean if a field has been set.
+func (o *CreateWidget201ResponseData) HasManagedUserExternalId() bool {
+	if o != nil && o.ManagedUserExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagedUserExternalId gets a reference to the given NullableString and assigns it to the ManagedUserExternalId field.
+func (o *CreateWidget201ResponseData) SetManagedUserExternalId(v string) {
+	o.ManagedUserExternalId.Set(&v)
+}
+// SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+func (o *CreateWidget201ResponseData) SetManagedUserExternalIdNil() {
+	o.ManagedUserExternalId.Set(nil)
+}
+
+// UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
+func (o *CreateWidget201ResponseData) UnsetManagedUserExternalId() {
+	o.ManagedUserExternalId.Unset()
 }
 
 // GetWarnings returns the Warnings field value if set, zero value otherwise.
@@ -1042,9 +744,6 @@ func (o CreateWidget201ResponseData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.CreatorId) {
-		toSerialize["creatorId"] = o.CreatorId
-	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -1063,35 +762,20 @@ func (o CreateWidget201ResponseData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsDraft) {
 		toSerialize["isDraft"] = o.IsDraft
 	}
-	if o.ShareId.IsSet() {
-		toSerialize["shareId"] = o.ShareId.Get()
-	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
-	if o.JsPath.IsSet() {
-		toSerialize["jsPath"] = o.JsPath.Get()
+	if o.ThumbnailUrl.IsSet() {
+		toSerialize["thumbnailUrl"] = o.ThumbnailUrl.Get()
 	}
 	if o.ThumbnailSvg.IsSet() {
 		toSerialize["thumbnailSvg"] = o.ThumbnailSvg.Get()
 	}
 	if o.CanvasId.IsSet() {
 		toSerialize["canvasId"] = o.CanvasId.Get()
-	}
-	if o.RepoId.IsSet() {
-		toSerialize["repoId"] = o.RepoId.Get()
-	}
-	if o.DatabaseId.IsSet() {
-		toSerialize["databaseId"] = o.DatabaseId.Get()
-	}
-	if o.Version.IsSet() {
-		toSerialize["version"] = o.Version.Get()
-	}
-	if o.LastCommitSha.IsSet() {
-		toSerialize["lastCommitSha"] = o.LastCommitSha.Get()
 	}
 	if !IsNil(o.HasUnpublishedChanges) {
 		toSerialize["hasUnpublishedChanges"] = o.HasUnpublishedChanges
@@ -1102,14 +786,11 @@ func (o CreateWidget201ResponseData) ToMap() (map[string]interface{}, error) {
 	if o.OrganizationId.IsSet() {
 		toSerialize["organizationId"] = o.OrganizationId.Get()
 	}
-	if o.ProjectFolder.IsSet() {
-		toSerialize["projectFolder"] = o.ProjectFolder.Get()
-	}
-	if o.WorkspaceType.IsSet() {
-		toSerialize["workspaceType"] = o.WorkspaceType.Get()
-	}
 	if o.ManagedUserId.IsSet() {
 		toSerialize["managedUserId"] = o.ManagedUserId.Get()
+	}
+	if o.ManagedUserExternalId.IsSet() {
+		toSerialize["managedUserExternalId"] = o.ManagedUserExternalId.Get()
 	}
 	if !IsNil(o.Warnings) {
 		toSerialize["warnings"] = o.Warnings

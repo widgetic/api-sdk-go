@@ -493,6 +493,20 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test CompositionsAPIService RemoveCompositionManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.RemoveCompositionManagedUser(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test CompositionsAPIService SetCompositionDataSource", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -500,6 +514,20 @@ func Test_widgetic_CompositionsAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.CompositionsAPI.SetCompositionDataSource(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CompositionsAPIService SetCompositionManagedUser", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.CompositionsAPI.SetCompositionManagedUser(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

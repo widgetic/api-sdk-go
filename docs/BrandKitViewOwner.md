@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** |  | 
-**OrganizationId** | **NullableString** |  | 
+**OrganizationId** | **string** | The workspace the kit belongs to. | 
 
 ## Methods
 
 ### NewBrandKitViewOwner
 
-`func NewBrandKitViewOwner(type_ string, organizationId NullableString, ) *BrandKitViewOwner`
+`func NewBrandKitViewOwner(type_ string, organizationId string, ) *BrandKitViewOwner`
 
 NewBrandKitViewOwner instantiates a new BrandKitViewOwner object
 This constructor will assign default values to properties that have it defined,
@@ -66,16 +66,6 @@ and a boolean to check if the value has been set.
 SetOrganizationId sets OrganizationId field to given value.
 
 
-### SetOrganizationIdNil
-
-`func (o *BrandKitViewOwner) SetOrganizationIdNil(b bool)`
-
- SetOrganizationIdNil sets the value for OrganizationId to be an explicit nil
-
-### UnsetOrganizationId
-`func (o *BrandKitViewOwner) UnsetOrganizationId()`
-
-UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

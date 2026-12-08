@@ -5,29 +5,22 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Unique identifier for the widget. | [optional] 
-**CreatorId** | Pointer to **string** | ID of the user who created the widget. | [optional] 
 **Name** | Pointer to **string** | Name of the widget. | [optional] 
 **Description** | Pointer to **NullableString** | Description of the widget&#39;s purpose and functionality. | [optional] 
 **Type** | Pointer to **string** | Type of widget (e.g., chart, form, gallery). | [optional] 
 **Content** | Pointer to **map[string]interface{}** | Content configuration for the widget. | [optional] 
 **IsPublic** | Pointer to **bool** | Whether the widget is publicly available. | [optional] 
 **IsDraft** | Pointer to **bool** | Whether the widget is a draft. | [optional] 
-**ShareId** | Pointer to **NullableString** | Unique ID for sharing the widget publicly. | [optional] 
 **CreatedAt** | Pointer to **time.Time** | When the widget was created. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | When the widget was last updated. | [optional] 
-**JsPath** | Pointer to **NullableString** | Path to the JavaScript file for this widget. | [optional] 
-**ThumbnailSvg** | Pointer to **NullableString** | A small line drawing of the widget, as an SVG on a 32 x 32 canvas (a few flat shapes only, drawn in currentColor, no script, style, text, link or image). Show it as a mask, 32 pixels wide, in the middle of the standard grey tile, in the darker grey. Null until one is drawn. | [optional] 
-**CanvasId** | Pointer to **NullableString** | ID of the canvas associated with this widget. | [optional] 
-**RepoId** | Pointer to **NullableString** | Repository identifier for source code. | [optional] 
-**DatabaseId** | Pointer to **NullableString** | Legacy. The name of a Neon database that an earlier version made for this widget. A widget has no database now (what the visitors of a composition leave is kept in the tables of that composition), so widgets made now have none. | [optional] 
-**Version** | Pointer to **NullableFloat32** | Version number of the widget. | [optional] 
-**LastCommitSha** | Pointer to **NullableString** | Latest Git commit SHA of the widget&#39;s code repository. | [optional] 
+**ThumbnailUrl** | Pointer to **NullableString** | The widget&#39;s thumbnail: a picture of the widget, at a public address you can use as the &#x60;src&#x60; of an image. Widgetic makes it itself, a little after the widget&#39;s last build, when the widget has none. It is null until then, and for a widget that was never built. The address changes when the picture is replaced, so read it again rather than keeping it. Every composition made from the widget shows this same thumbnail. | [optional] 
+**ThumbnailSvg** | Pointer to **NullableString** | A small line drawing of the widget, as an SVG on a 20 x 20 canvas (a few flat shapes only, one line of 1.33 drawn in currentColor, no script, style, text, link or image). Show it as a mask, 20 pixels wide, in the middle of the standard grey tile, in the darker grey. Widgetic draws it itself, a few minutes after the widget&#39;s last build, when the widget has none. It is null until then, for a widget that was never built and when the drawing could not be made, and a widget need not have one: when it is null, show &#x60;thumbnailUrl&#x60;. Every composition made from the widget shows this same drawing. | [optional] 
+**CanvasId** | Pointer to **NullableString** | The canvas the widget is on. A canvas holds one widget. | [optional] 
 **HasUnpublishedChanges** | Pointer to **bool** | True when the widget was published at least once and the latest saved commit differs from the published commit. Never-published drafts are false. | [optional] 
 **PublishedAt** | Pointer to **NullableTime** | ISO timestamp of the last publish, or null when the widget was never published. | [optional] 
 **OrganizationId** | Pointer to **NullableString** | Organization ID if created in an organization workspace. | [optional] 
-**ProjectFolder** | Pointer to **NullableString** | Project folder reference for organization widgets. | [optional] 
-**WorkspaceType** | Pointer to **NullableString** | Workspace type when created. | [optional] 
 **ManagedUserId** | Pointer to **NullableString** | The managed user the widget was made for, or null when it is your own. List one managed user&#39;s widgets with the &#x60;managedUserId&#x60; or &#x60;managedUserExternalId&#x60; query parameter of &#x60;getWidgets&#x60;. | [optional] 
+**ManagedUserExternalId** | Pointer to **NullableString** | Your own id for that managed user (the &#x60;externalId&#x60; you registered it with). Only in the contents of a project of a partner&#39;s own workspace (&#x60;getProjectContents&#x60;); null for what is the account&#39;s own. | [optional] 
 **Warnings** | Pointer to **[]string** | What did not go through, when the widget was created without all of its parts (for example, the canvas it sits on could not be told that this is its main widget). Absent when everything did. | [optional] 
 
 ## Methods
@@ -73,31 +66,6 @@ SetId sets Id field to given value.
 `func (o *CreateWidget201ResponseData) HasId() bool`
 
 HasId returns a boolean if a field has been set.
-
-### GetCreatorId
-
-`func (o *CreateWidget201ResponseData) GetCreatorId() string`
-
-GetCreatorId returns the CreatorId field if non-nil, zero value otherwise.
-
-### GetCreatorIdOk
-
-`func (o *CreateWidget201ResponseData) GetCreatorIdOk() (*string, bool)`
-
-GetCreatorIdOk returns a tuple with the CreatorId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCreatorId
-
-`func (o *CreateWidget201ResponseData) SetCreatorId(v string)`
-
-SetCreatorId sets CreatorId field to given value.
-
-### HasCreatorId
-
-`func (o *CreateWidget201ResponseData) HasCreatorId() bool`
-
-HasCreatorId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -259,41 +227,6 @@ SetIsDraft sets IsDraft field to given value.
 
 HasIsDraft returns a boolean if a field has been set.
 
-### GetShareId
-
-`func (o *CreateWidget201ResponseData) GetShareId() string`
-
-GetShareId returns the ShareId field if non-nil, zero value otherwise.
-
-### GetShareIdOk
-
-`func (o *CreateWidget201ResponseData) GetShareIdOk() (*string, bool)`
-
-GetShareIdOk returns a tuple with the ShareId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetShareId
-
-`func (o *CreateWidget201ResponseData) SetShareId(v string)`
-
-SetShareId sets ShareId field to given value.
-
-### HasShareId
-
-`func (o *CreateWidget201ResponseData) HasShareId() bool`
-
-HasShareId returns a boolean if a field has been set.
-
-### SetShareIdNil
-
-`func (o *CreateWidget201ResponseData) SetShareIdNil(b bool)`
-
- SetShareIdNil sets the value for ShareId to be an explicit nil
-
-### UnsetShareId
-`func (o *CreateWidget201ResponseData) UnsetShareId()`
-
-UnsetShareId ensures that no value is present for ShareId, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *CreateWidget201ResponseData) GetCreatedAt() time.Time`
@@ -344,41 +277,41 @@ SetUpdatedAt sets UpdatedAt field to given value.
 
 HasUpdatedAt returns a boolean if a field has been set.
 
-### GetJsPath
+### GetThumbnailUrl
 
-`func (o *CreateWidget201ResponseData) GetJsPath() string`
+`func (o *CreateWidget201ResponseData) GetThumbnailUrl() string`
 
-GetJsPath returns the JsPath field if non-nil, zero value otherwise.
+GetThumbnailUrl returns the ThumbnailUrl field if non-nil, zero value otherwise.
 
-### GetJsPathOk
+### GetThumbnailUrlOk
 
-`func (o *CreateWidget201ResponseData) GetJsPathOk() (*string, bool)`
+`func (o *CreateWidget201ResponseData) GetThumbnailUrlOk() (*string, bool)`
 
-GetJsPathOk returns a tuple with the JsPath field if it's non-nil, zero value otherwise
+GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetJsPath
+### SetThumbnailUrl
 
-`func (o *CreateWidget201ResponseData) SetJsPath(v string)`
+`func (o *CreateWidget201ResponseData) SetThumbnailUrl(v string)`
 
-SetJsPath sets JsPath field to given value.
+SetThumbnailUrl sets ThumbnailUrl field to given value.
 
-### HasJsPath
+### HasThumbnailUrl
 
-`func (o *CreateWidget201ResponseData) HasJsPath() bool`
+`func (o *CreateWidget201ResponseData) HasThumbnailUrl() bool`
 
-HasJsPath returns a boolean if a field has been set.
+HasThumbnailUrl returns a boolean if a field has been set.
 
-### SetJsPathNil
+### SetThumbnailUrlNil
 
-`func (o *CreateWidget201ResponseData) SetJsPathNil(b bool)`
+`func (o *CreateWidget201ResponseData) SetThumbnailUrlNil(b bool)`
 
- SetJsPathNil sets the value for JsPath to be an explicit nil
+ SetThumbnailUrlNil sets the value for ThumbnailUrl to be an explicit nil
 
-### UnsetJsPath
-`func (o *CreateWidget201ResponseData) UnsetJsPath()`
+### UnsetThumbnailUrl
+`func (o *CreateWidget201ResponseData) UnsetThumbnailUrl()`
 
-UnsetJsPath ensures that no value is present for JsPath, not even an explicit nil
+UnsetThumbnailUrl ensures that no value is present for ThumbnailUrl, not even an explicit nil
 ### GetThumbnailSvg
 
 `func (o *CreateWidget201ResponseData) GetThumbnailSvg() string`
@@ -449,146 +382,6 @@ HasCanvasId returns a boolean if a field has been set.
 `func (o *CreateWidget201ResponseData) UnsetCanvasId()`
 
 UnsetCanvasId ensures that no value is present for CanvasId, not even an explicit nil
-### GetRepoId
-
-`func (o *CreateWidget201ResponseData) GetRepoId() string`
-
-GetRepoId returns the RepoId field if non-nil, zero value otherwise.
-
-### GetRepoIdOk
-
-`func (o *CreateWidget201ResponseData) GetRepoIdOk() (*string, bool)`
-
-GetRepoIdOk returns a tuple with the RepoId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRepoId
-
-`func (o *CreateWidget201ResponseData) SetRepoId(v string)`
-
-SetRepoId sets RepoId field to given value.
-
-### HasRepoId
-
-`func (o *CreateWidget201ResponseData) HasRepoId() bool`
-
-HasRepoId returns a boolean if a field has been set.
-
-### SetRepoIdNil
-
-`func (o *CreateWidget201ResponseData) SetRepoIdNil(b bool)`
-
- SetRepoIdNil sets the value for RepoId to be an explicit nil
-
-### UnsetRepoId
-`func (o *CreateWidget201ResponseData) UnsetRepoId()`
-
-UnsetRepoId ensures that no value is present for RepoId, not even an explicit nil
-### GetDatabaseId
-
-`func (o *CreateWidget201ResponseData) GetDatabaseId() string`
-
-GetDatabaseId returns the DatabaseId field if non-nil, zero value otherwise.
-
-### GetDatabaseIdOk
-
-`func (o *CreateWidget201ResponseData) GetDatabaseIdOk() (*string, bool)`
-
-GetDatabaseIdOk returns a tuple with the DatabaseId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDatabaseId
-
-`func (o *CreateWidget201ResponseData) SetDatabaseId(v string)`
-
-SetDatabaseId sets DatabaseId field to given value.
-
-### HasDatabaseId
-
-`func (o *CreateWidget201ResponseData) HasDatabaseId() bool`
-
-HasDatabaseId returns a boolean if a field has been set.
-
-### SetDatabaseIdNil
-
-`func (o *CreateWidget201ResponseData) SetDatabaseIdNil(b bool)`
-
- SetDatabaseIdNil sets the value for DatabaseId to be an explicit nil
-
-### UnsetDatabaseId
-`func (o *CreateWidget201ResponseData) UnsetDatabaseId()`
-
-UnsetDatabaseId ensures that no value is present for DatabaseId, not even an explicit nil
-### GetVersion
-
-`func (o *CreateWidget201ResponseData) GetVersion() float32`
-
-GetVersion returns the Version field if non-nil, zero value otherwise.
-
-### GetVersionOk
-
-`func (o *CreateWidget201ResponseData) GetVersionOk() (*float32, bool)`
-
-GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetVersion
-
-`func (o *CreateWidget201ResponseData) SetVersion(v float32)`
-
-SetVersion sets Version field to given value.
-
-### HasVersion
-
-`func (o *CreateWidget201ResponseData) HasVersion() bool`
-
-HasVersion returns a boolean if a field has been set.
-
-### SetVersionNil
-
-`func (o *CreateWidget201ResponseData) SetVersionNil(b bool)`
-
- SetVersionNil sets the value for Version to be an explicit nil
-
-### UnsetVersion
-`func (o *CreateWidget201ResponseData) UnsetVersion()`
-
-UnsetVersion ensures that no value is present for Version, not even an explicit nil
-### GetLastCommitSha
-
-`func (o *CreateWidget201ResponseData) GetLastCommitSha() string`
-
-GetLastCommitSha returns the LastCommitSha field if non-nil, zero value otherwise.
-
-### GetLastCommitShaOk
-
-`func (o *CreateWidget201ResponseData) GetLastCommitShaOk() (*string, bool)`
-
-GetLastCommitShaOk returns a tuple with the LastCommitSha field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLastCommitSha
-
-`func (o *CreateWidget201ResponseData) SetLastCommitSha(v string)`
-
-SetLastCommitSha sets LastCommitSha field to given value.
-
-### HasLastCommitSha
-
-`func (o *CreateWidget201ResponseData) HasLastCommitSha() bool`
-
-HasLastCommitSha returns a boolean if a field has been set.
-
-### SetLastCommitShaNil
-
-`func (o *CreateWidget201ResponseData) SetLastCommitShaNil(b bool)`
-
- SetLastCommitShaNil sets the value for LastCommitSha to be an explicit nil
-
-### UnsetLastCommitSha
-`func (o *CreateWidget201ResponseData) UnsetLastCommitSha()`
-
-UnsetLastCommitSha ensures that no value is present for LastCommitSha, not even an explicit nil
 ### GetHasUnpublishedChanges
 
 `func (o *CreateWidget201ResponseData) GetHasUnpublishedChanges() bool`
@@ -684,76 +477,6 @@ HasOrganizationId returns a boolean if a field has been set.
 `func (o *CreateWidget201ResponseData) UnsetOrganizationId()`
 
 UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
-### GetProjectFolder
-
-`func (o *CreateWidget201ResponseData) GetProjectFolder() string`
-
-GetProjectFolder returns the ProjectFolder field if non-nil, zero value otherwise.
-
-### GetProjectFolderOk
-
-`func (o *CreateWidget201ResponseData) GetProjectFolderOk() (*string, bool)`
-
-GetProjectFolderOk returns a tuple with the ProjectFolder field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProjectFolder
-
-`func (o *CreateWidget201ResponseData) SetProjectFolder(v string)`
-
-SetProjectFolder sets ProjectFolder field to given value.
-
-### HasProjectFolder
-
-`func (o *CreateWidget201ResponseData) HasProjectFolder() bool`
-
-HasProjectFolder returns a boolean if a field has been set.
-
-### SetProjectFolderNil
-
-`func (o *CreateWidget201ResponseData) SetProjectFolderNil(b bool)`
-
- SetProjectFolderNil sets the value for ProjectFolder to be an explicit nil
-
-### UnsetProjectFolder
-`func (o *CreateWidget201ResponseData) UnsetProjectFolder()`
-
-UnsetProjectFolder ensures that no value is present for ProjectFolder, not even an explicit nil
-### GetWorkspaceType
-
-`func (o *CreateWidget201ResponseData) GetWorkspaceType() string`
-
-GetWorkspaceType returns the WorkspaceType field if non-nil, zero value otherwise.
-
-### GetWorkspaceTypeOk
-
-`func (o *CreateWidget201ResponseData) GetWorkspaceTypeOk() (*string, bool)`
-
-GetWorkspaceTypeOk returns a tuple with the WorkspaceType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWorkspaceType
-
-`func (o *CreateWidget201ResponseData) SetWorkspaceType(v string)`
-
-SetWorkspaceType sets WorkspaceType field to given value.
-
-### HasWorkspaceType
-
-`func (o *CreateWidget201ResponseData) HasWorkspaceType() bool`
-
-HasWorkspaceType returns a boolean if a field has been set.
-
-### SetWorkspaceTypeNil
-
-`func (o *CreateWidget201ResponseData) SetWorkspaceTypeNil(b bool)`
-
- SetWorkspaceTypeNil sets the value for WorkspaceType to be an explicit nil
-
-### UnsetWorkspaceType
-`func (o *CreateWidget201ResponseData) UnsetWorkspaceType()`
-
-UnsetWorkspaceType ensures that no value is present for WorkspaceType, not even an explicit nil
 ### GetManagedUserId
 
 `func (o *CreateWidget201ResponseData) GetManagedUserId() string`
@@ -789,6 +512,41 @@ HasManagedUserId returns a boolean if a field has been set.
 `func (o *CreateWidget201ResponseData) UnsetManagedUserId()`
 
 UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
+### GetManagedUserExternalId
+
+`func (o *CreateWidget201ResponseData) GetManagedUserExternalId() string`
+
+GetManagedUserExternalId returns the ManagedUserExternalId field if non-nil, zero value otherwise.
+
+### GetManagedUserExternalIdOk
+
+`func (o *CreateWidget201ResponseData) GetManagedUserExternalIdOk() (*string, bool)`
+
+GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagedUserExternalId
+
+`func (o *CreateWidget201ResponseData) SetManagedUserExternalId(v string)`
+
+SetManagedUserExternalId sets ManagedUserExternalId field to given value.
+
+### HasManagedUserExternalId
+
+`func (o *CreateWidget201ResponseData) HasManagedUserExternalId() bool`
+
+HasManagedUserExternalId returns a boolean if a field has been set.
+
+### SetManagedUserExternalIdNil
+
+`func (o *CreateWidget201ResponseData) SetManagedUserExternalIdNil(b bool)`
+
+ SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+
+### UnsetManagedUserExternalId
+`func (o *CreateWidget201ResponseData) UnsetManagedUserExternalId()`
+
+UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
 ### GetWarnings
 
 `func (o *CreateWidget201ResponseData) GetWarnings() []string`

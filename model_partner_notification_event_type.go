@@ -40,6 +40,7 @@ const (
 	WORKFLOW_PUBLISHED PartnerNotificationEventType = "workflow.published"
 	WORKFLOW_STATE_CHANGED PartnerNotificationEventType = "workflow.state_changed"
 	WORKFLOW_DELETED PartnerNotificationEventType = "workflow.deleted"
+	PARTNER_ENDING PartnerNotificationEventType = "partner.ending"
 )
 
 // All allowed values of PartnerNotificationEventType enum
@@ -64,6 +65,7 @@ var AllowedPartnerNotificationEventTypeEnumValues = []PartnerNotificationEventTy
 	"workflow.published",
 	"workflow.state_changed",
 	"workflow.deleted",
+	"partner.ending",
 }
 
 func (v *PartnerNotificationEventType) UnmarshalJSON(src []byte) error {

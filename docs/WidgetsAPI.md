@@ -8,6 +8,8 @@ Method | HTTP request | Description
 [**CreateWidget**](WidgetsAPI.md#CreateWidget) | **Post** /widgets | Create Widget
 [**GetWidgets**](WidgetsAPI.md#GetWidgets) | **Get** /widgets | List Widgets
 [**GetWidgetsBatch**](WidgetsAPI.md#GetWidgetsBatch) | **Post** /widgets/batch | Get Widgets Batch
+[**RemoveWidgetManagedUser**](WidgetsAPI.md#RemoveWidgetManagedUser) | **Delete** /widgets/{id}/managed-user | Take a Widget&#39;s Managed User Label Off
+[**SetWidgetManagedUser**](WidgetsAPI.md#SetWidgetManagedUser) | **Put** /widgets/{id}/managed-user | Move a Widget to Another Managed User
 
 
 
@@ -176,9 +178,9 @@ import (
 func main() {
 	page := int32(56) // int32 | Page to return, counting from 1. Giving `page` or `size` turns paging on. (optional)
 	size := int32(56) // int32 | How many widgets a page holds (20 when `page` is given without it). Giving `page` or `size` turns paging on. (optional)
-	canvasId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the widgets on this canvas. The list is returned whole. (optional)
-	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the widgets made for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. (optional)
-	managedUserExternalId := "managedUserExternalId_example" // string | List only the widgets made for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both. (optional)
+	canvasId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Find the widget on this canvas. A canvas holds one widget, so the list has one widget, or none while the canvas is empty. The list is returned whole. (optional)
+	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the widgets made for this managed user (Widgetic's id for the user). Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. (optional)
+	managedUserExternalId := "managedUserExternalId_example" // string | List only the widgets made for the managed user you registered with this `externalId` (your own identifier for the user). Partners only. Send this or `managedUserId`, not both. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -205,9 +207,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int32** | Page to return, counting from 1. Giving &#x60;page&#x60; or &#x60;size&#x60; turns paging on. | 
  **size** | **int32** | How many widgets a page holds (20 when &#x60;page&#x60; is given without it). Giving &#x60;page&#x60; or &#x60;size&#x60; turns paging on. | 
- **canvasId** | **string** | List only the widgets on this canvas. The list is returned whole. | 
- **managedUserId** | **string** | List only the widgets made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. | 
- **managedUserExternalId** | **string** | List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. | 
+ **canvasId** | **string** | Find the widget on this canvas. A canvas holds one widget, so the list has one widget, or none while the canvas is empty. The list is returned whole. | 
+ **managedUserId** | **string** | List only the widgets made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. | 
+ **managedUserExternalId** | **string** | List only the widgets made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. | 
 
 ### Return type
 
@@ -278,6 +280,148 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetWidgetsBatchResponse**](GetWidgetsBatchResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RemoveWidgetManagedUser
+
+> ManagedUserLabelResponse RemoveWidgetManagedUser(ctx, id).Execute()
+
+Take a Widget's Managed User Label Off
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Widget ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WidgetsAPI.RemoveWidgetManagedUser(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.RemoveWidgetManagedUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemoveWidgetManagedUser`: ManagedUserLabelResponse
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.RemoveWidgetManagedUser`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Widget ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRemoveWidgetManagedUserRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ManagedUserLabelResponse**](ManagedUserLabelResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetWidgetManagedUser
+
+> ManagedUserLabelResponse SetWidgetManagedUser(ctx, id).ManagedUserReference(managedUserReference).Execute()
+
+Move a Widget to Another Managed User
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Widget ID
+	managedUserReference := *openapiclient.NewManagedUserReference() // ManagedUserReference | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WidgetsAPI.SetWidgetManagedUser(context.Background(), id).ManagedUserReference(managedUserReference).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WidgetsAPI.SetWidgetManagedUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetWidgetManagedUser`: ManagedUserLabelResponse
+	fmt.Fprintf(os.Stdout, "Response from `WidgetsAPI.SetWidgetManagedUser`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Widget ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSetWidgetManagedUserRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **managedUserReference** | [**ManagedUserReference**](ManagedUserReference.md) |  | 
+
+### Return type
+
+[**ManagedUserLabelResponse**](ManagedUserLabelResponse.md)
 
 ### Authorization
 

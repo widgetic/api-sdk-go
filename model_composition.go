@@ -24,8 +24,6 @@ var _ MappedNullable = &Composition{}
 type Composition struct {
 	// Unique identifier for the composition
 	Id string `json:"id"`
-	// ID of the user who created the composition
-	CreatorId string `json:"creatorId"`
 	// ID of the widget this composition is based on
 	WidgetId string `json:"widgetId"`
 	// Name of the composition
@@ -44,17 +42,12 @@ type Composition struct {
 	EmbedSettings map[string]interface{} `json:"embedSettings,omitempty"`
 	// Design settings for the composition
 	Design map[string]interface{} `json:"design,omitempty"`
-	// Legacy. The id of a Neon database that an earlier version made for this composition. A composition now keeps its tables in a schema of its own (named `comp_` followed by its id) in a database shared with other compositions, so new compositions have none.
-	DatabaseId *string `json:"databaseId,omitempty"`
 	// ID of the project this composition belongs to
 	ProjectId *string `json:"projectId,omitempty"`
 	// The managed user the composition was made for, or null when it is your own. List one managed user's compositions with the `managedUserId` or `managedUserExternalId` query parameter of `getAllCompositions`.
 	ManagedUserId NullableString `json:"managedUserId,omitempty"`
-	// Whether the widget the composition is made from is drawn straight into the page, without a frame (`true`), or inside a frame (`false`). `null` when the widget has no published version yet. It is a fact about the widget's published version, so every composition of one widget answers the same, and it changes when you publish another version. It cannot be set. Only `getCompositionById` returns it: the other calls that return a composition leave it out, and so does that one on the rare occasion the answer could not be worked out just then (ask again). 
-	Direct NullableBool `json:"direct,omitempty"`
-	LastEditedBy NullableCompositionLastEditedBy `json:"lastEditedBy,omitempty"`
-	// When that latest change was made. Present whenever `lastEditedBy` is.
-	LastEditedAt NullableTime `json:"lastEditedAt,omitempty"`
+	// Your own id for that managed user (the `externalId` you registered it with). Only in the contents of a project of a partner's own workspace (`getProjectContents`); null for what is the account's own.
+	ManagedUserExternalId NullableString `json:"managedUserExternalId,omitempty"`
 }
 
 type _Composition Composition
@@ -63,10 +56,9 @@ type _Composition Composition
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewComposition(id string, creatorId string, widgetId string, name string, content map[string]interface{}, status string, createdAt time.Time, updatedAt time.Time) *Composition {
+func NewComposition(id string, widgetId string, name string, content map[string]interface{}, status string, createdAt time.Time, updatedAt time.Time) *Composition {
 	this := Composition{}
 	this.Id = id
-	this.CreatorId = creatorId
 	this.WidgetId = widgetId
 	this.Name = name
 	this.Content = content
@@ -106,30 +98,6 @@ func (o *Composition) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *Composition) SetId(v string) {
 	o.Id = v
-}
-
-// GetCreatorId returns the CreatorId field value
-func (o *Composition) GetCreatorId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatorId
-}
-
-// GetCreatorIdOk returns a tuple with the CreatorId field value
-// and a boolean to check if the value has been set.
-func (o *Composition) GetCreatorIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.CreatorId, true
-}
-
-// SetCreatorId sets field value
-func (o *Composition) SetCreatorId(v string) {
-	o.CreatorId = v
 }
 
 // GetWidgetId returns the WidgetId field value
@@ -372,38 +340,6 @@ func (o *Composition) SetDesign(v map[string]interface{}) {
 	o.Design = v
 }
 
-// GetDatabaseId returns the DatabaseId field value if set, zero value otherwise.
-func (o *Composition) GetDatabaseId() string {
-	if o == nil || IsNil(o.DatabaseId) {
-		var ret string
-		return ret
-	}
-	return *o.DatabaseId
-}
-
-// GetDatabaseIdOk returns a tuple with the DatabaseId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Composition) GetDatabaseIdOk() (*string, bool) {
-	if o == nil || IsNil(o.DatabaseId) {
-		return nil, false
-	}
-	return o.DatabaseId, true
-}
-
-// HasDatabaseId returns a boolean if a field has been set.
-func (o *Composition) HasDatabaseId() bool {
-	if o != nil && !IsNil(o.DatabaseId) {
-		return true
-	}
-
-	return false
-}
-
-// SetDatabaseId gets a reference to the given string and assigns it to the DatabaseId field.
-func (o *Composition) SetDatabaseId(v string) {
-	o.DatabaseId = &v
-}
-
 // GetProjectId returns the ProjectId field value if set, zero value otherwise.
 func (o *Composition) GetProjectId() string {
 	if o == nil || IsNil(o.ProjectId) {
@@ -478,130 +414,46 @@ func (o *Composition) UnsetManagedUserId() {
 	o.ManagedUserId.Unset()
 }
 
-// GetDirect returns the Direct field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Composition) GetDirect() bool {
-	if o == nil || IsNil(o.Direct.Get()) {
-		var ret bool
+// GetManagedUserExternalId returns the ManagedUserExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Composition) GetManagedUserExternalId() string {
+	if o == nil || IsNil(o.ManagedUserExternalId.Get()) {
+		var ret string
 		return ret
 	}
-	return *o.Direct.Get()
+	return *o.ManagedUserExternalId.Get()
 }
 
-// GetDirectOk returns a tuple with the Direct field value if set, nil otherwise
+// GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Composition) GetDirectOk() (*bool, bool) {
+func (o *Composition) GetManagedUserExternalIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Direct.Get(), o.Direct.IsSet()
+	return o.ManagedUserExternalId.Get(), o.ManagedUserExternalId.IsSet()
 }
 
-// HasDirect returns a boolean if a field has been set.
-func (o *Composition) HasDirect() bool {
-	if o != nil && o.Direct.IsSet() {
+// HasManagedUserExternalId returns a boolean if a field has been set.
+func (o *Composition) HasManagedUserExternalId() bool {
+	if o != nil && o.ManagedUserExternalId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDirect gets a reference to the given NullableBool and assigns it to the Direct field.
-func (o *Composition) SetDirect(v bool) {
-	o.Direct.Set(&v)
+// SetManagedUserExternalId gets a reference to the given NullableString and assigns it to the ManagedUserExternalId field.
+func (o *Composition) SetManagedUserExternalId(v string) {
+	o.ManagedUserExternalId.Set(&v)
 }
-// SetDirectNil sets the value for Direct to be an explicit nil
-func (o *Composition) SetDirectNil() {
-	o.Direct.Set(nil)
-}
-
-// UnsetDirect ensures that no value is present for Direct, not even an explicit nil
-func (o *Composition) UnsetDirect() {
-	o.Direct.Unset()
+// SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+func (o *Composition) SetManagedUserExternalIdNil() {
+	o.ManagedUserExternalId.Set(nil)
 }
 
-// GetLastEditedBy returns the LastEditedBy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Composition) GetLastEditedBy() CompositionLastEditedBy {
-	if o == nil || IsNil(o.LastEditedBy.Get()) {
-		var ret CompositionLastEditedBy
-		return ret
-	}
-	return *o.LastEditedBy.Get()
-}
-
-// GetLastEditedByOk returns a tuple with the LastEditedBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Composition) GetLastEditedByOk() (*CompositionLastEditedBy, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LastEditedBy.Get(), o.LastEditedBy.IsSet()
-}
-
-// HasLastEditedBy returns a boolean if a field has been set.
-func (o *Composition) HasLastEditedBy() bool {
-	if o != nil && o.LastEditedBy.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastEditedBy gets a reference to the given NullableCompositionLastEditedBy and assigns it to the LastEditedBy field.
-func (o *Composition) SetLastEditedBy(v CompositionLastEditedBy) {
-	o.LastEditedBy.Set(&v)
-}
-// SetLastEditedByNil sets the value for LastEditedBy to be an explicit nil
-func (o *Composition) SetLastEditedByNil() {
-	o.LastEditedBy.Set(nil)
-}
-
-// UnsetLastEditedBy ensures that no value is present for LastEditedBy, not even an explicit nil
-func (o *Composition) UnsetLastEditedBy() {
-	o.LastEditedBy.Unset()
-}
-
-// GetLastEditedAt returns the LastEditedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Composition) GetLastEditedAt() time.Time {
-	if o == nil || IsNil(o.LastEditedAt.Get()) {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastEditedAt.Get()
-}
-
-// GetLastEditedAtOk returns a tuple with the LastEditedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Composition) GetLastEditedAtOk() (*time.Time, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LastEditedAt.Get(), o.LastEditedAt.IsSet()
-}
-
-// HasLastEditedAt returns a boolean if a field has been set.
-func (o *Composition) HasLastEditedAt() bool {
-	if o != nil && o.LastEditedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastEditedAt gets a reference to the given NullableTime and assigns it to the LastEditedAt field.
-func (o *Composition) SetLastEditedAt(v time.Time) {
-	o.LastEditedAt.Set(&v)
-}
-// SetLastEditedAtNil sets the value for LastEditedAt to be an explicit nil
-func (o *Composition) SetLastEditedAtNil() {
-	o.LastEditedAt.Set(nil)
-}
-
-// UnsetLastEditedAt ensures that no value is present for LastEditedAt, not even an explicit nil
-func (o *Composition) UnsetLastEditedAt() {
-	o.LastEditedAt.Unset()
+// UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
+func (o *Composition) UnsetManagedUserExternalId() {
+	o.ManagedUserExternalId.Unset()
 }
 
 func (o Composition) MarshalJSON() ([]byte, error) {
@@ -615,7 +467,6 @@ func (o Composition) MarshalJSON() ([]byte, error) {
 func (o Composition) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["creatorId"] = o.CreatorId
 	toSerialize["widgetId"] = o.WidgetId
 	toSerialize["name"] = o.Name
 	toSerialize["content"] = o.Content
@@ -631,23 +482,14 @@ func (o Composition) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Design) {
 		toSerialize["design"] = o.Design
 	}
-	if !IsNil(o.DatabaseId) {
-		toSerialize["databaseId"] = o.DatabaseId
-	}
 	if !IsNil(o.ProjectId) {
 		toSerialize["projectId"] = o.ProjectId
 	}
 	if o.ManagedUserId.IsSet() {
 		toSerialize["managedUserId"] = o.ManagedUserId.Get()
 	}
-	if o.Direct.IsSet() {
-		toSerialize["direct"] = o.Direct.Get()
-	}
-	if o.LastEditedBy.IsSet() {
-		toSerialize["lastEditedBy"] = o.LastEditedBy.Get()
-	}
-	if o.LastEditedAt.IsSet() {
-		toSerialize["lastEditedAt"] = o.LastEditedAt.Get()
+	if o.ManagedUserExternalId.IsSet() {
+		toSerialize["managedUserExternalId"] = o.ManagedUserExternalId.Get()
 	}
 	return toSerialize, nil
 }
@@ -658,7 +500,6 @@ func (o *Composition) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"creatorId",
 		"widgetId",
 		"name",
 		"content",

@@ -92,16 +92,16 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/1.11.151/go",
+		UserAgent:        "OpenAPI-Generator/3.10.0/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
 				URL: "https://api.widgetic.com/v1",
-				Description: "Development server",
+				Description: "Production server",
 				Variables: map[string]ServerVariable{
 					"env": ServerVariable{
 						Description: "Environment",
-						DefaultValue: "development",
+						DefaultValue: "production",
 					},
 					"apiUrl": ServerVariable{
 						Description: "API URL",
@@ -116,12 +116,6 @@ func NewConfiguration() *Configuration {
 		},
 		OperationServers: map[string]ServerConfigurations{
 			"PublicEmbedAPIService.CallPublicCompositionAdapter": {
-				{
-					URL: "https://api.widgetic.com",
-					Description: "The public embed routes are served at the root of the API host, not under /v1.",
-				},
-			},
-			"PublicEmbedAPIService.ClearPublicCompositionEntries": {
 				{
 					URL: "https://api.widgetic.com",
 					Description: "The public embed routes are served at the root of the API host, not under /v1.",

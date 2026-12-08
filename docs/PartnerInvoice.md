@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **PartnerId** | Pointer to **NullableString** |  | [optional] 
 **Number** | Pointer to **NullableString** | The number printed on the invoice, once it has been issued | [optional] 
 **Description** | Pointer to **NullableString** | What the invoice is for | [optional] 
+**Purpose** | Pointer to **string** | Which kind of invoice this is. &#x60;contract&#x60; is what the partner agreed to pay: one that is unpaid past its due day puts the partner in payment arrears. &#x60;extra_credits&#x60; is credits the partner chose to buy on top of the contract: nothing waits for it, and its credits are added when it is paid. Every invoice that does not say otherwise is a contract invoice.  | [optional] 
 **Amount** | Pointer to **float32** | Total, in dollars. The price plus the tax (the same number as &#x60;total&#x60;) | [optional] 
 **Subtotal** | Pointer to **float32** | The price, before tax, in dollars | [optional] 
 **TaxAmount** | Pointer to **float32** | The tax on the price, in dollars. 0 when there is none, for example under the EU reverse charge | [optional] 
@@ -178,6 +179,31 @@ HasDescription returns a boolean if a field has been set.
 `func (o *PartnerInvoice) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetPurpose
+
+`func (o *PartnerInvoice) GetPurpose() string`
+
+GetPurpose returns the Purpose field if non-nil, zero value otherwise.
+
+### GetPurposeOk
+
+`func (o *PartnerInvoice) GetPurposeOk() (*string, bool)`
+
+GetPurposeOk returns a tuple with the Purpose field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPurpose
+
+`func (o *PartnerInvoice) SetPurpose(v string)`
+
+SetPurpose sets Purpose field to given value.
+
+### HasPurpose
+
+`func (o *PartnerInvoice) HasPurpose() bool`
+
+HasPurpose returns a boolean if a field has been set.
+
 ### GetAmount
 
 `func (o *PartnerInvoice) GetAmount() float32`

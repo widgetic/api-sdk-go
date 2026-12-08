@@ -19,10 +19,11 @@ import (
 // checks if the BrandKitViewOwner type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BrandKitViewOwner{}
 
-// BrandKitViewOwner struct for BrandKitViewOwner
+// BrandKitViewOwner The workspace the kit belongs to. Every kit belongs to a workspace.
 type BrandKitViewOwner struct {
 	Type string `json:"type"`
-	OrganizationId NullableString `json:"organizationId"`
+	// The workspace the kit belongs to.
+	OrganizationId string `json:"organizationId"`
 }
 
 type _BrandKitViewOwner BrandKitViewOwner
@@ -31,7 +32,7 @@ type _BrandKitViewOwner BrandKitViewOwner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBrandKitViewOwner(type_ string, organizationId NullableString) *BrandKitViewOwner {
+func NewBrandKitViewOwner(type_ string, organizationId string) *BrandKitViewOwner {
 	this := BrandKitViewOwner{}
 	this.Type = type_
 	this.OrganizationId = organizationId
@@ -71,29 +72,27 @@ func (o *BrandKitViewOwner) SetType(v string) {
 }
 
 // GetOrganizationId returns the OrganizationId field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *BrandKitViewOwner) GetOrganizationId() string {
-	if o == nil || o.OrganizationId.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.OrganizationId.Get()
+	return o.OrganizationId
 }
 
 // GetOrganizationIdOk returns a tuple with the OrganizationId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BrandKitViewOwner) GetOrganizationIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.OrganizationId.Get(), o.OrganizationId.IsSet()
+	return &o.OrganizationId, true
 }
 
 // SetOrganizationId sets field value
 func (o *BrandKitViewOwner) SetOrganizationId(v string) {
-	o.OrganizationId.Set(&v)
+	o.OrganizationId = v
 }
 
 func (o BrandKitViewOwner) MarshalJSON() ([]byte, error) {
@@ -107,7 +106,7 @@ func (o BrandKitViewOwner) MarshalJSON() ([]byte, error) {
 func (o BrandKitViewOwner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
-	toSerialize["organizationId"] = o.OrganizationId.Get()
+	toSerialize["organizationId"] = o.OrganizationId
 	return toSerialize, nil
 }
 

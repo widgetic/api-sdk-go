@@ -19,7 +19,7 @@ import (
 // checks if the PartnerPresetCopy type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PartnerPresetCopy{}
 
-// PartnerPresetCopy Where the copy of a preset is. Open the widget creator on `canvasId` and `widgetId`.
+// PartnerPresetCopy Where the copy of a preset is. Open the Widget Creator on `canvasId` and `widgetId`.
 type PartnerPresetCopy struct {
 	PresetKey string `json:"presetKey"`
 	// The managed user the copy was made for

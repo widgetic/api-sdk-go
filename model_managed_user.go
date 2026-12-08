@@ -36,6 +36,11 @@ type ManagedUser struct {
 	CreatedAt time.Time `json:"createdAt"`
 	// Timestamp when the managed user was last updated
 	UpdatedAt time.Time `json:"updatedAt"`
+	// The managed user's own project: the hidden project, in your partner workspace, where everything this user makes is filed (its widgets, compositions, files, A/B tests, translations and workflows). It is made with the user, is never listed among your projects, and is opened from the Managed users tab of the dashboard. `null` for a user that has none yet (its partner has no workspace for it); absent when it could not be read (read again). 
+	ProjectId NullableString `json:"projectId,omitempty"`
+	// The last time something was filed under this managed user (a widget, an embed, a file, a workflow, a canvas). It is stamped at most once in a few minutes, so it is \"about when\", never to the second. A managed user that existed before this field was added starts at the time the field was added. 
+	LastActivityAt *time.Time `json:"lastActivityAt,omitempty"`
+	Counts *ManagedUserContentCounts `json:"counts,omitempty"`
 }
 
 type _ManagedUser ManagedUser
@@ -256,6 +261,112 @@ func (o *ManagedUser) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
+// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedUser) GetProjectId() string {
+	if o == nil || IsNil(o.ProjectId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedUser) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// HasProjectId returns a boolean if a field has been set.
+func (o *ManagedUser) HasProjectId() bool {
+	if o != nil && o.ProjectId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+func (o *ManagedUser) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
+}
+// SetProjectIdNil sets the value for ProjectId to be an explicit nil
+func (o *ManagedUser) SetProjectIdNil() {
+	o.ProjectId.Set(nil)
+}
+
+// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+func (o *ManagedUser) UnsetProjectId() {
+	o.ProjectId.Unset()
+}
+
+// GetLastActivityAt returns the LastActivityAt field value if set, zero value otherwise.
+func (o *ManagedUser) GetLastActivityAt() time.Time {
+	if o == nil || IsNil(o.LastActivityAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastActivityAt
+}
+
+// GetLastActivityAtOk returns a tuple with the LastActivityAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedUser) GetLastActivityAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.LastActivityAt) {
+		return nil, false
+	}
+	return o.LastActivityAt, true
+}
+
+// HasLastActivityAt returns a boolean if a field has been set.
+func (o *ManagedUser) HasLastActivityAt() bool {
+	if o != nil && !IsNil(o.LastActivityAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetLastActivityAt gets a reference to the given time.Time and assigns it to the LastActivityAt field.
+func (o *ManagedUser) SetLastActivityAt(v time.Time) {
+	o.LastActivityAt = &v
+}
+
+// GetCounts returns the Counts field value if set, zero value otherwise.
+func (o *ManagedUser) GetCounts() ManagedUserContentCounts {
+	if o == nil || IsNil(o.Counts) {
+		var ret ManagedUserContentCounts
+		return ret
+	}
+	return *o.Counts
+}
+
+// GetCountsOk returns a tuple with the Counts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedUser) GetCountsOk() (*ManagedUserContentCounts, bool) {
+	if o == nil || IsNil(o.Counts) {
+		return nil, false
+	}
+	return o.Counts, true
+}
+
+// HasCounts returns a boolean if a field has been set.
+func (o *ManagedUser) HasCounts() bool {
+	if o != nil && !IsNil(o.Counts) {
+		return true
+	}
+
+	return false
+}
+
+// SetCounts gets a reference to the given ManagedUserContentCounts and assigns it to the Counts field.
+func (o *ManagedUser) SetCounts(v ManagedUserContentCounts) {
+	o.Counts = &v
+}
+
 func (o ManagedUser) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -277,6 +388,15 @@ func (o ManagedUser) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+	if o.ProjectId.IsSet() {
+		toSerialize["projectId"] = o.ProjectId.Get()
+	}
+	if !IsNil(o.LastActivityAt) {
+		toSerialize["lastActivityAt"] = o.LastActivityAt
+	}
+	if !IsNil(o.Counts) {
+		toSerialize["counts"] = o.Counts
+	}
 	return toSerialize, nil
 }
 

@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique identifier for the composition | 
-**CreatorId** | **string** | ID of the user who created the composition | 
 **WidgetId** | **string** | ID of the widget this composition is based on | 
 **Name** | **string** | Name of the composition | 
 **Content** | **map[string]interface{}** | Content data for the composition | 
@@ -15,18 +14,15 @@ Name | Type | Description | Notes
 **UpdatedAt** | **time.Time** | When the composition was last updated | 
 **EmbedSettings** | Pointer to **map[string]interface{}** | Settings for embedding the composition | [optional] 
 **Design** | Pointer to **map[string]interface{}** | Design settings for the composition | [optional] 
-**DatabaseId** | Pointer to **string** | Legacy. The id of a Neon database that an earlier version made for this composition. A composition now keeps its tables in a schema of its own (named &#x60;comp_&#x60; followed by its id) in a database shared with other compositions, so new compositions have none. | [optional] 
 **ProjectId** | Pointer to **string** | ID of the project this composition belongs to | [optional] 
 **ManagedUserId** | Pointer to **NullableString** | The managed user the composition was made for, or null when it is your own. List one managed user&#39;s compositions with the &#x60;managedUserId&#x60; or &#x60;managedUserExternalId&#x60; query parameter of &#x60;getAllCompositions&#x60;. | [optional] 
-**Direct** | Pointer to **NullableBool** | Whether the widget the composition is made from is drawn straight into the page, without a frame (&#x60;true&#x60;), or inside a frame (&#x60;false&#x60;). &#x60;null&#x60; when the widget has no published version yet. It is a fact about the widget&#39;s published version, so every composition of one widget answers the same, and it changes when you publish another version. It cannot be set. Only &#x60;getCompositionById&#x60; returns it: the other calls that return a composition leave it out, and so does that one on the rare occasion the answer could not be worked out just then (ask again).  | [optional] 
-**LastEditedBy** | Pointer to [**NullableCompositionLastEditedBy**](CompositionLastEditedBy.md) |  | [optional] 
-**LastEditedAt** | Pointer to **NullableTime** | When that latest change was made. Present whenever &#x60;lastEditedBy&#x60; is. | [optional] 
+**ManagedUserExternalId** | Pointer to **NullableString** | Your own id for that managed user (the &#x60;externalId&#x60; you registered it with). Only in the contents of a project of a partner&#39;s own workspace (&#x60;getProjectContents&#x60;); null for what is the account&#39;s own. | [optional] 
 
 ## Methods
 
 ### NewComposition
 
-`func NewComposition(id string, creatorId string, widgetId string, name string, content map[string]interface{}, status string, createdAt time.Time, updatedAt time.Time, ) *Composition`
+`func NewComposition(id string, widgetId string, name string, content map[string]interface{}, status string, createdAt time.Time, updatedAt time.Time, ) *Composition`
 
 NewComposition instantiates a new Composition object
 This constructor will assign default values to properties that have it defined,
@@ -59,26 +55,6 @@ and a boolean to check if the value has been set.
 `func (o *Composition) SetId(v string)`
 
 SetId sets Id field to given value.
-
-
-### GetCreatorId
-
-`func (o *Composition) GetCreatorId() string`
-
-GetCreatorId returns the CreatorId field if non-nil, zero value otherwise.
-
-### GetCreatorIdOk
-
-`func (o *Composition) GetCreatorIdOk() (*string, bool)`
-
-GetCreatorIdOk returns a tuple with the CreatorId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCreatorId
-
-`func (o *Composition) SetCreatorId(v string)`
-
-SetCreatorId sets CreatorId field to given value.
 
 
 ### GetWidgetId
@@ -276,31 +252,6 @@ SetDesign sets Design field to given value.
 
 HasDesign returns a boolean if a field has been set.
 
-### GetDatabaseId
-
-`func (o *Composition) GetDatabaseId() string`
-
-GetDatabaseId returns the DatabaseId field if non-nil, zero value otherwise.
-
-### GetDatabaseIdOk
-
-`func (o *Composition) GetDatabaseIdOk() (*string, bool)`
-
-GetDatabaseIdOk returns a tuple with the DatabaseId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDatabaseId
-
-`func (o *Composition) SetDatabaseId(v string)`
-
-SetDatabaseId sets DatabaseId field to given value.
-
-### HasDatabaseId
-
-`func (o *Composition) HasDatabaseId() bool`
-
-HasDatabaseId returns a boolean if a field has been set.
-
 ### GetProjectId
 
 `func (o *Composition) GetProjectId() string`
@@ -361,111 +312,41 @@ HasManagedUserId returns a boolean if a field has been set.
 `func (o *Composition) UnsetManagedUserId()`
 
 UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
-### GetDirect
+### GetManagedUserExternalId
 
-`func (o *Composition) GetDirect() bool`
+`func (o *Composition) GetManagedUserExternalId() string`
 
-GetDirect returns the Direct field if non-nil, zero value otherwise.
+GetManagedUserExternalId returns the ManagedUserExternalId field if non-nil, zero value otherwise.
 
-### GetDirectOk
+### GetManagedUserExternalIdOk
 
-`func (o *Composition) GetDirectOk() (*bool, bool)`
+`func (o *Composition) GetManagedUserExternalIdOk() (*string, bool)`
 
-GetDirectOk returns a tuple with the Direct field if it's non-nil, zero value otherwise
+GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDirect
+### SetManagedUserExternalId
 
-`func (o *Composition) SetDirect(v bool)`
+`func (o *Composition) SetManagedUserExternalId(v string)`
 
-SetDirect sets Direct field to given value.
+SetManagedUserExternalId sets ManagedUserExternalId field to given value.
 
-### HasDirect
+### HasManagedUserExternalId
 
-`func (o *Composition) HasDirect() bool`
+`func (o *Composition) HasManagedUserExternalId() bool`
 
-HasDirect returns a boolean if a field has been set.
+HasManagedUserExternalId returns a boolean if a field has been set.
 
-### SetDirectNil
+### SetManagedUserExternalIdNil
 
-`func (o *Composition) SetDirectNil(b bool)`
+`func (o *Composition) SetManagedUserExternalIdNil(b bool)`
 
- SetDirectNil sets the value for Direct to be an explicit nil
+ SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
 
-### UnsetDirect
-`func (o *Composition) UnsetDirect()`
+### UnsetManagedUserExternalId
+`func (o *Composition) UnsetManagedUserExternalId()`
 
-UnsetDirect ensures that no value is present for Direct, not even an explicit nil
-### GetLastEditedBy
-
-`func (o *Composition) GetLastEditedBy() CompositionLastEditedBy`
-
-GetLastEditedBy returns the LastEditedBy field if non-nil, zero value otherwise.
-
-### GetLastEditedByOk
-
-`func (o *Composition) GetLastEditedByOk() (*CompositionLastEditedBy, bool)`
-
-GetLastEditedByOk returns a tuple with the LastEditedBy field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLastEditedBy
-
-`func (o *Composition) SetLastEditedBy(v CompositionLastEditedBy)`
-
-SetLastEditedBy sets LastEditedBy field to given value.
-
-### HasLastEditedBy
-
-`func (o *Composition) HasLastEditedBy() bool`
-
-HasLastEditedBy returns a boolean if a field has been set.
-
-### SetLastEditedByNil
-
-`func (o *Composition) SetLastEditedByNil(b bool)`
-
- SetLastEditedByNil sets the value for LastEditedBy to be an explicit nil
-
-### UnsetLastEditedBy
-`func (o *Composition) UnsetLastEditedBy()`
-
-UnsetLastEditedBy ensures that no value is present for LastEditedBy, not even an explicit nil
-### GetLastEditedAt
-
-`func (o *Composition) GetLastEditedAt() time.Time`
-
-GetLastEditedAt returns the LastEditedAt field if non-nil, zero value otherwise.
-
-### GetLastEditedAtOk
-
-`func (o *Composition) GetLastEditedAtOk() (*time.Time, bool)`
-
-GetLastEditedAtOk returns a tuple with the LastEditedAt field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLastEditedAt
-
-`func (o *Composition) SetLastEditedAt(v time.Time)`
-
-SetLastEditedAt sets LastEditedAt field to given value.
-
-### HasLastEditedAt
-
-`func (o *Composition) HasLastEditedAt() bool`
-
-HasLastEditedAt returns a boolean if a field has been set.
-
-### SetLastEditedAtNil
-
-`func (o *Composition) SetLastEditedAtNil(b bool)`
-
- SetLastEditedAtNil sets the value for LastEditedAt to be an explicit nil
-
-### UnsetLastEditedAt
-`func (o *Composition) UnsetLastEditedAt()`
-
-UnsetLastEditedAt ensures that no value is present for LastEditedAt, not even an explicit nil
+UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

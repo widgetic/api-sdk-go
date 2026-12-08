@@ -38,35 +38,6 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test UsersAPIService CreateUserApiKey", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.UsersAPI.CreateUserApiKey(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService DeleteUserApiKey", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-		var keyId string
-
-		resp, httpRes, err := apiClient.UsersAPI.DeleteUserApiKey(context.Background(), id, keyId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test UsersAPIService GetUserAdapterConnections", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -74,35 +45,6 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var userId string
 
 		resp, httpRes, err := apiClient.UsersAPI.GetUserAdapterConnections(context.Background(), userId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService GetUserApiKeyUsageLogs", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-		var keyId string
-
-		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeyUsageLogs(context.Background(), id, keyId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService GetUserApiKeys", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.UsersAPI.GetUserApiKeys(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -135,21 +77,6 @@ func Test_widgetic_UsersAPIService(t *testing.T) {
 		var credentialKey string
 
 		resp, httpRes, err := apiClient.UsersAPI.SetUserAdapterConnection(context.Background(), userId, adapterId, credentialKey).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UsersAPIService UpdateUserApiKey", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-		var keyId string
-
-		resp, httpRes, err := apiClient.UsersAPI.UpdateUserApiKey(context.Background(), id, keyId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

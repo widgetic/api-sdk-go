@@ -25,11 +25,11 @@ type CreateCanvasRequest struct {
 	PersistenceKey string `json:"persistenceKey"`
 	// JSON content of the canvas, containing layout and configuration
 	CanvasContent map[string]interface{} `json:"canvasContent,omitempty"`
-	// Optional primary widget id (usually set after widget create)
+	// Optional. The widget the canvas is for. A canvas holds one widget, and making a widget on the canvas sets this by itself.
 	PrimaryWidgetId NullableString `json:"primaryWidgetId,omitempty"`
-	// Make the canvas for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. The tag is set here and does not change afterwards.
+	// Make the canvas for this managed user (Widgetic's id for the user). Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. The tag is set here and does not change afterwards.
 	ManagedUserId NullableString `json:"managedUserId,omitempty"`
-	// Make the canvas for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both.
+	// Make the canvas for the managed user you registered with this `externalId` (your own identifier for the user). Partners only. Send this or `managedUserId`, not both.
 	ManagedUserExternalId NullableString `json:"managedUserExternalId,omitempty"`
 	// Project this canvas belongs to. Empty canvases show on that project's list.
 	ProjectId NullableString `json:"projectId,omitempty"`

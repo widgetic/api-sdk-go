@@ -24,8 +24,13 @@ type ValidateToken200ResponseData struct {
 	TokenType *string `json:"tokenType,omitempty"`
 	Scopes []string `json:"scopes,omitempty"`
 	UserId *string `json:"userId,omitempty"`
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+	// When the credential stops working. An API key made with an expiry reports it; a key that was made with none reports null, as does a signed-in session. A key that renews while it is used (the token the CLI is given when a person signs in from a browser, `renewsWhileUsed`) reports the expiry it has now, and every day it is used moves it forward, so it is reached only by a key that is left alone.
+	ExpiresAt NullableTime `json:"expiresAt,omitempty"`
+	// True for a key whose expiry moves forward every time it is used (the CLI's token: it ends 30 days after it was last used), so a program that shows `expiresAt` can say that the date is not a deadline for a key that is in use. False for every other credential.
+	RenewsWhileUsed *bool `json:"renewsWhileUsed,omitempty"`
 	Workspace NullableValidateToken200ResponseDataWorkspace `json:"workspace,omitempty"`
+	// The projects the credential is limited to, in the order they were chosen. Null for a credential that is not limited to projects: it reaches every project its person may use.
+	Projects []ValidateToken200ResponseDataProjectsInner `json:"projects,omitempty"`
 }
 
 // NewValidateToken200ResponseData instantiates a new ValidateToken200ResponseData object
@@ -173,36 +178,78 @@ func (o *ValidateToken200ResponseData) SetUserId(v string) {
 	o.UserId = &v
 }
 
-// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise.
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ValidateToken200ResponseData) GetExpiresAt() time.Time {
-	if o == nil || IsNil(o.ExpiresAt) {
+	if o == nil || IsNil(o.ExpiresAt.Get()) {
 		var ret time.Time
 		return ret
 	}
-	return *o.ExpiresAt
+	return *o.ExpiresAt.Get()
 }
 
 // GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ValidateToken200ResponseData) GetExpiresAtOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.ExpiresAt) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ExpiresAt, true
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
 }
 
 // HasExpiresAt returns a boolean if a field has been set.
 func (o *ValidateToken200ResponseData) HasExpiresAt() bool {
-	if o != nil && !IsNil(o.ExpiresAt) {
+	if o != nil && o.ExpiresAt.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExpiresAt gets a reference to the given time.Time and assigns it to the ExpiresAt field.
+// SetExpiresAt gets a reference to the given NullableTime and assigns it to the ExpiresAt field.
 func (o *ValidateToken200ResponseData) SetExpiresAt(v time.Time) {
-	o.ExpiresAt = &v
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *ValidateToken200ResponseData) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *ValidateToken200ResponseData) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
+// GetRenewsWhileUsed returns the RenewsWhileUsed field value if set, zero value otherwise.
+func (o *ValidateToken200ResponseData) GetRenewsWhileUsed() bool {
+	if o == nil || IsNil(o.RenewsWhileUsed) {
+		var ret bool
+		return ret
+	}
+	return *o.RenewsWhileUsed
+}
+
+// GetRenewsWhileUsedOk returns a tuple with the RenewsWhileUsed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ValidateToken200ResponseData) GetRenewsWhileUsedOk() (*bool, bool) {
+	if o == nil || IsNil(o.RenewsWhileUsed) {
+		return nil, false
+	}
+	return o.RenewsWhileUsed, true
+}
+
+// HasRenewsWhileUsed returns a boolean if a field has been set.
+func (o *ValidateToken200ResponseData) HasRenewsWhileUsed() bool {
+	if o != nil && !IsNil(o.RenewsWhileUsed) {
+		return true
+	}
+
+	return false
+}
+
+// SetRenewsWhileUsed gets a reference to the given bool and assigns it to the RenewsWhileUsed field.
+func (o *ValidateToken200ResponseData) SetRenewsWhileUsed(v bool) {
+	o.RenewsWhileUsed = &v
 }
 
 // GetWorkspace returns the Workspace field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -247,6 +294,39 @@ func (o *ValidateToken200ResponseData) UnsetWorkspace() {
 	o.Workspace.Unset()
 }
 
+// GetProjects returns the Projects field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ValidateToken200ResponseData) GetProjects() []ValidateToken200ResponseDataProjectsInner {
+	if o == nil {
+		var ret []ValidateToken200ResponseDataProjectsInner
+		return ret
+	}
+	return o.Projects
+}
+
+// GetProjectsOk returns a tuple with the Projects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ValidateToken200ResponseData) GetProjectsOk() ([]ValidateToken200ResponseDataProjectsInner, bool) {
+	if o == nil || IsNil(o.Projects) {
+		return nil, false
+	}
+	return o.Projects, true
+}
+
+// HasProjects returns a boolean if a field has been set.
+func (o *ValidateToken200ResponseData) HasProjects() bool {
+	if o != nil && !IsNil(o.Projects) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjects gets a reference to the given []ValidateToken200ResponseDataProjectsInner and assigns it to the Projects field.
+func (o *ValidateToken200ResponseData) SetProjects(v []ValidateToken200ResponseDataProjectsInner) {
+	o.Projects = v
+}
+
 func (o ValidateToken200ResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -269,11 +349,17 @@ func (o ValidateToken200ResponseData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UserId) {
 		toSerialize["userId"] = o.UserId
 	}
-	if !IsNil(o.ExpiresAt) {
-		toSerialize["expiresAt"] = o.ExpiresAt
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expiresAt"] = o.ExpiresAt.Get()
+	}
+	if !IsNil(o.RenewsWhileUsed) {
+		toSerialize["renewsWhileUsed"] = o.RenewsWhileUsed
 	}
 	if o.Workspace.IsSet() {
 		toSerialize["workspace"] = o.Workspace.Get()
+	}
+	if o.Projects != nil {
+		toSerialize["projects"] = o.Projects
 	}
 	return toSerialize, nil
 }

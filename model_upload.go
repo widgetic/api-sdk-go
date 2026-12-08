@@ -19,7 +19,7 @@ import (
 // checks if the Upload type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Upload{}
 
-// Upload A file stored for the account that uploaded it.
+// Upload A file in a project's Files. A file a visitor sent through a widget stays with that widget and is in no project.
 type Upload struct {
 	Id string `json:"id"`
 	// The public address of the stored file
@@ -41,8 +41,12 @@ type Upload struct {
 	Source string `json:"source"`
 	WidgetId NullableString `json:"widget_id,omitempty"`
 	ConversationId NullableString `json:"conversation_id,omitempty"`
+	// The project whose Files the file is in. Everyone who can open the project can read the file, and everyone who can change what is in the project can delete it, whoever uploaded it. Null for a file a visitor sent through a widget (`widget-visitor-upload`) and for the brand kit's fonts and logos, which belong to the workspace.
+	ProjectId NullableString `json:"project_id,omitempty"`
 	// The managed user the file was uploaded for, or null when it is the account's own. List one managed user's files with the `managed_user_id` or `managed_user_external_id` query parameter of `listUploads`.
 	ManagedUserId NullableString `json:"managed_user_id,omitempty"`
+	// Your own id for that managed user (the `externalId` you registered it with). Only in the list of a partner's own workspace (`listUploads`); null for the account's own files.
+	ManagedUserExternalId NullableString `json:"managed_user_external_id,omitempty"`
 	// Where in the product the partner uses the file, or null when unknown
 	Purpose NullableString `json:"purpose,omitempty"`
 	// The Media Library folder the file belongs to when it is part of the brand kit (for example `Brand kit/Fonts/Inter` or `Brand kit/Logos`), or null for every other file
@@ -436,6 +440,48 @@ func (o *Upload) UnsetConversationId() {
 	o.ConversationId.Unset()
 }
 
+// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Upload) GetProjectId() string {
+	if o == nil || IsNil(o.ProjectId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Upload) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// HasProjectId returns a boolean if a field has been set.
+func (o *Upload) HasProjectId() bool {
+	if o != nil && o.ProjectId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+func (o *Upload) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
+}
+// SetProjectIdNil sets the value for ProjectId to be an explicit nil
+func (o *Upload) SetProjectIdNil() {
+	o.ProjectId.Set(nil)
+}
+
+// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+func (o *Upload) UnsetProjectId() {
+	o.ProjectId.Unset()
+}
+
 // GetManagedUserId returns the ManagedUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Upload) GetManagedUserId() string {
 	if o == nil || IsNil(o.ManagedUserId.Get()) {
@@ -476,6 +522,48 @@ func (o *Upload) SetManagedUserIdNil() {
 // UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
 func (o *Upload) UnsetManagedUserId() {
 	o.ManagedUserId.Unset()
+}
+
+// GetManagedUserExternalId returns the ManagedUserExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Upload) GetManagedUserExternalId() string {
+	if o == nil || IsNil(o.ManagedUserExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ManagedUserExternalId.Get()
+}
+
+// GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Upload) GetManagedUserExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ManagedUserExternalId.Get(), o.ManagedUserExternalId.IsSet()
+}
+
+// HasManagedUserExternalId returns a boolean if a field has been set.
+func (o *Upload) HasManagedUserExternalId() bool {
+	if o != nil && o.ManagedUserExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetManagedUserExternalId gets a reference to the given NullableString and assigns it to the ManagedUserExternalId field.
+func (o *Upload) SetManagedUserExternalId(v string) {
+	o.ManagedUserExternalId.Set(&v)
+}
+// SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+func (o *Upload) SetManagedUserExternalIdNil() {
+	o.ManagedUserExternalId.Set(nil)
+}
+
+// UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
+func (o *Upload) UnsetManagedUserExternalId() {
+	o.ManagedUserExternalId.Unset()
 }
 
 // GetPurpose returns the Purpose field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -592,8 +680,14 @@ func (o Upload) ToMap() (map[string]interface{}, error) {
 	if o.ConversationId.IsSet() {
 		toSerialize["conversation_id"] = o.ConversationId.Get()
 	}
+	if o.ProjectId.IsSet() {
+		toSerialize["project_id"] = o.ProjectId.Get()
+	}
 	if o.ManagedUserId.IsSet() {
 		toSerialize["managed_user_id"] = o.ManagedUserId.Get()
+	}
+	if o.ManagedUserExternalId.IsSet() {
+		toSerialize["managed_user_external_id"] = o.ManagedUserExternalId.Get()
 	}
 	if o.Purpose.IsSet() {
 		toSerialize["purpose"] = o.Purpose.Get()

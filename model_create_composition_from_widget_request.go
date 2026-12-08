@@ -26,6 +26,7 @@ type CreateCompositionFromWidgetRequest struct {
 	Design map[string]interface{} `json:"design,omitempty"`
 	EmbedSettings map[string]interface{} `json:"embedSettings,omitempty"`
 	Locale *string `json:"locale,omitempty"`
+	// The managed user the composition is made for (Widgetic's id for the user). Partners only, with an active partner API key. Leave it out when the widget is already tagged with a managed user; when you send it, it must match that tag.
 	ManagedUserId *string `json:"managedUserId,omitempty"`
 }
 

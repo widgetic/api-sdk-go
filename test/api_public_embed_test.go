@@ -38,21 +38,6 @@ func Test_widgetic_PublicEmbedAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test PublicEmbedAPIService ClearPublicCompositionEntries", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var compositionId string
-		var table string
-
-		resp, httpRes, err := apiClient.PublicEmbedAPI.ClearPublicCompositionEntries(context.Background(), compositionId, table).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test PublicEmbedAPIService CreatePublicCompositionEntry", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

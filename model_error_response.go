@@ -22,7 +22,7 @@ var _ MappedNullable = &ErrorResponse{}
 type ErrorResponse struct {
 	// Always `false` on a failure.
 	Success bool `json:"success"`
-	// The same text as `error.message`, for a caller that reads one line.
+	// The same text as `error.message`, for a caller that reads one line. Written for a person and possibly translated: match on `error.code`, not on this text.
 	Message string `json:"message"`
 	Error ErrorDetail `json:"error"`
 	AdditionalProperties map[string]interface{}

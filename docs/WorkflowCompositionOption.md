@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Name** | **string** |  | 
+**ProjectId** | **NullableString** | The project the composition is in. A workflow chains only the compositions of its own project. | 
 **ThumbnailUrl** | Pointer to **NullableString** |  | [optional] 
 **Published** | **bool** | Whether the composition can be shown at all (its widget has a published version). | 
 **AllowedWebsites** | **[]string** | The websites the composition may be embedded on; empty means anywhere. | 
@@ -16,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewWorkflowCompositionOption
 
-`func NewWorkflowCompositionOption(id string, name string, published bool, allowedWebsites []string, inputs WorkflowCompositionOptionInputs, actions WorkflowCompositionOptionActions, ) *WorkflowCompositionOption`
+`func NewWorkflowCompositionOption(id string, name string, projectId NullableString, published bool, allowedWebsites []string, inputs WorkflowCompositionOptionInputs, actions WorkflowCompositionOptionActions, ) *WorkflowCompositionOption`
 
 NewWorkflowCompositionOption instantiates a new WorkflowCompositionOption object
 This constructor will assign default values to properties that have it defined,
@@ -71,6 +72,36 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetProjectId
+
+`func (o *WorkflowCompositionOption) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *WorkflowCompositionOption) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *WorkflowCompositionOption) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+
+### SetProjectIdNil
+
+`func (o *WorkflowCompositionOption) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *WorkflowCompositionOption) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetThumbnailUrl
 
 `func (o *WorkflowCompositionOption) GetThumbnailUrl() string`

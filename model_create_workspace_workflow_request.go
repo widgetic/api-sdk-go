@@ -22,8 +22,10 @@ var _ MappedNullable = &CreateWorkspaceWorkflowRequest{}
 // CreateWorkspaceWorkflowRequest struct for CreateWorkspaceWorkflowRequest
 type CreateWorkspaceWorkflowRequest struct {
 	Name string `json:"name"`
-	// A composition of this workspace to start with.
+	// A composition of this workspace to start with. Its project is the workflow's project.
 	CompositionId NullableString `json:"compositionId,omitempty"`
+	// The project the workflow is made in. Needed when no `compositionId` says which; when both are sent they must be the same project.
+	ProjectId NullableString `json:"projectId,omitempty"`
 	// An IANA time zone name; UTC when not given.
 	Timezone NullableString `json:"timezone,omitempty"`
 }
@@ -114,6 +116,48 @@ func (o *CreateWorkspaceWorkflowRequest) UnsetCompositionId() {
 	o.CompositionId.Unset()
 }
 
+// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkspaceWorkflowRequest) GetProjectId() string {
+	if o == nil || IsNil(o.ProjectId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkspaceWorkflowRequest) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// HasProjectId returns a boolean if a field has been set.
+func (o *CreateWorkspaceWorkflowRequest) HasProjectId() bool {
+	if o != nil && o.ProjectId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+func (o *CreateWorkspaceWorkflowRequest) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
+}
+// SetProjectIdNil sets the value for ProjectId to be an explicit nil
+func (o *CreateWorkspaceWorkflowRequest) SetProjectIdNil() {
+	o.ProjectId.Set(nil)
+}
+
+// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+func (o *CreateWorkspaceWorkflowRequest) UnsetProjectId() {
+	o.ProjectId.Unset()
+}
+
 // GetTimezone returns the Timezone field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWorkspaceWorkflowRequest) GetTimezone() string {
 	if o == nil || IsNil(o.Timezone.Get()) {
@@ -169,6 +213,9 @@ func (o CreateWorkspaceWorkflowRequest) ToMap() (map[string]interface{}, error) 
 	toSerialize["name"] = o.Name
 	if o.CompositionId.IsSet() {
 		toSerialize["compositionId"] = o.CompositionId.Get()
+	}
+	if o.ProjectId.IsSet() {
+		toSerialize["projectId"] = o.ProjectId.Get()
 	}
 	if o.Timezone.IsSet() {
 		toSerialize["timezone"] = o.Timezone.Get()

@@ -52,7 +52,7 @@ func (r ApiCopyPresetForManagedUserRequest) Execute() (*PartnerPresetCopyRespons
 CopyPresetForManagedUser Give a managed user a copy of one of your presets
 
 Copies the preset `key` (see `setPartnerPreset`) onto a new canvas for one of your managed users, so their
-widget creator opens on a widget of their own that starts from yours. The copy is a draft widget in your
+Widget Creator opens on a widget of their own that starts from yours. The copy is a draft widget in your
 account, filed under the managed user: `getAllWidgets` with `managedUserId` lists it, and no other managed
 user's editor can reach it.
 
@@ -646,7 +646,7 @@ func (r ApiCreateManagedUserEditorSessionRequest) Execute() (*EditorSessionRespo
 CreateManagedUserEditorSession Create an editor session for a managed user
 
 Makes a short-lived credential that lets the browser of ONE of your managed users use Widgetic's editor
-pieces, such as the File Browser and the composition editor, without your API key ever reaching that
+pieces, such as the File Browser and the Composition Editor, without your API key ever reaching that
 browser. Call this from your server when the page that hosts the editor opens, and hand the `token` in
 the answer to that page.
 
@@ -670,10 +670,13 @@ managed user:
   adds one as text or as a file (a text file or a picture; a PDF once PDFs are read), and removes one
   (`getAiAnswersKnowledge`, `addAiAnswersKnowledgeDocument`, `addAiAnswersKnowledgeFile`,
   `removeAiAnswersKnowledgeDocument`); adding costs no credits, and is limited for each of your users
-  separately. It can reach
+  separately. The embed options have a chat beside them too (the Embed editor): the page sends the
+  messages itself (they are not an operation you call), and the assistant reads and sets only the embed
+  options of the composition that is open. Its messages use none of your credits (30 a minute for each
+  of your users). It can reach
   only compositions you created for this managed user (tag them with `managedUserId` when you create
   them); any other composition, including another of your users', answers 404.
-- `creator`: use Widgetic's widget creator for this user, including its AI. Draw on canvases and save
+- `creator`: use Widgetic's Widget Creator for this user, including its AI. Draw on canvases and save
   them (`getAllCanvases`, `getCanvas`, `createCanvas`, `updateCanvas`, `previewDeleteCanvas`,
   `deleteCanvas`); make, change, copy and delete the widgets on them (`createWidget`, `getWidgets`,
   `getWidgetsBatch`, `updateWidget`, `uploadWidgetThumbnail`, `duplicateWidget`, `deleteWidget`);
@@ -717,15 +720,21 @@ managed user:
   `discardWorkspaceWorkflowChanges`); read and restore its versions (`listWorkspaceWorkflowVersions`,
   `getWorkspaceWorkflowVersion`, `restoreWorkspaceWorkflowVersion`); pause, resume, archive and unarchive it
   (`pauseWorkspaceWorkflow`, `resumeWorkspaceWorkflow`, `archiveWorkspaceWorkflow`,
-  `unarchiveWorkspaceWorkflow`); and read its counts (`getWorkspaceWorkflowStats`). The workspace in each
+  `unarchiveWorkspaceWorkflow`); and read its counts (`getWorkspaceWorkflowStats`). The editor's assistant
+  chat, beside the canvas, is part of this surface too: the page sends the messages itself (they are not an
+  operation you call), and it works for this managed user alone. It reads, tries and changes the draft of the
+  workflow that is open, from the compositions you made for this managed user, and it does not build widgets,
+  copy templates, make plans, read Open MCPs or suggest what to type next. Its messages use none of your
+  credits (30 a minute for each of your users), and a message that names a workflow, a composition or a file
+  that is not this managed user's answers 404. The workspace in each
   path is your partner workspace, the `workspaceId` the session answers with: a session has no other, and a
   path that names any other workspace (a team you belong to included) answers 404. What the
   session makes is filed for this managed user (`managedUserId`), the lists hold only this user's workflows,
   and it can reach only workflows made for this managed user; any other workflow, including one of yours
   or of another of your users, answers 404. A workflow can chain only the compositions you made for this
   managed user (tag them with `managedUserId`): one that belongs to anybody else is not available, and
-  publishing a workflow that uses it is refused. A customer can have at most 50 workflows, and what a
-  customer's session reads never says who published a version. A session cannot set who a workflow belongs
+  publishing a workflow that uses it is refused. What a customer's session reads never says who published a
+  version. A session cannot set who a workflow belongs
   to or which workspace it is in: a body with another field is refused with 403 and
   `EDITOR_SESSION_FIELD_NOT_ALLOWED`.
 
@@ -1061,6 +1070,10 @@ type ApiGetAllManagedUsersRequest struct {
 	page *int32
 	size *int32
 	sort *string
+	search *string
+	cursor *string
+	include *string
+	externalId *string
 }
 
 // Page number for pagination
@@ -1075,9 +1088,33 @@ func (r ApiGetAllManagedUsersRequest) Size(size int32) ApiGetAllManagedUsersRequ
 	return r
 }
 
-// Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60; or &#x60;externalId&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60; and &#x60;external_id&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400.
+// Sort field and direction, &#x60;&lt;field&gt;:&lt;asc|desc&gt;&#x60;. The field is &#x60;createdAt&#x60;, &#x60;updatedAt&#x60;, &#x60;externalId&#x60; or &#x60;lastActivityAt&#x60; (the snake_case spellings &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_id&#x60; and &#x60;last_activity_at&#x60; work too); &#x60;asc&#x60; or &#x60;desc&#x60; alone sorts by &#x60;createdAt&#x60;. Any other field is a 400.
 func (r ApiGetAllManagedUsersRequest) Sort(sort string) ApiGetAllManagedUsersRequest {
 	r.sort = &sort
+	return r
+}
+
+// Text the managed user&#39;s &#x60;externalId&#x60;, name or email contains, in upper or lower case. Cut to 100 characters. Empty: no search.
+func (r ApiGetAllManagedUsersRequest) Search(search string) ApiGetAllManagedUsersRequest {
+	r.search = &search
+	return r
+}
+
+// Where the page before ended: the &#x60;nextCursor&#x60; that page answered. A request with a cursor returns the page that follows it and ignores &#x60;page&#x60;. The cursor is made for one &#x60;sort&#x60; and one &#x60;search&#x60;; use it with the same ones (a cursor made for another sort is a 400).
+func (r ApiGetAllManagedUsersRequest) Cursor(cursor string) ApiGetAllManagedUsersRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// &#x60;counts&#x60; adds what each managed user has made (&#x60;counts&#x60;: widgets, compositions, workflows) to every row of the page.
+func (r ApiGetAllManagedUsersRequest) Include(include string) ApiGetAllManagedUsersRequest {
+	r.include = &include
+	return r
+}
+
+// Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;meta.total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone.
+func (r ApiGetAllManagedUsersRequest) ExternalId(externalId string) ApiGetAllManagedUsersRequest {
+	r.externalId = &externalId
 	return r
 }
 
@@ -1088,7 +1125,14 @@ func (r ApiGetAllManagedUsersRequest) Execute() (*GetAllManagedUsers200Response,
 /*
 GetAllManagedUsers Get Managed Users
 
-Retrieve the managed users you manage, with pagination support. (Admins see every partner's managed users.)
+Retrieve the managed users you manage (your end users), with pagination support. (Admins see every partner's managed users.)
+Search them by your own id, name or email (`search`), order them by their last activity (`sort=lastActivityAt:desc`), ask
+for what each has made (`include=counts`), and page through thousands of them by cursor: the `nextCursor` of one page is
+the `cursor` of the next, and unlike a page number it does not shift when the order changes between two requests.
+
+To find the managed user you registered with your own identifier, send it as `externalId`: the list then holds
+that one user, or is empty when you have none with this id.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetAllManagedUsersRequest
@@ -1139,6 +1183,18 @@ func (a *ManagedUsersAPIService) GetAllManagedUsersExecute(r ApiGetAllManagedUse
 		var defaultValue string = "createdAt:desc"
 		r.sort = &defaultValue
 	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.include != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
+	}
+	if r.externalId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "externalId", r.externalId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1177,6 +1233,17 @@ func (a *ManagedUsersAPIService) GetAllManagedUsersExecute(r ApiGetAllManagedUse
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ErrorResponse
@@ -1933,6 +2000,7 @@ type ApiGetManagedUsersByManagerIdRequest struct {
 	page *int32
 	size *int32
 	sort *string
+	externalId *string
 }
 
 // Page number for pagination
@@ -1953,6 +2021,12 @@ func (r ApiGetManagedUsersByManagerIdRequest) Sort(sort string) ApiGetManagedUse
 	return r
 }
 
+// Only the managed user registered with this &#x60;externalId&#x60;, your own identifier for the user. The match is exact: the same letters in the same case. The list holds that user, or is empty (&#x60;total&#x60; is 0) when none of yours has this id. Send it once, and not empty: a repeated or an empty value is a 400, never a list of everyone.
+func (r ApiGetManagedUsersByManagerIdRequest) ExternalId(externalId string) ApiGetManagedUsersByManagerIdRequest {
+	r.externalId = &externalId
+	return r
+}
+
 func (r ApiGetManagedUsersByManagerIdRequest) Execute() (*GetManagedUsersByManagerIdResponse, *http.Response, error) {
 	return r.ApiService.GetManagedUsersByManagerIdExecute(r)
 }
@@ -1960,7 +2034,8 @@ func (r ApiGetManagedUsersByManagerIdRequest) Execute() (*GetManagedUsersByManag
 /*
 GetManagedUsersByManagerId Get Managed Users By Manager
 
-Retrieve managed users for a specific manager with pagination support.
+Retrieve managed users for a specific manager with pagination support. Send `externalId` to find the one registered
+with your own identifier for the user.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param managerId ID of the manager
@@ -2013,6 +2088,9 @@ func (a *ManagedUsersAPIService) GetManagedUsersByManagerIdExecute(r ApiGetManag
 	} else {
 		var defaultValue string = "createdAt:desc"
 		r.sort = &defaultValue
+	}
+	if r.externalId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "externalId", r.externalId, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

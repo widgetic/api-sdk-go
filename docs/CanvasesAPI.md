@@ -177,8 +177,8 @@ func main() {
 	createdBefore := time.Now() // time.Time | Filter canvases created before the specified date (ISO 8601 format) (optional)
 	updatedAfter := time.Now() // time.Time | Filter canvases updated after the specified date (ISO 8601 format) (optional)
 	updatedBefore := time.Now() // time.Time | Filter canvases updated before the specified date (ISO 8601 format) (optional)
-	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the canvases made for this managed user (Widgetic's id for the user). Send this or `managedUserExternalId`, not both. (optional)
-	managedUserExternalId := "managedUserExternalId_example" // string | List only the canvases made for the managed user you registered with this `externalId` (your own identifier for the user). Send this or `managedUserId`, not both. (optional)
+	managedUserId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | List only the canvases made for this managed user (Widgetic's id for the user). Partners only, with an active partner API key. Send this or `managedUserExternalId`, not both. (optional)
+	managedUserExternalId := "managedUserExternalId_example" // string | List only the canvases made for the managed user you registered with this `externalId` (your own identifier for the user). Partners only. Send this or `managedUserId`, not both. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -210,8 +210,8 @@ Name | Type | Description  | Notes
  **createdBefore** | **time.Time** | Filter canvases created before the specified date (ISO 8601 format) | 
  **updatedAfter** | **time.Time** | Filter canvases updated after the specified date (ISO 8601 format) | 
  **updatedBefore** | **time.Time** | Filter canvases updated before the specified date (ISO 8601 format) | 
- **managedUserId** | **string** | List only the canvases made for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both. | 
- **managedUserExternalId** | **string** | List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both. | 
+ **managedUserId** | **string** | List only the canvases made for this managed user (Widgetic&#39;s id for the user). Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both. | 
+ **managedUserExternalId** | **string** | List only the canvases made for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Partners only. Send this or &#x60;managedUserId&#x60;, not both. | 
 
 ### Return type
 

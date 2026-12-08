@@ -23,6 +23,8 @@ var _ MappedNullable = &WorkflowCompositionOption{}
 type WorkflowCompositionOption struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
+	// The project the composition is in. A workflow chains only the compositions of its own project.
+	ProjectId NullableString `json:"projectId"`
 	ThumbnailUrl NullableString `json:"thumbnailUrl,omitempty"`
 	// Whether the composition can be shown at all (its widget has a published version).
 	Published bool `json:"published"`
@@ -38,10 +40,11 @@ type _WorkflowCompositionOption WorkflowCompositionOption
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkflowCompositionOption(id string, name string, published bool, allowedWebsites []string, inputs WorkflowCompositionOptionInputs, actions WorkflowCompositionOptionActions) *WorkflowCompositionOption {
+func NewWorkflowCompositionOption(id string, name string, projectId NullableString, published bool, allowedWebsites []string, inputs WorkflowCompositionOptionInputs, actions WorkflowCompositionOptionActions) *WorkflowCompositionOption {
 	this := WorkflowCompositionOption{}
 	this.Id = id
 	this.Name = name
+	this.ProjectId = projectId
 	this.Published = published
 	this.AllowedWebsites = allowedWebsites
 	this.Inputs = inputs
@@ -103,6 +106,32 @@ func (o *WorkflowCompositionOption) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *WorkflowCompositionOption) SetName(v string) {
 	o.Name = v
+}
+
+// GetProjectId returns the ProjectId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *WorkflowCompositionOption) GetProjectId() string {
+	if o == nil || o.ProjectId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ProjectId.Get()
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowCompositionOption) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
+}
+
+// SetProjectId sets field value
+func (o *WorkflowCompositionOption) SetProjectId(v string) {
+	o.ProjectId.Set(&v)
 }
 
 // GetThumbnailUrl returns the ThumbnailUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -255,6 +284,7 @@ func (o WorkflowCompositionOption) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	toSerialize["projectId"] = o.ProjectId.Get()
 	if o.ThumbnailUrl.IsSet() {
 		toSerialize["thumbnailUrl"] = o.ThumbnailUrl.Get()
 	}
@@ -272,6 +302,7 @@ func (o *WorkflowCompositionOption) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"name",
+		"projectId",
 		"published",
 		"allowedWebsites",
 		"inputs",

@@ -6,7 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Name** | **string** |  | 
+**ProjectId** | **NullableString** | The project the workflow is in. Who may open, change or delete the workflow is that project&#39;s access, and every composition it chains is in the same project. It is set when the workflow is made and never changes.  | 
 **ManagedUserId** | Pointer to **NullableString** | The customer of a partner (a managed user) this workflow was made for, or null when it is its workspace&#39;s own. A customer&#39;s editor session lists and opens only the workflows filed under that customer; the partner&#39;s own account sees every customer&#39;s and tells them apart by this. It is set when the workflow is made and never changes.  | [optional] 
+**ManagedUserExternalId** | Pointer to **NullableString** | Your own id for that customer (the &#x60;externalId&#x60; you registered it with), so a workflow can be matched to your own records without a second call. Only in the list of a partner&#39;s own workspace (&#x60;listWorkflows&#x60;); null for a workflow that is the workspace&#39;s own, and not part of the answer for one workflow.  | [optional] 
 **Status** | [**WorkflowStatus**](WorkflowStatus.md) |  | 
 **Revision** | **int32** | Rises by one with every save. A save, a publish, a discard and a restore each name the revision they started from. | 
 **UnpublishedChanges** | **bool** | Whether the draft differs from the live version. | 
@@ -26,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewWorkflow
 
-`func NewWorkflow(id string, name string, status WorkflowStatus, revision int32, unpublishedChanges bool, compositionIds []string, blockCount int32, timezone string, runsCount int32, createdAt time.Time, updatedAt time.Time, ) *Workflow`
+`func NewWorkflow(id string, name string, projectId NullableString, status WorkflowStatus, revision int32, unpublishedChanges bool, compositionIds []string, blockCount int32, timezone string, runsCount int32, createdAt time.Time, updatedAt time.Time, ) *Workflow`
 
 NewWorkflow instantiates a new Workflow object
 This constructor will assign default values to properties that have it defined,
@@ -81,6 +83,36 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetProjectId
+
+`func (o *Workflow) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *Workflow) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *Workflow) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+
+### SetProjectIdNil
+
+`func (o *Workflow) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *Workflow) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetManagedUserId
 
 `func (o *Workflow) GetManagedUserId() string`
@@ -116,6 +148,41 @@ HasManagedUserId returns a boolean if a field has been set.
 `func (o *Workflow) UnsetManagedUserId()`
 
 UnsetManagedUserId ensures that no value is present for ManagedUserId, not even an explicit nil
+### GetManagedUserExternalId
+
+`func (o *Workflow) GetManagedUserExternalId() string`
+
+GetManagedUserExternalId returns the ManagedUserExternalId field if non-nil, zero value otherwise.
+
+### GetManagedUserExternalIdOk
+
+`func (o *Workflow) GetManagedUserExternalIdOk() (*string, bool)`
+
+GetManagedUserExternalIdOk returns a tuple with the ManagedUserExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManagedUserExternalId
+
+`func (o *Workflow) SetManagedUserExternalId(v string)`
+
+SetManagedUserExternalId sets ManagedUserExternalId field to given value.
+
+### HasManagedUserExternalId
+
+`func (o *Workflow) HasManagedUserExternalId() bool`
+
+HasManagedUserExternalId returns a boolean if a field has been set.
+
+### SetManagedUserExternalIdNil
+
+`func (o *Workflow) SetManagedUserExternalIdNil(b bool)`
+
+ SetManagedUserExternalIdNil sets the value for ManagedUserExternalId to be an explicit nil
+
+### UnsetManagedUserExternalId
+`func (o *Workflow) UnsetManagedUserExternalId()`
+
+UnsetManagedUserExternalId ensures that no value is present for ManagedUserExternalId, not even an explicit nil
 ### GetStatus
 
 `func (o *Workflow) GetStatus() WorkflowStatus`

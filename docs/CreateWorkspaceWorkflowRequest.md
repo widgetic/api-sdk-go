@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**CompositionId** | Pointer to **NullableString** | A composition of this workspace to start with. | [optional] 
+**CompositionId** | Pointer to **NullableString** | A composition of this workspace to start with. Its project is the workflow&#39;s project. | [optional] 
+**ProjectId** | Pointer to **NullableString** | The project the workflow is made in. Needed when no &#x60;compositionId&#x60; says which; when both are sent they must be the same project. | [optional] 
 **Timezone** | Pointer to **NullableString** | An IANA time zone name; UTC when not given. | [optional] 
 
 ## Methods
@@ -82,6 +83,41 @@ HasCompositionId returns a boolean if a field has been set.
 `func (o *CreateWorkspaceWorkflowRequest) UnsetCompositionId()`
 
 UnsetCompositionId ensures that no value is present for CompositionId, not even an explicit nil
+### GetProjectId
+
+`func (o *CreateWorkspaceWorkflowRequest) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *CreateWorkspaceWorkflowRequest) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *CreateWorkspaceWorkflowRequest) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+### HasProjectId
+
+`func (o *CreateWorkspaceWorkflowRequest) HasProjectId() bool`
+
+HasProjectId returns a boolean if a field has been set.
+
+### SetProjectIdNil
+
+`func (o *CreateWorkspaceWorkflowRequest) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *CreateWorkspaceWorkflowRequest) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetTimezone
 
 `func (o *CreateWorkspaceWorkflowRequest) GetTimezone() string`

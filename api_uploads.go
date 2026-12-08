@@ -40,9 +40,11 @@ DeleteUpload Delete an upload
 Removes the stored file and the upload row. A file in Widgetic's own storage gives back the space it took from
 the storage allowance it was charged to (the team's shared space for a file uploaded in a team workspace); a file in
 your own bucket is removed from your bucket. Deleting an upload that is already gone succeeds the same way as the
-first delete. A file you uploaded can always be deleted by you. A file in a team's workspace can also be deleted by
-the owner and by every active member of that team, whoever uploaded it (the files of a workspace are the whole
-team's). An upload that belongs to another account, or to a team you are not a member of, is not found.
+first delete. A file in a project can be deleted by everyone who can change what is in that project, whoever uploaded
+it: you cannot delete a file in a project you can only look at (403 and `PROJECT_READ_ONLY`), and a key or connection
+that does not cover the project is refused with 403 and `PROJECT_OUT_OF_SCOPE`. A file in a project you are not part
+of is not found. A brand kit file, which is in no project, is deleted by the person who uploaded it and by the
+workspace's owner, admins and members.
 If the storage cannot be reached the call fails and nothing is marked deleted, so it can be repeated.
 
 
@@ -130,6 +132,17 @@ func (a *UploadsAPIService) DeleteUploadExecute(r ApiDeleteUploadRequest) (*Dele
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -168,7 +181,7 @@ func (r ApiGetUploadRequest) Execute() (*UploadResponse, *http.Response, error) 
 /*
 GetUpload Get an upload by id
 
-The details of one of the account's uploads. An upload that belongs to another account is not found.
+The details of one file in a project the caller can open. A file in a project the caller is not part of is not found. A key or a connection that does not cover the file's project is refused with 403 and `PROJECT_OUT_OF_SCOPE`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The upload to read
@@ -244,6 +257,17 @@ func (a *UploadsAPIService) GetUploadExecute(r ApiGetUploadRequest) (*UploadResp
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -393,6 +417,7 @@ type ApiListUploadsRequest struct {
 	ctx context.Context
 	ApiService *UploadsAPIService
 	limit *int32
+	projectId *string
 	managedUserId *string
 	managedUserExternalId *string
 }
@@ -403,13 +428,19 @@ func (r ApiListUploadsRequest) Limit(limit int32) ApiListUploadsRequest {
 	return r
 }
 
-// List only the files uploaded for this managed user (Widgetic&#39;s id for the user). Send this or &#x60;managedUserExternalId&#x60;, not both.
+// List only the files of this project. Without it the list covers every project the caller can open in the workspace.
+func (r ApiListUploadsRequest) ProjectId(projectId string) ApiListUploadsRequest {
+	r.projectId = &projectId
+	return r
+}
+
+// List only the files uploaded for this managed user (Widgetic&#39;s id for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both.
 func (r ApiListUploadsRequest) ManagedUserId(managedUserId string) ApiListUploadsRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
-// List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user). Send this or &#x60;managedUserId&#x60;, not both.
+// List only the files uploaded for the managed user you registered with this &#x60;externalId&#x60; (your own identifier for the user), which are in the customer&#39;s own project; the list covers that project when this is sent. Partners only. Send this or &#x60;managedUserId&#x60;, not both.
 func (r ApiListUploadsRequest) ManagedUserExternalId(managedUserExternalId string) ApiListUploadsRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
@@ -420,9 +451,9 @@ func (r ApiListUploadsRequest) Execute() (*ListUploads200Response, *http.Respons
 }
 
 /*
-ListUploads List the account's uploads
+ListUploads List the files of your projects
 
-The files of the workspace the caller works in, newest first: the workspace's shared files (every member's, and those of members who have since left). The workspace is the one a person signed in on widgetic.com switched to, or the one an API key or a connection belongs to; an editor session names none and lists the files of the account. Deleted files are not listed. Returns at most `limit` files and has no further pages: a client that needs more narrows the list instead, for example to one managed user's files with `managedUserId` or `managedUserExternalId`. The files that visitors sent through a widget's upload adapter (`source` is `widget-visitor-upload`) are not part of this list, so that a popular widget does not push the account's own files out of it; naming one widget with `widgetId` lists what visitors sent to that widget as well.
+The files in the projects the caller can open, newest first, whoever uploaded them and including those of people who have since left. Each file names its project (`project_id`). Send `projectId` for the files of one project: a project the caller cannot open, or that is in another workspace than the one they work in, is 404 and `PROJECT_NOT_FOUND`, and one their key or connection does not cover is 403 and `PROJECT_OUT_OF_SCOPE`. The workspace is the one a person signed in on widgetic.com switched to, or the one an API key or a connection belongs to. A key or a connection given selected projects lists the files of those projects only. A partner's customer keeps its files in its own project, which is not one of the projects the list covers on its own: name the customer with `managedUserId` or `managedUserExternalId` and the list covers that customer's project too (and holds that customer's files only). Deleted files are not listed. Returns at most `limit` files and has no further pages: a client that needs more narrows the list instead, for example to one managed user's files with `managedUserId` or `managedUserExternalId` (only a partner has managed users, so those two need an active partner API key). The files that visitors sent through a widget's upload adapter (`source` is `widget-visitor-upload`) are not part of this list, so that a popular widget does not push the account's own files out of it; naming one widget with `widgetId` lists what visitors sent to that widget as well.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -461,6 +492,9 @@ func (a *UploadsAPIService) ListUploadsExecute(r ApiListUploadsRequest) (*ListUp
 	} else {
 		var defaultValue int32 = 50
 		r.limit = &defaultValue
+	}
+	if r.projectId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "projectId", r.projectId, "form", "")
 	}
 	if r.managedUserId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "managedUserId", r.managedUserId, "form", "")
@@ -529,7 +563,338 @@ func (a *UploadsAPIService) ListUploadsExecute(r ApiListUploadsRequest) (*ListUp
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRemoveUploadManagedUserRequest struct {
+	ctx context.Context
+	ApiService *UploadsAPIService
+	id string
+}
+
+func (r ApiRemoveUploadManagedUserRequest) Execute() (*ManagedUserLabelResponse, *http.Response, error) {
+	return r.ApiService.RemoveUploadManagedUserExecute(r)
+}
+
+/*
+RemoveUploadManagedUser Take an upload's managed user label off
+
+Takes an upload off the managed user it is filed under, so it is your own again. Nothing else about the file
+changes. An upload that is filed under no one answers the same, so a retry is safe.
+
+Only an upload your own account made can be changed (`404` for any other, and for one that was deleted), and only
+with your own API key: a call made for one managed user (an editor session, or the `X-Managed-User-Id` header) is
+refused with `403`. The API key needs the `partner:write` and `content:write` scopes. This answer names its fields
+in camelCase, whatever the other answers of the uploads routes do.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The upload
+ @return ApiRemoveUploadManagedUserRequest
+*/
+func (a *UploadsAPIService) RemoveUploadManagedUser(ctx context.Context, id string) ApiRemoveUploadManagedUserRequest {
+	return ApiRemoveUploadManagedUserRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserLabelResponse
+func (a *UploadsAPIService) RemoveUploadManagedUserExecute(r ApiRemoveUploadManagedUserRequest) (*ManagedUserLabelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserLabelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.RemoveUploadManagedUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/uploads/{id}/managed-user"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiSetUploadManagedUserRequest struct {
+	ctx context.Context
+	ApiService *UploadsAPIService
+	id string
+	managedUserReference *ManagedUserReference
+}
+
+func (r ApiSetUploadManagedUserRequest) ManagedUserReference(managedUserReference ManagedUserReference) ApiSetUploadManagedUserRequest {
+	r.managedUserReference = &managedUserReference
+	return r
+}
+
+func (r ApiSetUploadManagedUserRequest) Execute() (*ManagedUserLabelResponse, *http.Response, error) {
+	return r.ApiService.SetUploadManagedUserExecute(r)
+}
+
+/*
+SetUploadManagedUser Move an upload to another managed user
+
+Files an upload your account made under a managed user, or moves it to another one, after it was uploaded. Name the
+managed user by Widgetic's id (`managedUserId`) or by your own identifier for the user (`managedUserExternalId`),
+never both. It must be one of your managed users, and switched on (`409 MANAGED_USER_INACTIVE` otherwise).
+
+It changes whose file this is and nothing else: the file, its address and the storage it is charged to stay as they
+were. The storage report groups uploads by the managed user they are filed under when it is asked for, so the file
+counts for its new managed user from then on. Sending the managed user it already has is not an error.
+
+Only an upload your own account made can be moved (`404` for any other, and for one that was deleted), and only with
+your own API key: a call made for one managed user (an editor session, or the `X-Managed-User-Id` header) is refused
+with `403`. The API key needs the `partner:write` and `content:write` scopes. This answer names its fields in
+camelCase, whatever the other answers of the uploads routes do.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The upload to move
+ @return ApiSetUploadManagedUserRequest
+*/
+func (a *UploadsAPIService) SetUploadManagedUser(ctx context.Context, id string) ApiSetUploadManagedUserRequest {
+	return ApiSetUploadManagedUserRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return ManagedUserLabelResponse
+func (a *UploadsAPIService) SetUploadManagedUserExecute(r ApiSetUploadManagedUserRequest) (*ManagedUserLabelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManagedUserLabelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UploadsAPIService.SetUploadManagedUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/uploads/{id}/managed-user"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.managedUserReference == nil {
+		return localVarReturnValue, nil, reportError("managedUserReference is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.managedUserReference
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -560,6 +925,9 @@ type ApiUploadFileRequest struct {
 	file *os.File
 	contextType *string
 	source *string
+	projectId *string
+	widgetId *string
+	conversationId *string
 	managedUserId *string
 	managedUserExternalId *string
 	purpose *string
@@ -583,13 +951,31 @@ func (r ApiUploadFileRequest) Source(source string) ApiUploadFileRequest {
 	return r
 }
 
-// Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Send this or &#x60;managedUserExternalId&#x60;, not both.
+// The project to file the file in. Not needed when &#x60;widgetId&#x60; or &#x60;conversationId&#x60; names the item the file is for, or when your key or connection covers one project only.
+func (r ApiUploadFileRequest) ProjectId(projectId string) ApiUploadFileRequest {
+	r.projectId = &projectId
+	return r
+}
+
+// The widget the file is for. The file is filed in the widget&#39;s project.
+func (r ApiUploadFileRequest) WidgetId(widgetId string) ApiUploadFileRequest {
+	r.widgetId = &widgetId
+	return r
+}
+
+// The conversation the file is for. The file is filed in the project of the conversation&#39;s widget.
+func (r ApiUploadFileRequest) ConversationId(conversationId string) ApiUploadFileRequest {
+	r.conversationId = &conversationId
+	return r
+}
+
+// Upload the file for one of your managed users, by Widgetic&#39;s id for the user. Partners only, with an active partner API key. Send this or &#x60;managedUserExternalId&#x60;, not both.
 func (r ApiUploadFileRequest) ManagedUserId(managedUserId string) ApiUploadFileRequest {
 	r.managedUserId = &managedUserId
 	return r
 }
 
-// The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Send this or &#x60;managedUserId&#x60;, not both.
+// The same, by your own identifier for the user, the &#x60;externalId&#x60; you gave when you created the managed user. Partners only. Send this or &#x60;managedUserId&#x60;, not both.
 func (r ApiUploadFileRequest) ManagedUserExternalId(managedUserExternalId string) ApiUploadFileRequest {
 	r.managedUserExternalId = &managedUserExternalId
 	return r
@@ -611,13 +997,19 @@ UploadFile Upload a file
 Stores one file for the account and returns its public address. This is how a user's own images,
 video and PDFs reach a widget's content.
 
-Send a `multipart/form-data` request with the file in the field named `file`. The file counts
-against the storage of the workspace it is uploaded in, and a full workspace is refused with 413 and
-`QUOTA_STORAGE_EXCEEDED`. For a person signed in on widgetic.com that is the workspace they are currently
-working in: inside a team, the team's shared storage; inside their own workspace, their own allowance. An
-organization API key, and a Shopify store's session, always work in that team's shared storage. A personal
-API key or an SDK token always uses the account's own allowance. The two never add up and one never lends
-room to the other. A file over the size limit is refused with 413 and `UPLOAD_TOO_LARGE`, and a
+Send a `multipart/form-data` request with the file in the field named `file`. Every file is filed in one project,
+and everyone who can open that project can read it: name the project with `projectId`, or name the widget
+(`widgetId`) or the conversation (`conversationId`) the file is for and it is filed in that item's project (a
+`projectId` that names another project is refused with 400 and `PROJECT_MISMATCH`). A key or a connection that
+covers exactly one project files into it when the call names none. A call that gives no way to tell is refused with
+400 and `PROJECT_REQUIRED`. You must be able to change what is in the project: a project you cannot open, or that is
+in another workspace than the one the file is stored in, is 404 and `PROJECT_NOT_FOUND`; one you can only look at is
+403 and `PROJECT_READ_ONLY`; one your key or connection does not cover is 403 and `PROJECT_OUT_OF_SCOPE`. The file
+counts against the storage of the workspace it is uploaded in, and a full workspace is refused with 413 and
+`QUOTA_STORAGE_EXCEEDED`. An API key always uploads to the workspace it was made for, and so does a
+Shopify store's session; a person signed in on widgetic.com uploads to the workspace they are currently
+working in. The storage of one workspace never adds to another's, and one never lends room to the other.
+A file over the size limit is refused with 413 and `UPLOAD_TOO_LARGE`, and a
 type that is not accepted with 415 and `UPLOAD_UNSUPPORTED_TYPE`; `getUploadLimits` lists the size
 limit and the accepted types.
 
@@ -633,12 +1025,12 @@ When the full storage is a Shopify store's team's, extra storage cannot be added
 message ends by saying so and what to do instead: delete files, or contact support. On a Solo plan it names
 the Teams plan (which holds more) and `error.details.planPageUrl` is the address of the plan page on Shopify.
 `error.suggestedAction` says the same in a few words, instead of the usual "upgrade your storage plan". Any
-other team, and a person's own workspace, get the shorter message.
+other workspace gets the shorter message.
 
 To upload the file for one of your managed users, send `managedUserId` (Widgetic's id for the user) or
-`managedUserExternalId` (your own identifier for the user), not both. The file stays in your account and
-counts against its allowance; the tag lets you list one user's files with `listUploads`. The managed user
-must be yours and active: one that is not yours, or does not exist, is refused with 404 and
+`managedUserExternalId` (your own identifier for the user), not both. Only a partner has managed users, so
+this needs an active partner API key. The file stays in your account and counts against its allowance; the
+tag lets you list one user's files with `listUploads`. The managed user must be yours and active: one that is not yours, or does not exist, is refused with 404 and
 `MANAGED_USER_NOT_FOUND`, and one that is switched off with 409 and `MANAGED_USER_INACTIVE`, before the
 file is stored. The tag is set here and does not change afterwards.
 
@@ -735,6 +1127,15 @@ func (a *UploadsAPIService) UploadFileExecute(r ApiUploadFileRequest) (*UploadRe
 	}
 	if r.source != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "source", r.source, "", "")
+	}
+	if r.projectId != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "projectId", r.projectId, "", "")
+	}
+	if r.widgetId != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "widgetId", r.widgetId, "", "")
+	}
+	if r.conversationId != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "conversationId", r.conversationId, "", "")
 	}
 	if r.managedUserId != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "managedUserId", r.managedUserId, "", "")
