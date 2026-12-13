@@ -22,6 +22,20 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test PartnersAPIService AddPartnerDemoContent", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var partnerId string
+
+		resp, httpRes, err := apiClient.PartnersAPI.AddPartnerDemoContent(context.Background(), partnerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test PartnersAPIService ConfirmPartnerAdapterConnection", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -274,6 +288,20 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test PartnersAPIService ListPartnerDemoContent", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var partnerId string
+
+		resp, httpRes, err := apiClient.PartnersAPI.ListPartnerDemoContent(context.Background(), partnerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test PartnersAPIService ListPartnerNotificationDeliveries", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -353,6 +381,21 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var partnerId string
 
 		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerDataDatabase(context.Background(), partnerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PartnersAPIService RemovePartnerDemoContent", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var partnerId string
+		var itemId string
+
+		resp, httpRes, err := apiClient.PartnersAPI.RemovePartnerDemoContent(context.Background(), partnerId, itemId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -542,6 +585,21 @@ func Test_widgetic_PartnersAPIService(t *testing.T) {
 		var key string
 
 		resp, httpRes, err := apiClient.PartnersAPI.SetPartnerWorkflowPreset(context.Background(), partnerId, key).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PartnersAPIService UpdatePartnerDemoContent", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var partnerId string
+		var itemId string
+
+		resp, httpRes, err := apiClient.PartnersAPI.UpdatePartnerDemoContent(context.Background(), partnerId, itemId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

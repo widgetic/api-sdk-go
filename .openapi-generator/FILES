@@ -54,6 +54,7 @@ docs/AddLanguagesToTranslationAnswerResponse.md
 docs/AddLanguagesToTranslationRequest.md
 docs/AddOrganizationDomainResponse.md
 docs/AddOrganizationDomainResponseData.md
+docs/AddPartnerDemoContentRequest.md
 docs/AiAnswersKnowledge.md
 docs/AiAnswersKnowledgeDocument.md
 docs/AiAnswersKnowledgeDocumentResponse.md
@@ -231,6 +232,7 @@ docs/GetWorkspaceABTestStatistics200Response.md
 docs/GetWorkspaceWorkflowStats200Response.md
 docs/GetWorkspaceWorkflowVersion200Response.md
 docs/InvoicesAPI.md
+docs/ListPartnerDemoContent200Response.md
 docs/ListPartnerPresets200Response.md
 docs/ListPartnerWorkflowPresets200Response.md
 docs/ListUploads200Response.md
@@ -291,6 +293,13 @@ docs/PartnerDataDatabase.md
 docs/PartnerDataDatabaseRemoval.md
 docs/PartnerDataDatabaseRemovalResponse.md
 docs/PartnerDataDatabaseResponse.md
+docs/PartnerDemoContent.md
+docs/PartnerDemoContentRemoval.md
+docs/PartnerDemoFile.md
+docs/PartnerDemoItem.md
+docs/PartnerDemoItemResponse.md
+docs/PartnerDemoKind.md
+docs/PartnerDemoPoster.md
 docs/PartnerEntryContextSecret.md
 docs/PartnerEntryContextSecretResponse.md
 docs/PartnerEntryContextSigning.md
@@ -368,6 +377,7 @@ docs/PutBrandKitRequest.md
 docs/RemoveAiAnswersKnowledgeDocument200Response.md
 docs/RemoveLanguageFromTranslationAnswer.md
 docs/RemoveLanguageFromTranslationAnswerResponse.md
+docs/RemovePartnerDemoContent200Response.md
 docs/RemovePartnerWorkflowPreset200Response.md
 docs/ReportPublicWorkflowEvents200Response.md
 docs/RequestExtraCredits.md
@@ -416,6 +426,7 @@ docs/UpdateDomainRequest.md
 docs/UpdateManagedUser.md
 docs/UpdateOrganizationApiKeyRequest.md
 docs/UpdateOrganizationDomainResponse.md
+docs/UpdatePartnerDemoContentRequest.md
 docs/UpdatePartnerEntryContextSigningRequest.md
 docs/UpdatePartnerNotificationSettingsRequest.md
 docs/UpdateTranslationStatusAnswer.md
@@ -513,6 +524,7 @@ model_add_languages_to_translation_answer_response.go
 model_add_languages_to_translation_request.go
 model_add_organization_domain_response.go
 model_add_organization_domain_response_data.go
+model_add_partner_demo_content_request.go
 model_ai_answers_knowledge.go
 model_ai_answers_knowledge_document.go
 model_ai_answers_knowledge_document_response.go
@@ -684,6 +696,7 @@ model_get_workspace_ab_test_diagnosis_200_response.go
 model_get_workspace_ab_test_statistics_200_response.go
 model_get_workspace_workflow_stats_200_response.go
 model_get_workspace_workflow_version_200_response.go
+model_list_partner_demo_content_200_response.go
 model_list_partner_presets_200_response.go
 model_list_partner_workflow_presets_200_response.go
 model_list_uploads_200_response.go
@@ -741,6 +754,13 @@ model_partner_data_database.go
 model_partner_data_database_removal.go
 model_partner_data_database_removal_response.go
 model_partner_data_database_response.go
+model_partner_demo_content.go
+model_partner_demo_content_removal.go
+model_partner_demo_file.go
+model_partner_demo_item.go
+model_partner_demo_item_response.go
+model_partner_demo_kind.go
+model_partner_demo_poster.go
 model_partner_entry_context_secret.go
 model_partner_entry_context_secret_response.go
 model_partner_entry_context_signing.go
@@ -816,6 +836,7 @@ model_put_brand_kit_request.go
 model_remove_ai_answers_knowledge_document_200_response.go
 model_remove_language_from_translation_answer.go
 model_remove_language_from_translation_answer_response.go
+model_remove_partner_demo_content_200_response.go
 model_remove_partner_workflow_preset_200_response.go
 model_report_public_workflow_events_200_response.go
 model_request_extra_credits.go
@@ -862,6 +883,7 @@ model_update_domain_request.go
 model_update_managed_user.go
 model_update_organization_api_key_request.go
 model_update_organization_domain_response.go
+model_update_partner_demo_content_request.go
 model_update_partner_entry_context_signing_request.go
 model_update_partner_notification_settings_request.go
 model_update_translation_status_answer.go

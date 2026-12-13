@@ -9670,6 +9670,343 @@ paths:
           }
 
           // <widgetic composition-id="..." context='${JSON.stringify(signContext(secret, id, { customerId: 'c_42' }))}'>
+  /partners/{partnerId}/demo-content:
+    get:
+      description: |
+        The files the widgets made in the partner's workspace are filled with when they are first built: images, videos, sounds and PDF
+        documents. Set them before your customers start, the way you set your Brand kit.
+
+        Widgetic has demo content of its own, and it is the fallback **for each kind**: a kind you have at least one item of that is on
+        and has a file is served from your files alone, and a kind you have none of is served from Widgetic's. `kinds` says which, for each
+        of the four kinds, and how many items you have of it.
+
+        Every kind is a series. Each customer's widgets walk it one step at a time: the first widget a customer makes is offered the
+        series from its first item, the second from the next, and so on, round to the first again. Each customer has a place of its own.
+        Order the series with `position`.
+
+        The caller must be the person who administers the partner (an API key of that account works), or a Widgetic administrator.
+      operationId: listPartnerDemoContent
+      parameters:
+      - description: The partner whose demo content to list
+        explode: false
+        in: path
+        name: partnerId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listPartnerDemoContent_200_response'
+          description: "The partner's demo content (every kind served from Widgetic's,\
+            \ and no items, when it has set none)"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The partner id is not an id
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The API key is missing or invalid
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller does not administer this partner (a partner that
+            does not exist is refused the same way)
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The partner has no workspace to keep demo content in (PARTNER_WORKSPACE_MISSING).\
+            \ Widgetic staff meet it for a partner that does not exist, too"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Demo content cannot be set on this server right now (DEMO_CONTENT_UNAVAILABLE)
+      security:
+      - apiKeyAuth: []
+      summary: List the demo content a partner sets for its customers' widgets
+      tags:
+      - Partners
+      x-access-level: partner
+      x-visibility: public
+    post:
+      description: |
+        Adds a file you uploaded to your demo content. Upload it first with `uploadFile`, with your own key and without naming a
+        customer, and send the id the upload answered with. The file stays in your own storage; nothing is copied. The kind of the item
+        (image, video, audio or pdf) is the kind of the file and never changes.
+
+        The item is given a name that never changes, and widgets are given the address of that name
+        (`https://api.widgetic.com/demo-media/<name>.<extension>`), which sends the browser to the file the item holds today. That is
+        why a file can be replaced later (`updatePartnerDemoContent`) and every widget that already shows it follows.
+
+        A video can have a poster, an image you uploaded the same way. A file is one item, and you can have 50 items of each kind
+        (the ones that are off count). The file must be one of your workspace's own: a file uploaded for one of your customers, a file
+        that was removed and a file that was quarantined are refused like a file that does not exist.
+
+        The caller must be the person who administers the partner (an API key of that account works), or a Widgetic administrator.
+      operationId: addPartnerDemoContent
+      parameters:
+      - description: The partner whose demo content to add to
+        explode: false
+        in: path
+        name: partnerId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPartnerDemoContentRequest'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerDemoItemResponse'
+          description: The item that was added
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "A field is malformed or not allowed, the file is not an image,\
+            \ a video, a sound or a PDF document (DEMO_CONTENT_FILE_TYPE_NOT_SUPPORTED),\
+            \ or a poster is not an image or is for something that is not a video\
+            \ (DEMO_CONTENT_POSTER_INVALID)"
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The API key is missing or invalid
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller does not administer this partner (a partner that
+            does not exist is refused the same way)
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No usable file of the partner's workspace has the id (DEMO_CONTENT_FILE_NOT_FOUND;
+            `error.param` says which field)
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The file is an item already (DEMO_CONTENT_FILE_ALREADY_ADDED;\
+            \ `error.details.itemId` says which), the partner has as many items of\
+            \ the kind as it may (DEMO_CONTENT_LIMIT_REACHED), or the partner has\
+            \ no workspace to keep demo content in (PARTNER_WORKSPACE_MISSING)"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Demo content cannot be set on this server right now (DEMO_CONTENT_UNAVAILABLE)
+      security:
+      - apiKeyAuth: []
+      summary: Add a file to the demo content of a partner
+      tags:
+      - Partners
+      x-access-level: partner
+      x-visibility: public
+  /partners/{partnerId}/demo-content/{itemId}:
+    delete:
+      description: |
+        Removes the item from your demo content. The file it held is not touched: it stays in your storage and in your uploads.
+
+        **The item's address stops working.** A widget that was made with this item and still shows its address finds nothing there. To
+        stop widgets being offered an item and keep the widgets that already show it working, switch it off instead
+        (`updatePartnerDemoContent` with `active: false`).
+
+        The caller must be the person who administers the partner (an API key of that account works), or a Widgetic administrator.
+      operationId: removePartnerDemoContent
+      parameters:
+      - description: The partner whose demo content to remove from
+        explode: false
+        in: path
+        name: partnerId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: The item to remove
+        explode: false
+        in: path
+        name: itemId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/removePartnerDemoContent_200_response'
+          description: The item was removed
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: An id is not an id
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The API key is missing or invalid
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller does not administer this partner (a partner that
+            does not exist is refused the same way)
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The partner has no such item (DEMO_CONTENT_NOT_FOUND)
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The partner has no workspace to keep demo content in (PARTNER_WORKSPACE_MISSING)
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Demo content cannot be set on this server right now (DEMO_CONTENT_UNAVAILABLE)
+      security:
+      - apiKeyAuth: []
+      summary: Remove an item from the demo content of a partner
+      tags:
+      - Partners
+      x-access-level: partner
+      x-visibility: public
+    patch:
+      description: |
+        Gives an item another file, a poster, a label or another place in its series, or switches it on or off. Send the fields you
+        want to change; the rest of the item stays as it is.
+
+        A new file (`uploadId`) must be of the same kind as the item: an item keeps its kind and its name for good, so a video is
+        replaced by a video. Every widget that already shows the item shows the new file within minutes, with no change to the widget.
+        Switch an item off (`active: false`) instead of removing it when you only want widgets to stop being offered it: its address
+        keeps working for the widgets that already show it.
+
+        The caller must be the person who administers the partner (an API key of that account works), or a Widgetic administrator.
+      operationId: updatePartnerDemoContent
+      parameters:
+      - description: The partner whose demo content to change
+        explode: false
+        in: path
+        name: partnerId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: The item to change
+        explode: false
+        in: path
+        name: itemId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePartnerDemoContentRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerDemoItemResponse'
+          description: The item as it is now
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "No field was sent, a field is malformed or not allowed, the\
+            \ file is not an image, a video, a sound or a PDF document, or a poster\
+            \ is not an image or is for something that is not a video"
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The API key is missing or invalid
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller does not administer this partner (a partner that
+            does not exist is refused the same way)
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The partner has no such item (DEMO_CONTENT_NOT_FOUND), or\
+            \ no usable file of the partner's workspace has the id (DEMO_CONTENT_FILE_NOT_FOUND)"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The new file is of another kind than the item (DEMO_CONTENT_KIND_MISMATCH),\
+            \ the file is an item already (DEMO_CONTENT_FILE_ALREADY_ADDED), or the\
+            \ partner has no workspace to keep demo content in (PARTNER_WORKSPACE_MISSING)"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Demo content cannot be set on this server right now (DEMO_CONTENT_UNAVAILABLE)
+      security:
+      - apiKeyAuth: []
+      summary: Change an item of the demo content of a partner
+      tags:
+      - Partners
+      x-access-level: partner
+      x-visibility: public
   /partners/{partnerId}/data-database:
     delete:
       description: |
@@ -27501,6 +27838,307 @@ components:
       - secret
       - signing
       type: object
+    PartnerDemoFile:
+      description: The file an item holds today.
+      example:
+        uploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        url: Example url
+        fileName: Example fileName
+        mimeType: Example mimeType
+        sizeBytes: 42
+      properties:
+        uploadId:
+          description: The upload the file is.
+          format: uuid
+          type: string
+        url:
+          description: "Where the file is stored (your own bucket, for a file uploaded\
+            \ with your key)."
+          format: uri
+          type: string
+        fileName:
+          nullable: true
+          type: string
+        mimeType:
+          nullable: true
+          type: string
+        sizeBytes:
+          nullable: true
+          type: integer
+      required:
+      - fileName
+      - mimeType
+      - sizeBytes
+      - uploadId
+      - url
+      type: object
+    PartnerDemoPoster:
+      description: The image shown before a video plays.
+      example:
+        uploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        url: Example url
+      properties:
+        uploadId:
+          format: uuid
+          type: string
+        url:
+          format: uri
+          type: string
+      required:
+      - uploadId
+      - url
+      type: object
+    PartnerDemoItem:
+      description: |
+        One file of your demo content, and where it stands in the series of its kind. Widgets are given its `address`, not the
+        address of the file, so giving the item another file changes what every widget that already shows it shows.
+      example:
+        id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        kind: Example kind
+        name: w_k3m9x2p7qa4tb8nd
+        label: Example label
+        position: 42
+        active: true
+        status: Example status
+        file: null
+        poster: null
+        address: Example address
+        posterAddress: Example posterAddress
+        createdAt: 2026-01-15T09:30:00.000Z
+        updatedAt: 2026-01-15T09:30:00.000Z
+      properties:
+        id:
+          format: uuid
+          type: string
+        kind:
+          description: What the file is. Read from the file and never changed.
+          enum:
+          - image
+          - video
+          - audio
+          - pdf
+          type: string
+        name:
+          description: The name widgets are given for the item (`w_` and 16 letters
+            and digits). Made when the item is added and never changed.
+          example: w_k3m9x2p7qa4tb8nd
+          type: string
+        label:
+          description: A name for you to recognise the item by. Widgets never show
+            it.
+          nullable: true
+          type: string
+        position:
+          description: Where it stands in the series of its kind. Smallest first;
+            the same position is ordered by the day it was added.
+          type: integer
+        active:
+          description: Whether widgets are offered it. An item that is off stays in
+            the library and its address keeps working.
+          type: boolean
+        status:
+          description: |
+            `ready`: widgets can be given the file. `file_removed`: the upload it held was deleted. `file_unavailable`: the file
+            exists and must not be shown (it was quarantined or found infected). An item that is not `ready` is offered to no
+            widget until it is given a file.
+          enum:
+          - ready
+          - file_removed
+          - file_unavailable
+          type: string
+        file:
+          allOf:
+          - $ref: '#/components/schemas/PartnerDemoFile'
+          description: Null unless `status` is `ready`.
+          nullable: true
+        poster:
+          allOf:
+          - $ref: '#/components/schemas/PartnerDemoPoster'
+          description: A video's poster image. Null for any other kind and for a video
+            without one.
+          nullable: true
+        address:
+          description: The address widgets are given for the file (`<api>/demo-media/<name>.<extension>`).
+            Null while the item has no file to show.
+          format: uri
+          nullable: true
+          type: string
+        posterAddress:
+          description: The address widgets are given for the poster. Null without
+            one.
+          format: uri
+          nullable: true
+          type: string
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+      required:
+      - active
+      - address
+      - createdAt
+      - file
+      - id
+      - kind
+      - label
+      - name
+      - position
+      - poster
+      - posterAddress
+      - status
+      - updatedAt
+      type: object
+    PartnerDemoKind:
+      description: "Whose files widgets made in your workspace are given for one kind,\
+        \ and how much of it you have."
+      example:
+        kind: Example kind
+        source: Example source
+        activeItems: 42
+        totalItems: 42
+        limit: 42
+      properties:
+        kind:
+          enum:
+          - image
+          - video
+          - audio
+          - pdf
+          type: string
+        source:
+          description: |
+            `partner`: you have at least one item of this kind that is on and has a file, so widgets are given your files and
+            Widgetic's of this kind are not offered. `widgetic`: widgets are given Widgetic's own demo content of this kind.
+          enum:
+          - partner
+          - widgetic
+          type: string
+        activeItems:
+          description: "Items of this kind that are on and have a file, the ones widgets\
+            \ are offered."
+          type: integer
+        totalItems:
+          description: "Every item of this kind, the ones that are off included. This\
+            \ is the number `limit` holds."
+          type: integer
+        limit:
+          description: The most items of one kind you may have.
+          type: integer
+      required:
+      - activeItems
+      - kind
+      - limit
+      - source
+      - totalItems
+      type: object
+    PartnerDemoContent:
+      example:
+        kinds:
+        - Example PartnerDemoKind
+        items:
+        - Example PartnerDemoItem
+      properties:
+        kinds:
+          description: One entry for each of the four kinds.
+          items:
+            $ref: '#/components/schemas/PartnerDemoKind'
+          type: array
+        items:
+          description: "Your items, by kind and then by position."
+          items:
+            $ref: '#/components/schemas/PartnerDemoItem'
+          type: array
+      required:
+      - items
+      - kinds
+      type: object
+    AddPartnerDemoContentRequest:
+      additionalProperties: false
+      example:
+        uploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        posterUploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        label: Example label
+        position: 42
+        active: true
+      properties:
+        uploadId:
+          description: |
+            A file you uploaded with your own key (`uploadFile`), without naming a customer: an image, a video, a sound or a PDF
+            document. Its kind is the kind of the file.
+          format: uuid
+          type: string
+        posterUploadId:
+          description: "An image you uploaded, shown before the video plays. For a\
+            \ video only."
+          format: uuid
+          nullable: true
+          type: string
+        label:
+          description: A name for you to recognise the item by.
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          type: string
+        position:
+          description: "Where it stands in the series of its kind. Left out, it goes\
+            \ after the last item of its kind."
+          maximum: 9999
+          minimum: 0
+          type: integer
+        active:
+          default: true
+          description: Whether widgets are offered it.
+          type: boolean
+      required:
+      - uploadId
+      type: object
+    UpdatePartnerDemoContentRequest:
+      additionalProperties: false
+      description: "Any of these, and the rest of the item stays as it is."
+      example:
+        uploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        posterUploadId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        label: Example label
+        position: 42
+        active: true
+      minProperties: 1
+      properties:
+        uploadId:
+          description: Another file of the same kind. Every widget that shows the
+            item shows it within minutes.
+          format: uuid
+          type: string
+        posterUploadId:
+          description: A video's poster image. Null takes it away.
+          format: uuid
+          nullable: true
+          type: string
+        label:
+          description: Null takes it away.
+          maxLength: 120
+          minLength: 1
+          nullable: true
+          type: string
+        position:
+          maximum: 9999
+          minimum: 0
+          type: integer
+        active:
+          type: boolean
+      type: object
+    PartnerDemoContentRemoval:
+      example:
+        id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      properties:
+        id:
+          description: The item that was removed.
+          format: uuid
+          type: string
+      required:
+      - id
+      type: object
     PartnerDataDatabase:
       description: "The Neon database your compositions keep what visitors leave in\
         \ them (votes, ratings, answers, form submissions). The connection string\
@@ -36932,6 +37570,109 @@ components:
           type: object
       required:
       - design
+      type: object
+    listPartnerDemoContent_200_response:
+      example:
+        data:
+          kinds:
+          - Example PartnerDemoKind
+          items:
+          - Example PartnerDemoItem
+        success: true
+        meta:
+          nextCursor: nextCursor
+          total: 135
+          size: 20
+          offset: 0
+          hasNextPage: true
+          warnings:
+          - warnings
+          - warnings
+          limit: 20
+          hasPreviousPage: false
+          page: 1
+      properties:
+        success:
+          example: true
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PartnerDemoContent'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      - success
+      type: object
+    PartnerDemoItemResponse:
+      example:
+        data:
+          id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          kind: Example kind
+          name: w_k3m9x2p7qa4tb8nd
+          label: Example label
+          position: 42
+          active: true
+          status: Example status
+          file: null
+          poster: null
+          address: Example address
+          posterAddress: Example posterAddress
+          createdAt: 2026-01-15T09:30:00.000Z
+          updatedAt: 2026-01-15T09:30:00.000Z
+        success: true
+        meta:
+          nextCursor: nextCursor
+          total: 135
+          size: 20
+          offset: 0
+          hasNextPage: true
+          warnings:
+          - warnings
+          - warnings
+          limit: 20
+          hasPreviousPage: false
+          page: 1
+      properties:
+        success:
+          example: true
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PartnerDemoItem'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      - success
+      title: PartnerDemoItemResponse
+      type: object
+    removePartnerDemoContent_200_response:
+      example:
+        data:
+          id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        success: true
+        meta:
+          nextCursor: nextCursor
+          total: 135
+          size: 20
+          offset: 0
+          hasNextPage: true
+          warnings:
+          - warnings
+          - warnings
+          limit: 20
+          hasPreviousPage: false
+          page: 1
+      properties:
+        success:
+          example: true
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PartnerDemoContentRemoval'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+      required:
+      - data
+      - success
       type: object
     getOrganizationApiKeys_200_response:
       example:

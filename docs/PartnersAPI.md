@@ -4,6 +4,7 @@ All URIs are relative to *https://api.widgetic.com/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AddPartnerDemoContent**](PartnersAPI.md#AddPartnerDemoContent) | **Post** /partners/{partnerId}/demo-content | Add a file to the demo content of a partner
 [**ConfirmPartnerAdapterConnection**](PartnersAPI.md#ConfirmPartnerAdapterConnection) | **Post** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey}/confirm | Confirm a partner&#39;s adapter address with the code that was emailed to it
 [**CreatePartnerExtraCreditsInvoice**](PartnersAPI.md#CreatePartnerExtraCreditsInvoice) | **Post** /partners/{partnerId}/credits/extra-invoice | Buy extra credits for a partner
 [**GetMyPartners**](PartnersAPI.md#GetMyPartners) | **Get** /partners/mine | Find the partner you administer
@@ -22,12 +23,14 @@ Method | HTTP request | Description
 [**GetPartnerNotificationSettings**](PartnersAPI.md#GetPartnerNotificationSettings) | **Get** /partners/{partnerId}/notifications/settings | Where your notifications go
 [**GetPartnerStorageDestination**](PartnersAPI.md#GetPartnerStorageDestination) | **Get** /partners/{partnerId}/storage | Get where a partner&#39;s uploaded files are stored
 [**GetPartnerStorageUsage**](PartnersAPI.md#GetPartnerStorageUsage) | **Get** /partners/{partnerId}/storage/usage | What a partner&#39;s customers store
+[**ListPartnerDemoContent**](PartnersAPI.md#ListPartnerDemoContent) | **Get** /partners/{partnerId}/demo-content | List the demo content a partner sets for its customers&#39; widgets
 [**ListPartnerNotificationDeliveries**](PartnersAPI.md#ListPartnerNotificationDeliveries) | **Get** /partners/{partnerId}/notifications/deliveries | How your notifications reached you
 [**ListPartnerNotifications**](PartnersAPI.md#ListPartnerNotifications) | **Get** /partners/{partnerId}/notifications | What your partner account was told
 [**ListPartnerPresets**](PartnersAPI.md#ListPartnerPresets) | **Get** /partners/{partnerId}/presets | List the widgets a partner offers as presets
 [**ListPartnerWorkflowPresets**](PartnersAPI.md#ListPartnerWorkflowPresets) | **Get** /partners/{partnerId}/workflow-presets | List the workflows a partner offers as places to start
 [**RemovePartnerAdapterConnection**](PartnersAPI.md#RemovePartnerAdapterConnection) | **Delete** /partners/{partnerId}/adapter-connections/{adapterId}/{credentialKey} | Remove an adapter key from a partner
 [**RemovePartnerDataDatabase**](PartnersAPI.md#RemovePartnerDataDatabase) | **Delete** /partners/{partnerId}/data-database | Stop keeping the data of a partner&#39;s compositions in its own database
+[**RemovePartnerDemoContent**](PartnersAPI.md#RemovePartnerDemoContent) | **Delete** /partners/{partnerId}/demo-content/{itemId} | Remove an item from the demo content of a partner
 [**RemovePartnerPreset**](PartnersAPI.md#RemovePartnerPreset) | **Delete** /partners/{partnerId}/presets/{key} | Take a widget off the partner&#39;s presets
 [**RemovePartnerStorageDestination**](PartnersAPI.md#RemovePartnerStorageDestination) | **Delete** /partners/{partnerId}/storage | Stop storing a partner&#39;s uploaded files in its own bucket
 [**RemovePartnerWorkflowPreset**](PartnersAPI.md#RemovePartnerWorkflowPreset) | **Delete** /partners/{partnerId}/workflow-presets/{key} | Stop offering a workflow as a place to start
@@ -41,11 +44,84 @@ Method | HTTP request | Description
 [**SetPartnerPreset**](PartnersAPI.md#SetPartnerPreset) | **Put** /partners/{partnerId}/presets/{key} | Make a widget a preset, or replace a preset
 [**SetPartnerStorageDestination**](PartnersAPI.md#SetPartnerStorageDestination) | **Put** /partners/{partnerId}/storage | Set where a partner&#39;s uploaded files are stored
 [**SetPartnerWorkflowPreset**](PartnersAPI.md#SetPartnerWorkflowPreset) | **Put** /partners/{partnerId}/workflow-presets/{key} | Offer a workflow as a place to start, or replace what a key offers
+[**UpdatePartnerDemoContent**](PartnersAPI.md#UpdatePartnerDemoContent) | **Patch** /partners/{partnerId}/demo-content/{itemId} | Change an item of the demo content of a partner
 [**UpdatePartnerEntryContextSigning**](PartnersAPI.md#UpdatePartnerEntryContextSigning) | **Put** /partners/{partnerId}/entry-context-signing | Require a signed context, or stop requiring it
 [**UpdatePartnerNotificationSettings**](PartnersAPI.md#UpdatePartnerNotificationSettings) | **Put** /partners/{partnerId}/notifications/settings | Choose where your notifications go
 [**VerifyPartnerDataDatabase**](PartnersAPI.md#VerifyPartnerDataDatabase) | **Post** /partners/{partnerId}/data-database/verify | Check that a partner&#39;s own database still works
 [**VerifyPartnerStorageDestination**](PartnersAPI.md#VerifyPartnerStorageDestination) | **Post** /partners/{partnerId}/storage/verify | Check that a partner&#39;s storage destination still works
 
+
+
+## AddPartnerDemoContent
+
+> PartnerDemoItemResponse AddPartnerDemoContent(ctx, partnerId).AddPartnerDemoContentRequest(addPartnerDemoContentRequest).Execute()
+
+Add a file to the demo content of a partner
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	partnerId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The partner whose demo content to add to
+	addPartnerDemoContentRequest := *openapiclient.NewAddPartnerDemoContentRequest("UploadId_example") // AddPartnerDemoContentRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PartnersAPI.AddPartnerDemoContent(context.Background(), partnerId).AddPartnerDemoContentRequest(addPartnerDemoContentRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.AddPartnerDemoContent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AddPartnerDemoContent`: PartnerDemoItemResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.AddPartnerDemoContent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**partnerId** | **string** | The partner whose demo content to add to | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAddPartnerDemoContentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **addPartnerDemoContentRequest** | [**AddPartnerDemoContentRequest**](AddPartnerDemoContentRequest.md) |  | 
+
+### Return type
+
+[**PartnerDemoItemResponse**](PartnerDemoItemResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## ConfirmPartnerAdapterConnection
@@ -1353,6 +1429,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListPartnerDemoContent
+
+> ListPartnerDemoContent200Response ListPartnerDemoContent(ctx, partnerId).Execute()
+
+List the demo content a partner sets for its customers' widgets
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	partnerId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The partner whose demo content to list
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PartnersAPI.ListPartnerDemoContent(context.Background(), partnerId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.ListPartnerDemoContent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListPartnerDemoContent`: ListPartnerDemoContent200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.ListPartnerDemoContent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**partnerId** | **string** | The partner whose demo content to list | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListPartnerDemoContentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ListPartnerDemoContent200Response**](ListPartnerDemoContent200Response.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListPartnerNotificationDeliveries
 
 > PartnerNotificationDeliveryLogResponse ListPartnerNotificationDeliveries(ctx, partnerId).Limit(limit).Execute()
@@ -1771,6 +1917,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PartnerDataDatabaseRemovalResponse**](PartnerDataDatabaseRemovalResponse.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RemovePartnerDemoContent
+
+> RemovePartnerDemoContent200Response RemovePartnerDemoContent(ctx, partnerId, itemId).Execute()
+
+Remove an item from the demo content of a partner
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	partnerId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The partner whose demo content to remove from
+	itemId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The item to remove
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PartnersAPI.RemovePartnerDemoContent(context.Background(), partnerId, itemId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.RemovePartnerDemoContent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemovePartnerDemoContent`: RemovePartnerDemoContent200Response
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.RemovePartnerDemoContent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**partnerId** | **string** | The partner whose demo content to remove from | 
+**itemId** | **string** | The item to remove | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRemovePartnerDemoContentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**RemovePartnerDemoContent200Response**](RemovePartnerDemoContent200Response.md)
 
 ### Authorization
 
@@ -2724,6 +2943,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SetPartnerWorkflowPreset200Response**](SetPartnerWorkflowPreset200Response.md)
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdatePartnerDemoContent
+
+> PartnerDemoItemResponse UpdatePartnerDemoContent(ctx, partnerId, itemId).UpdatePartnerDemoContentRequest(updatePartnerDemoContentRequest).Execute()
+
+Change an item of the demo content of a partner
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/widgetic/api-sdk-go"
+)
+
+func main() {
+	partnerId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The partner whose demo content to change
+	itemId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The item to change
+	updatePartnerDemoContentRequest := *openapiclient.NewUpdatePartnerDemoContentRequest() // UpdatePartnerDemoContentRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PartnersAPI.UpdatePartnerDemoContent(context.Background(), partnerId, itemId).UpdatePartnerDemoContentRequest(updatePartnerDemoContentRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.UpdatePartnerDemoContent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdatePartnerDemoContent`: PartnerDemoItemResponse
+	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.UpdatePartnerDemoContent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**partnerId** | **string** | The partner whose demo content to change | 
+**itemId** | **string** | The item to change | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdatePartnerDemoContentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **updatePartnerDemoContentRequest** | [**UpdatePartnerDemoContentRequest**](UpdatePartnerDemoContentRequest.md) |  | 
+
+### Return type
+
+[**PartnerDemoItemResponse**](PartnerDemoItemResponse.md)
 
 ### Authorization
 
